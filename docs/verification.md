@@ -520,3 +520,41 @@ Odczyt na hoście potwierdza nową klasyfikację sytuacji ze zgłoszenia. Nie wy
 Próba natywna użyła `abc-desktop`: `ready=true`, Accessibility i Screen Recording przyznane, `overlay=true`, zgoda projektu przyznana. Most na macOS nie zwrócił pól `dpiAwareness`, `ocr.available` ani `protectedWindows`. Uruchomienie po bundle ID wskazało zainstalowaną starszą kopię z `/Applications`; jej okno i zrzut zostały odczytane, po czym kopię zamknięto przez Cmd+Q. Nie stanowi to oględzin nowego buildu. Przejście do nowego produktu w Finderze zatrzymało się na dialogu „Idź do”: pole ścieżki ustawiono (`verified=true`), lecz Return, odczyt osobnego okna i aktywacja zostały odrzucone z powodu braku jednoznacznego powiązania z AXWindows. Pulpit zwolniono. Dialog może wymagać zamknięcia przez użytkownika klawiszem Esc.
 
 Ślad mostu w lokalnym, ignorowanym `Artifacts/AdHocReportVerification/desktop-input-trace.jsonl`: `seq=3–5` — uruchomienie, stan starego okna i Cmd+Q; `seq=9–10` — pole ścieżki i odrzucony Return; `seq=13–14` — brak powiązania dialogu; `seq=19` — odrzucona aktywacja; `seq=21` — zwolnienie pulpitu. Logi builda, testów, odczytu hosta i błędu runnera znajdują się w tym samym ignorowanym katalogu. Nowe przyciski, rzeczywistą zawartość schowka, dialog zapisu i układ nowej zakładki należy jeszcze sprawdzić w działającym nowym buildzie.
+
+## Wydanie 0.4.3 (18) dla ITORG — 17 listopada 2026
+
+Zwiększono wersję aplikacji i helpera do **0.4.3 (18)** w konfiguracjach Debug i Release. Wydanie zawiera zmiany opisane w poprzedniej sekcji: kopiowanie raportu, zakładkę testu urządzenia, szczegółowe oczyszczone evidence oraz informacyjną klasyfikację niewykorzystywanych tuneli. Nie dodaje usuwania interfejsów ani szerszych uprawnień napraw.
+
+Pierwsze próby zgłoszenia zakończyły się HTTP 403 z komunikatem o brakującej lub wygasłej umowie. Użytkownik zaakceptował umowę w otwartym Podglądzie; odświeżony panel Apple potwierdził przyjęcie Apple Developer Program License Agreement z datą 17 listopada 2026. Początkowe ponowienia nadal zwracały 403. Po kilku minutach zgłoszenie zostało przyjęte; użyto istniejącego podpisanego pakietu roboczego, bez przebudowy:
+
+```sh
+Tools/BuildPKG.sh --resume Artifacts/Distribution/NetUnstick-0.4.3-18-arm64-UNNOTARIZED.pkg --notary-profile NetUnstick --update-feed
+```
+
+| Weryfikacja | Wynik |
+| --- | --- |
+| Podpisany Release i helper | `BUILD SUCCEEDED`; podpisy Developer ID, hardened runtime, znacznik czasu i zawartość helpera zweryfikowane także po rozpakowaniu PKG. Minimum macOS 14.0, arm64. |
+| Instalator | Developer ID Installer zespołu `UGL4ZTH3C6`; payload wyłącznie `/Applications/NetUnstick.app`, bez skryptów instalacyjnych. |
+| Notaryzacja | Zgłoszenie `d43bbc7d-e13b-45a0-90c0-eeb91fa63777`: `Accepted`, `statusCode: 0`, `issues: null`. Bilet dołączony i zweryfikowany. Gatekeeper zaakceptował PKG oraz aplikację jako `Notarized Developer ID`. |
+| Testy prezentacji po zmianie wersji | **49 testów, 0 błędów, 0 pominięć**; `xcodebuild … -only-testing:NetUnstickPresentationTests test CODE_SIGNING_ALLOWED=NO`. |
+| Testy `AppUpdate` z nowym wydaniem | **10 testów, 0 błędów, 0 pominięć**; `NETUNSTICK_UPDATE_PUBLICATION="$PWD/Artifacts/UpdatePublication/public/NetUnstick/updates" swift test --package-path Packages/NetUnstickKit --jobs 4 --filter 'AppUpdateManifestTests\|AppUpdateClientTests'`. Podpisany manifest i rzeczywisty notaryzowany PKG, kontrolowany transport HTTP, walidacja pobranego pliku, bez instalacji. |
+| Lokalizacje i metadane | **398 kluczy × 24 języki**, zgodne placeholdery; poprawny plist projektu, jednakowe numery wersji/buildu aplikacji i helpera w obu konfiguracjach. |
+| Przekazanie do ITORG | ZIP: **9 plików, 2 096 943 bajty**. Integralność archiwum i zgodność wszystkich plików z kanałem potwierdzone. Zawiera wyłącznie bieżące wydanie, manifest, SHA-256 oraz instrukcję i materiały publikacyjne. Wcześniejsze instalatory zachowano w `Artifacts/UpdatePublication/`. |
+
+Gotowy instalator: `Artifacts/Distribution/NetUnstick-0.4.3-18-arm64.pkg`, **2 113 960 bajtów**, SHA-256:
+
+```text
+169bed2129a4097048fcdde1e0efd4d88d135c82dfbf9adf8473a4d0ee35a99b
+```
+
+Plik wersji: `Artifacts/UpdatePublication/public/NetUnstick/updates/latest.json`. Paczka dla ITORG: `Artifacts/Distribution/NetUnstick-Updates-0.4.3-18.zip`, SHA-256:
+
+```text
+a45950a72cd50b5433b0f7196644b778df3a5ee8cb5683fb7c7f8d7591081fe7
+```
+
+Logi w `Artifacts/Distribution/`: `release-0.4.3-18.log` (build i pierwsza blokada Apple), `release-0.4.3-18-notary-final.log` (udana notaryzacja i wygenerowanie manifestu), `release-0.4.3-18-presentation-tests.log`, `release-0.4.3-18-update-tests.log` oraz `NetUnstick-0.4.3-18-arm64-notary*.json`.
+
+Podczas sprawdzania blokady użyto `desktop-app-testing` i mostu `abc-desktop`: `ready=true`, Accessibility i Screen Recording przyznane, `overlay=true`, zgoda projektu przyznana; brak osobnych pól `dpiAwareness`, `ocr.available` i `protectedWindows`. Uruchomiono Xcode, ale nie pojawiło się okno, więc nie potwierdzono odświeżenia konta w interfejsie. Nie przypisujemy temu krokowi usunięcia blokady Apple. Pulpit zwolniono. Lokalny `release-0.4.3-18-desktop-trace.jsonl`: `seq=3` — uruchomienie Xcode bez okna, `seq=4–5` — potwierdzenie braku okna, `seq=6` — zwolnienie pulpitu. Nie jest to test UI NetUnstick.
+
+Repozytorium ITORG odczytano bez zmian. Jego komponent strony pobiera wersję i odnośnik z manifestu; nagłówki aktualizacji i wykluczenie tras już istnieją. Uaktualniono instrukcję przekazania, aby zachować te reguły i wykonać `typecheck`, `build`, potem testy eksportu. Nie publikowano strony, nie instalowano aktualizacji ani nie wykonywano napraw sieci. Ograniczenia odbioru nowych elementów UI pozostają opisane w poprzedniej sekcji.

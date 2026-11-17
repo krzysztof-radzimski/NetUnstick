@@ -45,19 +45,22 @@ W osobnej pracy w repozytorium ITORG:
    samej ścieżce w ITORG. Zachowaj wcześniejsze wersjonowane PKG i pliki SHA-256;
    zastąp tylko `latest.json`. Nie używaj Git LFS dla tych plików: eksport musi
    zawierać rzeczywisty PKG, a nie tekstowy wskaźnik.
-2. Dopisz `headers.fragment` do istniejącego `public/_headers`, zachowując jego
-   reguły bezpieczeństwa. Cloudflare opisuje ten mechanizm w
+2. Porównaj `headers.fragment` z istniejącym `public/_headers`, zachowując reguły
+   bezpieczeństwa i uzupełniając tylko brakujące nagłówki. Nie dubluj istniejących
+   reguł aktualizacji. Cloudflare opisuje ten mechanizm w
    [dokumentacji nagłówków Pages](https://developers.cloudflare.com/pages/configuration/headers/).
 3. Obecny `public/_routes.json` wyklucza `/NetUnstick/*` z funkcji doboru języka.
    Zachowaj to wykluczenie. Plik JSON i PKG mają być publicznie dostępne bez
    przekierowania językowego, logowania, wyzwania przeglądarkowego ani ciasteczek.
-4. Zmień odnośnik pobierania na stronie produktu na nowy wersjonowany PKG. W badanej
-   kopii ITORG pozostają jeszcze wzmianki o planowanej edycji Mac App Store;
-   aktualny produkt to pełne wydanie Developer ID. Uzupełnij politykę prywatności
-   o sprawdzanie aktualizacji; aktualne treści PL/EN/ES są w `privacy-content/`
-   przygotowanej paczki. To materiały treściowe, nie projekt graficzny strony do podmiany.
-5. Wykonaj testy i eksport strony, następnie opublikuj komplet zasobów normalnym
-   procesem Cloudflare Pages. Publikuj JSON razem z dostępnym już PKG, nie wcześniej.
+4. `components/NetUnstickPage.tsx` odczytuje wersję i odnośnik pobierania z
+   `public/NetUnstick/updates/latest.json`; podmiana manifestu aktualizuje wszystkie
+   wersje językowe po przebudowie. Polityka prywatności już opisuje sprawdzanie
+   aktualizacji. Treści PL/EN/ES w `privacy-content/` służą do porównania przy jej
+   zmianach; nie zastępują automatycznie stron ITORG.
+5. Wykonaj `npm run typecheck`, `npm run build`, następnie `npm test`.
+   Testy `netunstick-updates.test.mjs` sprawdzają także eksport `out/`, więc wymagają
+   wcześniejszego builda. Opublikuj komplet zasobów normalnym procesem Cloudflare
+   Pages. Publikuj JSON razem z dostępnym już PKG, nie wcześniej.
    Żaden skrypt NetUnstick nie zapisuje do drugiego repozytorium ani nie publikuje strony.
 
 Po publikacji sprawdź odpowiedź HTTP 200 dla JSON i PKG oraz zgodność SHA-256.
