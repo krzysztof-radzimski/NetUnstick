@@ -6,6 +6,13 @@ public enum EvidenceKey: String, Codable, Sendable, CaseIterable {
     case ipv4Result, ipv6Result
     /// Device test on port 445: outcome of this Mac's own SMB session attempt and the local filter state.
     case smbResult, firewallStatus, contentFilterStatus
+    // Liczniki i zamknięte statusy; bez nazw interfejsów, adresów ani treści poleceń.
+    case interfaceCount, physicalInterfaceCount, addressedPhysicalInterfaceCount
+    case tunnelInterfaceCount, upTunnelInterfaceCount, linkLocalOnlyTunnelCount, unreferencedTunnelCount
+    case routeCount, defaultRouteCount, physicalDefaultRouteCount, tunnelRouteCount, localRouteCount, inactiveTunnelRouteCount
+    case resolverCount, tunnelResolverCount, searchDomainCount, gatewayCount
+    case selectedTunnelCount, dynamicStoreTunnelCount, collectionErrorCount, snapshotDurationMilliseconds
+    case vpnServiceStatus, vpnReason, collectionErrorCode, pathTransition, proxyStatus, pacStatus, ipv4Status, ipv6Status
 }
 
 public enum PublicStatus: String, Codable, Sendable {
@@ -39,14 +46,19 @@ public struct SafeEvidence: Codable, Sendable, Equatable {
                 throw DecodingError.dataCorruptedError(in: c, debugDescription: "Unknown evidence key")
             }
             switch key {
-            case .count, .airplayCount, .raopCount:
+            case .count, .airplayCount, .raopCount,
+                 .interfaceCount, .physicalInterfaceCount, .addressedPhysicalInterfaceCount,
+                 .tunnelInterfaceCount, .upTunnelInterfaceCount, .linkLocalOnlyTunnelCount, .unreferencedTunnelCount,
+                 .routeCount, .defaultRouteCount, .physicalDefaultRouteCount, .tunnelRouteCount, .localRouteCount, .inactiveTunnelRouteCount,
+                 .resolverCount, .tunnelResolverCount, .searchDomainCount, .gatewayCount,
+                 .selectedTunnelCount, .dynamicStoreTunnelCount, .collectionErrorCount, .snapshotDurationMilliseconds:
                 guard let number = Int(value), number >= 0 else { throw DecodingError.dataCorruptedError(in: c, debugDescription: "Invalid count") }
                 checked[key] = String(number)
             case .interfaceType:
                 guard InterfaceType(rawValue: value) != nil else { throw DecodingError.dataCorruptedError(in: c, debugDescription: "Invalid interface type") }
                 checked[key] = value
-            case .errorCode, .ipv4Result, .ipv6Result, .smbResult:
-                guard StableIdentifier.isValid(value) else { throw DecodingError.dataCorruptedError(in: c, debugDescription: "Invalid error code") }
+            case .errorCode, .ipv4Result, .ipv6Result, .smbResult, .vpnReason, .collectionErrorCode:
+                guard key.acceptsCode(value) else { throw DecodingError.dataCorruptedError(in: c, debugDescription: "Invalid error code") }
                 checked[key] = value
             default:
                 guard PublicStatus(rawValue: value) != nil else { throw DecodingError.dataCorruptedError(in: c, debugDescription: "Invalid status") }
@@ -68,20 +80,16 @@ public enum EvidenceSanitizer {
         for (key, value) in input {
             switch (key, value) {
             case (.networkStatus, .status(let status)), (.vpnStatus, .status(let status)), (.checkStatus, .status(let status)),
-                 (.firewallStatus, .status(let status)), (.contentFilterStatus, .status(let status)):
+                 (.firewallStatus, .status(let status)), (.contentFilterStatus, .status(let status)),
+                 (.vpnServiceStatus, .status(let status)), (.pathTransition, .status(let status)),
+                 (.proxyStatus, .status(let status)), (.pacStatus, .status(let status)),
+                 (.ipv4Status, .status(let status)), (.ipv6Status, .status(let status)):
                 safe[key] = status.rawValue
-            case (.count, .count(let count)) where count >= 0:
-                safe[key] = String(count)
-            case (.airplayCount, .count(let count)) where count >= 0:
-                safe[key] = String(count)
-            case (.raopCount, .count(let count)) where count >= 0:
+            case (let key, .count(let count)) where key.isCount && count >= 0:
                 safe[key] = String(count)
             case (.interfaceType, .interfaceType(let type)):
                 safe[key] = type.rawValue
-            case (.errorCode, .errorCode(let code)) where StableIdentifier.isValid(code),
-                 (.ipv4Result, .errorCode(let code)) where StableIdentifier.isValid(code),
-                 (.ipv6Result, .errorCode(let code)) where StableIdentifier.isValid(code),
-                 (.smbResult, .errorCode(let code)) where StableIdentifier.isValid(code):
+            case (let key, .errorCode(let code)) where key.acceptsCode(code):
                 safe[key] = code
             default:
                 break
@@ -101,6 +109,52 @@ public enum EvidenceSanitizer {
         // A closed set prevents a caller or persisted record from embedding host names or secrets.
         NextStep(rawValue: text)?.rawValue ?? NextStep.reviewDetails.rawValue
     }
+}
+
+private extension EvidenceKey {
+    func acceptsCode(_ value: String) -> Bool {
+        switch self {
+        case .vpnReason: EvidenceCodeAllowlist.vpnReasons.contains(value)
+        case .collectionErrorCode: EvidenceCodeAllowlist.collectionErrors.contains(value)
+        case .errorCode, .ipv4Result, .ipv6Result, .smbResult: StableIdentifier.isValid(value)
+        default: false
+        }
+    }
+    var isCount: Bool {
+        switch self {
+        case .count, .airplayCount, .raopCount,
+             .interfaceCount, .physicalInterfaceCount, .addressedPhysicalInterfaceCount,
+             .tunnelInterfaceCount, .upTunnelInterfaceCount, .linkLocalOnlyTunnelCount, .unreferencedTunnelCount,
+             .routeCount, .defaultRouteCount, .physicalDefaultRouteCount, .tunnelRouteCount, .localRouteCount, .inactiveTunnelRouteCount,
+             .resolverCount, .tunnelResolverCount, .searchDomainCount, .gatewayCount,
+             .selectedTunnelCount, .dynamicStoreTunnelCount, .collectionErrorCount, .snapshotDurationMilliseconds: true
+        default: false
+        }
+    }
+}
+
+private enum EvidenceCodeAllowlist {
+    // Zamknięte kody granicy Network → Core. Nowy kod wymaga jawnej aktualizacji tej listy.
+    static let vpnReasons: Set<String> = [
+        "tunnelRoute", "tunnelDNS", "tunnelPath", "dynamicStoreTunnel", "noVPNSignals",
+        "incompleteSnapshot", "partialReadFailure", "pathTransition", "conflictingSignals", "residualTunnel",
+        "stabilizationPending", "stabilizationTimedOut", "stabilizationCancelled"
+    ]
+    static let collectionErrors: Set<String> = {
+        var codes: Set<String> = [
+            "network_path_cancelled", "network_path_timed_out", "network_interfaces_read_failed",
+            "network_interface_address_read_failed", "network_dynamic_store_unavailable",
+            "network_dynamic_store_value_unavailable", "network_dynamic_store_keys_unavailable",
+            "network_proxy_read_failed", "network_collection_cancelled", "collection_cancelled", "collection_timed_out"
+        ]
+        for prefix in ["network_dns", "network_routes"] {
+            for suffix in ["timed_out", "cancelled", "permission_denied", "output_too_large", "nonzero_exit",
+                           "launch_failed", "invalid_encoding", "parse_failed", "read_failed"] {
+                codes.insert(prefix + "_" + suffix)
+            }
+        }
+        return codes
+    }()
 }
 
 public enum NextStep: String, Codable, Sendable {

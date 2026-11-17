@@ -33,6 +33,17 @@ import NetUnstickNetwork
         try await Task.sleep(for: scenario == "operation-progress" ? .seconds(8) : .milliseconds(450))
         try Task.checkCancellation()
         let now = Date(timeIntervalSince1970: 1_700_000_000)
+        if scenario == "vpn-residual" {
+            return NetworkCheckKind.allCases.map { kind in
+                let informational = kind == .interfaceConsistency
+                return try! OperationResult(operationID: kind.id, name: kind.id, kind: .diagnostic,
+                    startedAt: now, endedAt: now, outcome: informational ? .skipped : .success,
+                    after: EvidenceSanitizer.sanitize([
+                        .errorCode: .errorCode(informational ? "orphanedTunnel" : "healthy"),
+                        .checkStatus: .status(informational ? .unknown : .passed)
+                    ]))
+            }
+        }
         if scenario == "route-recheck" {
             return [("default_route", "residualDefaultRoute"), ("local_subnet_route", "localRouteViaTunnel"),
                     ("interface_consistency", "unstableAfterDisconnect")].map { id, code in

@@ -53,6 +53,14 @@ public enum TunnelSignals {
             return name
         })
     }
+    /// Brak odwołań nie dowodzi, kto utworzył tunel ani czy wolno go usunąć.
+    public static func unreferencedVPNTunnelNames(in snapshot: RawNetworkSnapshot) -> Set<String> {
+        var referenced = forwardingTunnelRouteNames(in: snapshot)
+        referenced.formUnion(snapshot.resolvers.compactMap(\.interfaceName))
+        referenced.formUnion(snapshot.dynamicStoreTunnelInterfaces)
+        referenced.formUnion(snapshot.path?.selectedInterfaces ?? [])
+        return vpnTunnelNames(in: snapshot).subtracting(referenced)
+    }
     /// Tunnel names referenced by any route, resolver or the selected path.
     public static func referencedTunnelNames(in snapshot: RawNetworkSnapshot) -> Set<String> {
         var names = Set(snapshot.routes.compactMap { route -> String? in

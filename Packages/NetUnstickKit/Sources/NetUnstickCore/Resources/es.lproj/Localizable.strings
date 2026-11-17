@@ -29,6 +29,7 @@
 "check_bonjour" = "Detección local";
 "check_cancelled" = "Cancelado";
 "check_dns" = "Ajustes de DNS";
+"check_information" = "Información";
 "check_ok" = "Sin problemas detectados";
 "check_permission" = "Permiso denegado";
 "check_problem" = "Requiere atención";
@@ -51,9 +52,11 @@
 "device_reachable" = "El dispositivo aceptó la conexión en este puerto. La ruta de red y el servicio funcionan.";
 "device_refused" = "El dispositivo responde, pero rechaza este puerto. El servicio puede estar desactivado o usar otro puerto.";
 "device_screen_sharing_port" = "Compartir pantalla · 5900";
+"device_tab" = "Prueba de dispositivo";
 "device_test" = "Probar conexión con un dispositivo";
 "device_test_hint" = "Conexión TCP sin cambios a un nombre o dirección de su red. El nombre y el puerto se quedan aquí; el registro solo guarda el resultado y el tipo de interfaz.";
 "device_test_run" = "Probar conexión";
+"device_test_running" = "Probando la conexión con el dispositivo…";
 "device_timedOut" = "No llegó una respuesta a tiempo. Los paquetes pueden estar bloqueados o la respuesta puede usar otra ruta.";
 "device_unknown_result" = "No se pudo evaluar el resultado.";
 "device_unreachable" = "Este Mac no tiene una ruta válida al dispositivo o este no responde en este enlace.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "No se encontró una ruta predeterminada.";
 "network_noGateway" = "No se encontró una puerta de enlace en la conexión física.";
 "network_noPhysicalLink" = "No hay conexión física activa.";
-"network_orphanedTunnel" = "Queda una interfaz de túnel sin conexión activa.";
+"network_orphanedTunnel" = "Quedan interfaces de túnel sin uso. Su presencia por sí sola no demuestra un fallo de red.";
 "network_residualDefaultRoute" = "La ruta predeterminada apunta a una interfaz de túnel.";
 "network_residualScopedDNS" = "Puede seguir activo un resolutor DNS vinculado al túnel.";
 "network_residualSearchDomain" = "Puede quedar un dominio de búsqueda del túnel.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Asegúrese de que el receptor está encendido y en la misma red local; inténtelo de nuevo.";
 "next_permission" = "Compruebe el permiso de red local en Ajustes del Sistema y repita el diagnóstico.";
 "next_problem" = "Revise los detalles técnicos y contacte con su administrador si el problema persiste.";
-"next_residual" = "La red local funciona. Para eliminar las interfaces restantes, cierre y abra el cliente VPN o reinicie el Mac; la app no finaliza otros procesos.";
+"next_residual" = "Si el problema persiste, vuelve a abrir el cliente VPN y repite el diagnóstico. La app no elimina interfaces de otras apps ni de servicios del sistema.";
 "next_residual_routes" = "Puede usar la red. Si un dispositivo no responde, pruebe su conexión abajo. Consulte con el administrador de la VPN las rutas restantes.";
 "next_sharing" = "Abra Ajustes del Sistema › General › Compartir › Compartir archivos › ⓘ › Opciones… Active su cuenta en «Compartir archivos y carpetas usando SMB» e introduzca su contraseña; después use «Conectar como…» en el otro Mac.";
 "next_sharing_nologin" = "Abra Ajustes del Sistema › General › Compartir › Compartir archivos › ⓘ › Opciones… Active su cuenta en «Compartir archivos y carpetas usando SMB» e introduzca su contraseña. Si lo desea, permita invitados en Usuarios y grupos › Usuario invitado › «Permitir a los invitados conectarse a las carpetas compartidas». Después use «Conectar como…» en el otro Mac.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Reparado. Una nueva comprobación confirmó la mejora.";
 "repair_verified_mock" = "Solo una propuesta: la comprobación simulada fue satisfactoria. No se realizó ninguna reparación. Repita el diagnóstico cuando se integre una reparación real.";
 "repair_waiting_helper" = "La reparación espera a que el servicio auxiliar esté listo.";
+"report_copied" = "Copiado";
+"report_copy" = "Copiar";
+"report_copy_failed" = "No se pudo copiar el informe. Selecciona el texto y pulsa ⌘C.";
 "report_preview" = "Vista previa del informe";
 "report_redacted" = "Solo se incluyen datos de sesión depurados. Revíselos antes de guardar.";
 "resource" = "Recurso";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "No se encontró ningún receptor local; esto no demuestra un fallo de red.";
 "result_permission" = "La detección local no pudo ejecutarse porque se denegó el acceso.";
 "result_problem" = "Una comprobación detectó un posible problema.";
-"result_residual" = "Las comprobaciones fueron satisfactorias; el cliente VPN dejó interfaces de túnel inactivas sin rutas.";
+"result_residual" = "Quedan interfaces de túnel sin uso. Su presencia por sí sola no demuestra un fallo de red.";
 "result_residual_routes" = "No se detectaron problemas con la red local o el acceso actual a internet. Quedan rutas de túnel tras desconectarse el servicio VPN.";
 "result_sharing" = "Las comprobaciones de red fueron satisfactorias; su cuenta no tiene una contraseña SMB guardada, por lo que otros Mac no pueden iniciar sesión en las carpetas compartidas de este Mac.";
 "result_sharing_nologin" = "Las comprobaciones de red fueron satisfactorias, pero este Mac rechaza accesos de invitados y su cuenta no tiene una contraseña SMB guardada. Ningún ordenador puede iniciar sesión en sus carpetas compartidas.";
@@ -342,7 +348,7 @@
 "state_problem" = "Posible problema de red";
 "state_problem_detail" = "Revise las comprobaciones y el siguiente paso sugerido.";
 "state_residual" = "La red funciona; quedan restos de la VPN";
-"state_residual_detail" = "Las comprobaciones fueron satisfactorias. El cliente VPN dejó interfaces de túnel inactivas; las reparaciones normales seguirán bloqueadas hasta que desaparezcan.";
+"state_residual_detail" = "Quedan interfaces de túnel sin uso. Su presencia por sí sola no demuestra un fallo de red.";
 "state_residual_routes" = "La red local e internet funcionan";
 "state_residual_routes_detail" = "Las comprobaciones de rutas locales, DNS e internet fueron satisfactorias. Las rutas de túnel restantes necesitan una evaluación aparte; los cambios de red siguen bloqueados.";
 "state_sharing" = "La red funciona; este Mac no está listo para compartir archivos";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "La VPN está inactiva. Puede iniciar el diagnóstico.";
 "vpn_inactive_mock" = "La VPN parece inactiva en esta simulación";
 "vpn_incomplete" = "No se pudo leer todo el estado de la red. Los cambios de red están en pausa.";
-"vpn_leftover_interfaces" = "La VPN indica que está desconectada, pero quedan interfaces de túnel inactivas. Los cambios normales están en pausa.";
+"vpn_leftover_interfaces" = "Los servicios VPN indican desconexión, pero quedan interfaces de túnel. Los cambios de red habituales siguen bloqueados.";
 "vpn_leftover_routes" = "La VPN indica que está desconectada, pero quedan rutas de túnel. Los cambios de red están en pausa.";
 "vpn_missing_tunnel" = "Una ruta o un resolutor apunta a un túnel inexistente. Los cambios de red están en pausa.";
 "vpn_stale_repair" = "Solo pueden repararse las rutas VPN residuales verificadas.";

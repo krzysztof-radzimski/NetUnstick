@@ -29,6 +29,7 @@
 "check_bonjour" = "Miestne zisťovanie";
 "check_cancelled" = "Zrušené";
 "check_dns" = "Nastavenia DNS";
+"check_information" = "Informácia";
 "check_ok" = "Bez nájdeného problému";
 "check_permission" = "Prístup odmietnutý";
 "check_problem" = "Vyžaduje pozornosť";
@@ -51,9 +52,11 @@
 "device_reachable" = "Zariadenie prijalo pripojenie na tomto porte. Sieťová cesta aj služba fungujú.";
 "device_refused" = "Zariadenie odpovedá, ale odmieta tento port. Služba môže byť vypnutá alebo používať iný port.";
 "device_screen_sharing_port" = "Zdieľanie obrazovky · 5900";
+"device_tab" = "Test zariadenia";
 "device_test" = "Test pripojenia k zariadeniu";
 "device_test_hint" = "Pripojenie TCP iba na čítanie k názvu alebo adrese v sieti. Názov a port zostávajú v okne; história ukladá len výsledok a typ rozhrania.";
 "device_test_run" = "Otestovať pripojenie";
+"device_test_running" = "Prebieha test pripojenia k zariadeniu…";
 "device_timedOut" = "Odpoveď neprišla včas. Pakety môžu byť blokované alebo sa odpoveď vracia inou cestou.";
 "device_unknown_result" = "Výsledok nemožno posúdiť.";
 "device_unreachable" = "Tento Mac nemá použiteľnú trasu k zariadeniu alebo zariadenie na tomto spojení neodpovedá.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Nenašla sa predvolená trasa.";
 "network_noGateway" = "Na fyzickom pripojení sa nenašla brána.";
 "network_noPhysicalLink" = "Nie je aktívne fyzické pripojenie.";
-"network_orphanedTunnel" = "Zostalo tunelové rozhranie bez aktívneho pripojenia.";
+"network_orphanedTunnel" = "Zostali nevyužité tunelové rozhrania. Samotná ich prítomnosť nedokazuje poruchu siete.";
 "network_residualDefaultRoute" = "Predvolená trasa ukazuje na tunelové rozhranie.";
 "network_residualScopedDNS" = "Resolver DNS spojený s tunelom môže byť stále aktívny.";
 "network_residualSearchDomain" = "Z tunela mohla zostať vyhľadávacia doména.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Zapnite prijímač a pripojte ho k rovnakej miestnej sieti, potom pokus zopakujte.";
 "next_permission" = "Skontrolujte oprávnenie miestnej siete v Systémových nastaveniach a zopakujte diagnostiku.";
 "next_problem" = "Prezrite technické podrobnosti. Ak problém trvá, kontaktujte správcu.";
-"next_residual" = "Miestna sieť funguje. Pozostatky môže uvoľniť ukončenie a opätovné spustenie klienta VPN alebo reštart Macu; aplikácia neukončuje cudzie procesy.";
+"next_residual" = "Ak problém pretrváva, znovu otvorte klienta VPN a zopakujte diagnostiku. Aplikácia neodstraňuje rozhrania iných aplikácií ani systémových služieb.";
 "next_residual_routes" = "Sieť môžete používať. Ak konkrétne zariadenie nereaguje, otestujte ho nižšie. Zvyšné trasy riešte so správcom VPN.";
 "next_sharing" = "V Systémových nastaveniach › Všeobecné › Zdieľanie › Zdieľanie súborov › ⓘ › Možnosti zapnite účet pre SMB a zadajte heslo. Na druhom Macu zvoľte „Pripojiť ako…“.";
 "next_sharing_nologin" = "V možnostiach Zdieľania súborov zapnite svoj účet pre SMB a zadajte heslo. Voliteľne povoľte prístup hostí v možnostiach účtu Hosť. Na druhom Macu zvoľte „Pripojiť ako…“.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Opravené. Nová kontrola potvrdila zlepšenie.";
 "repair_verified_mock" = "Iba návrh: simulovaná kontrola prešla. Oprava neprebehla. Po zavedení skutočnej opravy zopakujte diagnostiku.";
 "repair_waiting_helper" = "Oprava čaká na pripravenosť pomocnej služby.";
+"report_copied" = "Skopírované";
+"report_copy" = "Kopírovať";
+"report_copy_failed" = "Správu sa nepodarilo skopírovať. Vyberte text a stlačte ⌘C.";
 "report_preview" = "Náhľad správy";
 "report_redacted" = "Správa obsahuje len očistené údaje relácie. Pred uložením ju skontrolujte.";
 "resource" = "Prostriedok";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Nenašiel sa miestny prijímač; to samo nedokazuje chybu siete.";
 "result_permission" = "Miestne zisťovanie nemožno spustiť, pretože bol odmietnutý prístup.";
 "result_problem" = "Kontrola odhalila možný problém.";
-"result_residual" = "Kontroly prešli; klient VPN zanechal neaktívne tunelové rozhrania bez trás.";
+"result_residual" = "Zostali nevyužité tunelové rozhrania. Samotná ich prítomnosť nedokazuje poruchu siete.";
 "result_residual_routes" = "Kontroly nenašli problém s miestnou sieťou ani internetom. Po odpojení VPN zostali tunelové trasy.";
 "result_sharing" = "Sieťové kontroly prešli; účet nemá uložené heslo SMB, takže sa iné Macy nemôžu prihlásiť k zdieľaným priečinkom.";
 "result_sharing_nologin" = "Sieťové kontroly prešli, ale tento Mac odmieta hostí a účet nemá uložené heslo SMB; k priečinkom sa nikto neprihlási.";
@@ -342,7 +348,7 @@
 "state_problem" = "Sieť môže mať problém";
 "state_problem_detail" = "Prezrite kontroly a navrhnutý ďalší krok.";
 "state_residual" = "Sieť funguje, zostali pozostatky VPN";
-"state_residual_detail" = "Kontroly prešli. Klient VPN zanechal neaktívne tunelové rozhrania; bežné opravy siete zostávajú zablokované, kým nezmiznú.";
+"state_residual_detail" = "Zostali nevyužité tunelové rozhrania. Samotná ich prítomnosť nedokazuje poruchu siete.";
 "state_residual_routes" = "Miestna sieť a internet fungujú";
 "state_residual_routes_detail" = "Kontroly miestnej trasy, DNS a internetu prešli. Zvyšné tunelové trasy vyžadujú samostatné posúdenie; zmeny siete sú zablokované.";
 "state_sharing" = "Sieť funguje; tento Mac nie je pripravený zdieľať súbory";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "VPN je neaktívny. Môžete spustiť diagnostiku.";
 "vpn_inactive_mock" = "VPN sa v tejto simulácii zdá neaktívny";
 "vpn_incomplete" = "Úplný stav siete nemožno prečítať. Zmeny sú pozastavené.";
-"vpn_leftover_interfaces" = "VPN hlási odpojenie, ale neaktívne tunelové rozhrania zostávajú. Bežné zmeny sú pozastavené.";
+"vpn_leftover_interfaces" = "Služby VPN hlásia odpojenie, ale zostali tunelové rozhrania. Bežné zmeny siete zostávajú blokované.";
 "vpn_leftover_routes" = "VPN hlási odpojenie, ale tunelové trasy zostávajú. Zmeny siete sú pozastavené.";
 "vpn_missing_tunnel" = "Trasa alebo resolver ukazuje na chýbajúci tunel. Zmeny siete sú pozastavené.";
 "vpn_stale_repair" = "Možno opraviť iba overené zostávajúce trasy VPN.";

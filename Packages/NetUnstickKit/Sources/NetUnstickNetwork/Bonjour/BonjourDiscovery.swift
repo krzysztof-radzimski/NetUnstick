@@ -96,5 +96,5 @@ private func makeBonjourResult(id: String, start: Date, end: Date, reason: Bonjo
         error: [.failure, .permissionDenied, .timedOut].contains(outcome)
             ? try? OperationError(domain: "bonjour", code: reason.rawValue) : nil,
         nextStep: reason == .permissionDenied ? NextStep.checkPermissions.rawValue :
-            reason == .noServices ? NextStep.reviewDetails.rawValue : NextStep.retryCheck.rawValue)
+            [.servicesFound, .noServices, .inconclusive].contains(reason) ? NextStep.reviewDetails.rawValue : NextStep.retryCheck.rawValue)
 }

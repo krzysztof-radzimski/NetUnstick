@@ -29,6 +29,7 @@
 "check_bonjour" = "Local discovery";
 "check_cancelled" = "Cancelled";
 "check_dns" = "DNS settings";
+"check_information" = "Information";
 "check_ok" = "No issue found";
 "check_permission" = "Permission denied";
 "check_problem" = "Needs attention";
@@ -51,9 +52,11 @@
 "device_reachable" = "The device accepted the connection on this port. The network path and listening service work.";
 "device_refused" = "The device responds but refuses this port. The service may be off or using another port.";
 "device_screen_sharing_port" = "Screen Sharing · 5900";
+"device_tab" = "Device test";
 "device_test" = "Connection test to a device";
 "device_test_hint" = "Read-only TCP connect to a name or address on your network. The name and port stay here; the activity log keeps only the outcome and interface type.";
 "device_test_run" = "Test connection";
+"device_test_running" = "Testing the device connection…";
 "device_timedOut" = "No response arrived in time. Packets may be blocked or the response may use another route.";
 "device_unknown_result" = "The result could not be assessed.";
 "device_unreachable" = "This Mac has no usable route to the device, or the device is not responding on this link.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "No default route was found.";
 "network_noGateway" = "No gateway was found on the physical connection.";
 "network_noPhysicalLink" = "There is no active physical connection.";
-"network_orphanedTunnel" = "A tunnel interface remains without an active connection.";
+"network_orphanedTunnel" = "Unused tunnel interfaces remain. Their presence alone does not prove a network fault.";
 "network_residualDefaultRoute" = "The default route points to a tunnel interface.";
 "network_residualScopedDNS" = "A tunnel-bound DNS resolver may still be active.";
 "network_residualSearchDomain" = "A search domain may remain from the tunnel.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Make sure the receiver is on and on the same local network, then try again.";
 "next_permission" = "Check local network permission in System Settings, then run diagnostics again.";
 "next_problem" = "Review technical details, then contact your administrator if the issue persists.";
-"next_residual" = "The local network works. To remove the leftover devices, quit and reopen the VPN client or restart the Mac; the app does not terminate other processes.";
+"next_residual" = "If problems persist, reopen the VPN client and repeat diagnostics. The app does not remove other apps’ or system services’ interfaces.";
 "next_residual_routes" = "You can use the network. If a particular device does not respond, test its connection below. Ask your VPN administrator about the remaining routes.";
 "next_sharing" = "Open System Settings › General › Sharing › File Sharing › ⓘ › Options…, turn on your account under “Share files and folders using SMB” and enter your password; then use “Connect As…” on the other Mac.";
 "next_sharing_nologin" = "Open System Settings › General › Sharing › File Sharing › ⓘ › Options…, turn on your account under “Share files and folders using SMB” and enter your password. Optionally allow guests under Users & Groups › Guest User › “Allow guests to connect to shared folders”. Then use “Connect As…” on the other Mac.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Repaired. A fresh check confirmed the improvement.";
 "repair_verified_mock" = "Candidate only: the simulated check passed. No repair was performed. Run diagnosis again after a real repair is integrated.";
 "repair_waiting_helper" = "The repair is waiting for the helper to be ready.";
+"report_copied" = "Copied";
+"report_copy" = "Copy";
+"report_copy_failed" = "Could not copy the report. Select its text and press ⌘C.";
 "report_preview" = "Report preview";
 "report_redacted" = "Only sanitized session data is included. Review it before saving.";
 "resource" = "Resource";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "No local receiver was found; this does not prove a network fault.";
 "result_permission" = "Local discovery could not run because access was denied.";
 "result_problem" = "A check found a possible problem.";
-"result_residual" = "The checks passed; the VPN client left inactive tunnel devices without routes.";
+"result_residual" = "Unused tunnel interfaces remain. Their presence alone does not prove a network fault.";
 "result_residual_routes" = "No issue was found with the current local network or internet access. Tunnel routes remain after the VPN service disconnected.";
 "result_sharing" = "The network checks passed; your account has no SMB password stored, so other Macs cannot log in to this Mac’s shared folders.";
 "result_sharing_nologin" = "The network checks passed, but this Mac rejects guest logins and your account has no SMB password stored, so no computer can log in to its shared folders.";
@@ -342,7 +348,7 @@
 "state_problem" = "A network issue may be present";
 "state_problem_detail" = "Review the checks and the suggested next step.";
 "state_residual" = "Network works, VPN leftovers remain";
-"state_residual_detail" = "The checks passed. The VPN client left inactive tunnel devices behind; ordinary network repairs stay blocked until they disappear.";
+"state_residual_detail" = "Unused tunnel interfaces remain. Their presence alone does not prove a network fault.";
 "state_residual_routes" = "Local network and internet work";
 "state_residual_routes_detail" = "Local routing, DNS and internet checks passed. Remaining tunnel routes need a separate assessment; network changes stay blocked.";
 "state_sharing" = "Network works; this Mac is not ready to share files";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "VPN is inactive. You can run diagnostics.";
 "vpn_inactive_mock" = "VPN appears inactive in this simulation";
 "vpn_incomplete" = "The network state could not be fully read. Network changes are paused.";
-"vpn_leftover_interfaces" = "VPN reports disconnected, but inactive tunnel interfaces remain. Ordinary changes are paused.";
+"vpn_leftover_interfaces" = "VPN services report disconnected, but tunnel interfaces remain. Ordinary network changes stay blocked.";
 "vpn_leftover_routes" = "VPN reports disconnected, but tunnel routes remain. Network changes are paused.";
 "vpn_missing_tunnel" = "A route or resolver points to a missing tunnel. Network changes are paused.";
 "vpn_stale_repair" = "Only the verified leftover VPN routes can be repaired.";

@@ -92,7 +92,7 @@ public struct DiagnosisEngine: Sendable {
             switch reason {
             case .healthy, .internetReachable, .dataIncomplete, .environmentLimited,
                  .cancelled, .timedOut, .dnsTimeout, .dnsNXDomain, .internetUnavailable,
-                 .localRouteMissing, .dnsNoPath: return false
+                 .localRouteMissing, .dnsNoPath, .orphanedTunnel: return false
             default: return true
             }
         }
@@ -101,7 +101,7 @@ public struct DiagnosisEngine: Sendable {
             .map { CandidateCause(reasonCode: $0, unsafeWhileVPNPresent: !vpn.permitsNetworkChange) }
         let state: DiagnosisState
         if !candidates.isEmpty { state = .fault }
-        else if reasons.contains(.dataIncomplete) || reasons.contains(.cancelled) || reasons.contains(.timedOut) || reasons.contains(.localRouteMissing) { state = .insufficientData }
+        else if reasons.contains(.dataIncomplete) || reasons.contains(.cancelled) || reasons.contains(.timedOut) || reasons.contains(.localRouteMissing) || reasons.contains(.orphanedTunnel) { state = .insufficientData }
         else if reasons.contains(.environmentLimited) || reasons.contains(.internetUnavailable) || reasons.contains(.dnsNXDomain) || reasons.contains(.dnsTimeout) || reasons.contains(.dnsNoPath) { state = .environmentLimited }
         else { state = .healthy }
         let findings = FortinetScenarioClassifier().classify(snapshot: raw, vpn: vpn, checks: results,

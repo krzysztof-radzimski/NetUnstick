@@ -29,6 +29,7 @@
 "check_bonjour" = "Krajevno odkrivanje";
 "check_cancelled" = "Preklicano";
 "check_dns" = "Nastavitve DNS";
+"check_information" = "Informacija";
 "check_ok" = "Brez odkrite težave";
 "check_permission" = "Dostop zavrnjen";
 "check_problem" = "Zahteva pozornost";
@@ -51,9 +52,11 @@
 "device_reachable" = "Naprava je sprejela povezavo na teh vratih. Omrežna pot in storitev delujeta.";
 "device_refused" = "Naprava se odziva, vendar zavrača ta vrata. Storitev je morda izklopljena ali uporablja druga vrata.";
 "device_screen_sharing_port" = "Deljenje zaslona · 5900";
+"device_tab" = "Preizkus naprave";
 "device_test" = "Preizkus povezave z napravo";
 "device_test_hint" = "Povezava TCP samo za branje z imenom ali naslovom v omrežju. Ime in vrata ostanejo v oknu; zgodovina shrani le rezultat in vrsto vmesnika.";
 "device_test_run" = "Preizkusi povezavo";
+"device_test_running" = "Preizkušanje povezave z napravo…";
 "device_timedOut" = "Odgovor ni prispel pravočasno. Paketi so morda blokirani ali se odgovor vrača po drugi poti.";
 "device_unknown_result" = "Rezultata ni mogoče presoditi.";
 "device_unreachable" = "Ta Mac nima uporabne poti do naprave ali se naprava na tej povezavi ne odziva.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Privzeta pot ni bila najdena.";
 "network_noGateway" = "Na fizični povezavi ni bil najden prehod.";
 "network_noPhysicalLink" = "Ni dejavne fizične povezave.";
-"network_orphanedTunnel" = "Ostal je tunelski vmesnik brez dejavne povezave.";
+"network_orphanedTunnel" = "Ostali so neuporabljeni vmesniki predora. Sam njihov obstoj ne dokazuje omrežne napake.";
 "network_residualDefaultRoute" = "Privzeta pot kaže na tunelski vmesnik.";
 "network_residualScopedDNS" = "Razreševalnik DNS, vezan na tunel, je morda še dejaven.";
 "network_residualSearchDomain" = "Od tunela je morda ostala iskalna domena.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Vklopite sprejemnik in ga povežite z istim krajevnim omrežjem, nato poskusite znova.";
 "next_permission" = "V sistemskih nastavitvah preverite dovoljenje za krajevno omrežje in ponovite diagnostiko.";
 "next_problem" = "Preglejte tehnične podrobnosti. Če težava ostaja, se obrnite na skrbnika.";
-"next_residual" = "Krajevno omrežje deluje. Ostanke lahko sprosti ponovni zagon odjemalca VPN ali Maca; aplikacija ne zapira drugih procesov.";
+"next_residual" = "Če težava ostaja, znova odprite odjemalca VPN in ponovite diagnostiko. Aplikacija ne odstranjuje vmesnikov drugih aplikacij ali sistemskih storitev.";
 "next_residual_routes" = "Omrežje lahko uporabljate. Če se določena naprava ne odziva, jo preizkusite spodaj. O preostalih poteh vprašajte skrbnika VPN.";
 "next_sharing" = "V sistemskih nastavitvah › Splošno › Deljenje › Deljenje datotek › ⓘ › Možnosti omogočite račun za SMB in vnesite geslo. Na drugem Macu izberite »Poveži kot…«.";
 "next_sharing_nologin" = "V možnostih deljenja datotek omogočite svoj račun za SMB in vnesite geslo. Po želji omogočite dostop gostom v nastavitvah računa Gost. Na drugem Macu izberite »Poveži kot…«.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Popravljeno. Novo preverjanje je potrdilo izboljšanje.";
 "repair_verified_mock" = "Le predlog: simulirano preverjanje je uspelo. Popravilo ni bilo izvedeno. Po uvedbi resničnega popravila ponovite diagnostiko.";
 "repair_waiting_helper" = "Popravilo čaka na pripravljenost pomožne storitve.";
+"report_copied" = "Kopirano";
+"report_copy" = "Kopiraj";
+"report_copy_failed" = "Poročila ni bilo mogoče kopirati. Izberite besedilo in pritisnite ⌘C.";
 "report_preview" = "Predogled poročila";
 "report_redacted" = "Poročilo vsebuje le očiščene podatke seje. Pred shranjevanjem ga preglejte.";
 "resource" = "Vir";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Krajevni sprejemnik ni bil najden; to samo ne dokazuje okvare omrežja.";
 "result_permission" = "Krajevnega odkrivanja ni bilo mogoče zagnati zaradi zavrnjenega dostopa.";
 "result_problem" = "Preverjanje je odkrilo možno težavo.";
-"result_residual" = "Preverjanja so uspela; odjemalec VPN je pustil neaktivne tunelske vmesnike brez poti.";
+"result_residual" = "Ostali so neuporabljeni vmesniki predora. Sam njihov obstoj ne dokazuje omrežne napake.";
 "result_residual_routes" = "Preverjanja niso odkrila težav s krajevnim omrežjem ali internetom. Po prekinitvi VPN so ostale tunelske poti.";
 "result_sharing" = "Omrežna preverjanja so uspela; račun nima shranjenega gesla SMB, zato se drugi Maci ne morejo prijaviti v deljene mape.";
 "result_sharing_nologin" = "Omrežna preverjanja so uspela, vendar Mac zavrača goste in račun nima shranjenega gesla SMB; v mape se nihče ne more prijaviti.";
@@ -342,7 +348,7 @@
 "state_problem" = "Možna težava z omrežjem";
 "state_problem_detail" = "Preglejte preverjanja in predlagani naslednji korak.";
 "state_residual" = "Omrežje deluje, ostanki VPN ostajajo";
-"state_residual_detail" = "Preverjanja so uspela. Odjemalec VPN je pustil neaktivne tunelske vmesnike; običajna popravila so blokirana, dokler ne izginejo.";
+"state_residual_detail" = "Ostali so neuporabljeni vmesniki predora. Sam njihov obstoj ne dokazuje omrežne napake.";
 "state_residual_routes" = "Krajevno omrežje in internet delujeta";
 "state_residual_routes_detail" = "Preverjanja krajevne poti, DNS in interneta so uspela. Preostale tunelske poti zahtevajo ločeno presojo; spremembe omrežja so blokirane.";
 "state_sharing" = "Omrežje deluje; ta Mac ni pripravljen na deljenje datotek";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "VPN ni dejaven. Lahko zaženete diagnostiko.";
 "vpn_inactive_mock" = "VPN je v tej simulaciji videti nedejaven";
 "vpn_incomplete" = "Celotnega stanja omrežja ni mogoče prebrati. Spremembe so ustavljene.";
-"vpn_leftover_interfaces" = "VPN sporoča prekinitev, neaktivni tunelski vmesniki pa ostajajo. Običajne spremembe so ustavljene.";
+"vpn_leftover_interfaces" = "Storitve VPN sporočajo prekinitev povezave, vendar so ostali vmesniki predora. Običajne omrežne spremembe ostajajo blokirane.";
 "vpn_leftover_routes" = "VPN sporoča prekinitev, tunelske poti pa ostajajo. Spremembe omrežja so začasno ustavljene.";
 "vpn_missing_tunnel" = "Pot ali razreševalnik kaže na manjkajoči tunel. Spremembe omrežja so ustavljene.";
 "vpn_stale_repair" = "Popraviti je mogoče le preverjene preostale poti VPN.";

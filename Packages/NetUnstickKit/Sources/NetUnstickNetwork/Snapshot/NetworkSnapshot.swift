@@ -162,6 +162,9 @@ public struct SanitizedNetworkSnapshot: Codable, Sendable, Equatable {
         EvidenceSanitizer.sanitize([
             .networkStatus: .status(pathAvailable ? .available : .unknown),
             .count: .count(interfaceTypes.count),
+            .interfaceCount: .count(interfaceTypes.count),
+            .routeCount: .count(routeCount), .resolverCount: .count(resolverCount),
+            .collectionErrorCount: .count(errorCodes.count),
             .interfaceType: .interfaceType(interfaceTypes.first ?? .other),
             .errorCode: .errorCode(errorCodes.first ?? "none")
         ])

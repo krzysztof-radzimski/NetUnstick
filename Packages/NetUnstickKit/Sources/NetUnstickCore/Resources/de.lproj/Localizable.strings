@@ -29,6 +29,7 @@
 "check_bonjour" = "Lokale Geräteerkennung";
 "check_cancelled" = "Abgebrochen";
 "check_dns" = "DNS-Einstellungen";
+"check_information" = "Information";
 "check_ok" = "Kein Problem gefunden";
 "check_permission" = "Berechtigung verweigert";
 "check_problem" = "Handlungsbedarf";
@@ -51,9 +52,11 @@
 "device_reachable" = "Das Gerät hat die Verbindung an diesem Port angenommen. Netzwerkpfad und Dienst funktionieren.";
 "device_refused" = "Das Gerät antwortet, verweigert aber diesen Port. Der Dienst ist möglicherweise aus oder nutzt einen anderen Port.";
 "device_screen_sharing_port" = "Bildschirmfreigabe · 5900";
+"device_tab" = "Gerätetest";
 "device_test" = "Verbindung zu einem Gerät testen";
 "device_test_hint" = "Schreibgeschützte TCP-Verbindung zu einem Namen oder einer Adresse im Netzwerk. Name und Port bleiben hier; das Protokoll speichert nur Ergebnis und Schnittstellentyp.";
 "device_test_run" = "Verbindung testen";
+"device_test_running" = "Verbindung zum Gerät wird getestet…";
 "device_timedOut" = "Keine rechtzeitige Antwort. Pakete werden möglicherweise blockiert oder die Antwort nutzt eine andere Route.";
 "device_unknown_result" = "Das Ergebnis konnte nicht bewertet werden.";
 "device_unreachable" = "Dieser Mac hat keine nutzbare Route zum Gerät oder das Gerät antwortet nicht über diese Verbindung.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Keine Standardroute gefunden.";
 "network_noGateway" = "Auf der physischen Verbindung wurde kein Gateway gefunden.";
 "network_noPhysicalLink" = "Keine aktive physische Verbindung.";
-"network_orphanedTunnel" = "Eine Tunnelschnittstelle bleibt ohne aktive Verbindung bestehen.";
+"network_orphanedTunnel" = "Ungenutzte Tunnelschnittstellen bleiben. Ihre Anwesenheit allein beweist keinen Netzwerkfehler.";
 "network_residualDefaultRoute" = "Die Standardroute verweist auf eine Tunnelschnittstelle.";
 "network_residualScopedDNS" = "Ein tunnelgebundener DNS-Resolver ist möglicherweise noch aktiv.";
 "network_residualSearchDomain" = "Eine Suchdomäne des Tunnels ist möglicherweise verblieben.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Stellen Sie sicher, dass der Empfänger eingeschaltet und im selben lokalen Netzwerk ist. Versuchen Sie es dann erneut.";
 "next_permission" = "Prüfen Sie die Berechtigung für das lokale Netzwerk in den Systemeinstellungen und starten Sie die Diagnose erneut.";
 "next_problem" = "Prüfen Sie die technischen Details. Besteht das Problem weiter, wenden Sie sich an Ihre Administration.";
-"next_residual" = "Das lokale Netzwerk funktioniert. Beenden und öffnen Sie den VPN-Client erneut oder starten Sie den Mac neu, um die Reste zu entfernen. Die App beendet keine fremden Prozesse.";
+"next_residual" = "Falls das Problem anhält, öffne den VPN-Client erneut und wiederhole die Diagnose. Die App entfernt keine Schnittstellen anderer Apps oder Systemdienste.";
 "next_residual_routes" = "Sie können das Netzwerk nutzen. Antwortet ein bestimmtes Gerät nicht, testen Sie seine Verbindung unten. Fragen Sie Ihre VPN-Administration nach den verbliebenen Routen.";
 "next_sharing" = "Öffnen Sie Systemeinstellungen › Allgemein › Teilen › Dateifreigabe › ⓘ › Optionen … Aktivieren Sie Ihr Konto unter „Dateien und Ordner über SMB teilen“ und geben Sie Ihr Passwort ein. Verwenden Sie dann auf dem anderen Mac „Verbinden als …“.";
 "next_sharing_nologin" = "Öffnen Sie Systemeinstellungen › Allgemein › Teilen › Dateifreigabe › ⓘ › Optionen … Aktivieren Sie Ihr Konto unter „Dateien und Ordner über SMB teilen“ und geben Sie Ihr Passwort ein. Optional können Sie unter Benutzer:innen & Gruppen › Gastbenutzer „Gästen den Zugriff auf geteilte Ordner erlauben“ aktivieren. Verwenden Sie dann „Verbinden als …“ auf dem anderen Mac.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Repariert. Eine erneute Prüfung hat die Verbesserung bestätigt.";
 "repair_verified_mock" = "Nur Vorschlag: Die simulierte Prüfung war erfolgreich. Es wurde keine Reparatur durchgeführt. Starten Sie die Diagnose erneut, sobald eine echte Reparatur integriert ist.";
 "repair_waiting_helper" = "Die Reparatur wartet auf die Bereitschaft des Hilfsdienstes.";
+"report_copied" = "Kopiert";
+"report_copy" = "Kopieren";
+"report_copy_failed" = "Der Bericht konnte nicht kopiert werden. Markiere den Text und drücke ⌘C.";
 "report_preview" = "Berichtsvorschau";
 "report_redacted" = "Enthält nur bereinigte Sitzungsdaten. Prüfen Sie diese vor dem Speichern.";
 "resource" = "Ressource";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Kein lokaler Empfänger gefunden; dies beweist keinen Netzwerkfehler.";
 "result_permission" = "Die lokale Geräteerkennung konnte wegen verweigertem Zugriff nicht ausgeführt werden.";
 "result_problem" = "Eine Prüfung hat ein mögliches Problem ergeben.";
-"result_residual" = "Die Prüfungen waren erfolgreich; der VPN-Client hat inaktive Tunnelschnittstellen ohne Routen zurückgelassen.";
+"result_residual" = "Ungenutzte Tunnelschnittstellen bleiben. Ihre Anwesenheit allein beweist keinen Netzwerkfehler.";
 "result_residual_routes" = "Kein Problem mit dem aktuellen lokalen Netzwerk oder Internetzugang gefunden. Nach dem Trennen des VPN-Dienstes sind Tunnelrouten verblieben.";
 "result_sharing" = "Die Netzwerkprüfungen waren erfolgreich; für Ihr Konto ist kein SMB-Passwort gespeichert. Andere Macs können sich daher nicht an den geteilten Ordnern dieses Mac anmelden.";
 "result_sharing_nologin" = "Die Netzwerkprüfungen waren erfolgreich, aber dieser Mac verweigert Gastanmeldungen und für Ihr Konto ist kein SMB-Passwort gespeichert. Kein Computer kann sich an seinen geteilten Ordnern anmelden.";
@@ -342,7 +348,7 @@
 "state_problem" = "Mögliches Netzwerkproblem";
 "state_problem_detail" = "Prüfen Sie die Ergebnisse und den vorgeschlagenen nächsten Schritt.";
 "state_residual" = "Netzwerk funktioniert, VPN-Reste vorhanden";
-"state_residual_detail" = "Die Prüfungen waren erfolgreich. Der VPN-Client hat inaktive Tunnelschnittstellen zurückgelassen; normale Netzwerkreparaturen bleiben blockiert, bis diese verschwinden.";
+"state_residual_detail" = "Ungenutzte Tunnelschnittstellen bleiben. Ihre Anwesenheit allein beweist keinen Netzwerkfehler.";
 "state_residual_routes" = "Lokales Netzwerk und Internet funktionieren";
 "state_residual_routes_detail" = "Lokale Routen, DNS und Internetprüfungen waren erfolgreich. Verbliebene Tunnelrouten erfordern eine gesonderte Prüfung; Netzwerkänderungen bleiben blockiert.";
 "state_sharing" = "Netzwerk funktioniert; dieser Mac ist nicht zur Dateifreigabe bereit";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "VPN ist inaktiv. Sie können die Diagnose starten.";
 "vpn_inactive_mock" = "VPN scheint in dieser Simulation inaktiv";
 "vpn_incomplete" = "Der Netzwerkstatus konnte nicht vollständig gelesen werden. Netzwerkänderungen sind pausiert.";
-"vpn_leftover_interfaces" = "VPN meldet eine Trennung, aber inaktive Tunnelschnittstellen sind verblieben. Normale Änderungen sind pausiert.";
+"vpn_leftover_interfaces" = "VPN-Dienste melden eine Trennung, aber Tunnelschnittstellen bleiben. Gewöhnliche Netzwerkänderungen sind gesperrt.";
 "vpn_leftover_routes" = "VPN meldet eine Trennung, aber Tunnelrouten sind verblieben. Netzwerkänderungen sind pausiert.";
 "vpn_missing_tunnel" = "Eine Route oder ein Resolver verweist auf einen fehlenden Tunnel. Netzwerkänderungen sind pausiert.";
 "vpn_stale_repair" = "Nur die nachgewiesenen verbliebenen VPN-Routen können repariert werden.";

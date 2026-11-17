@@ -7,7 +7,6 @@ struct DashboardView: View {
     @ObservedObject var store: PresentationStore
     @State private var expandedCheckIDs: Set<String> = []
     @State private var networkDetailsExpanded = false
-    @State private var deviceTestExpanded = false
     @State private var completion = 0
     @State private var observedDiagnosis = false
     @State private var reviewRoutesAfterDiagnosis = false
@@ -25,7 +24,6 @@ struct DashboardView: View {
                 }
                 repairCandidates
                 networkDetails
-                deviceTest
             }
             .padding(28)
             .frame(maxWidth: 800, alignment: .leading)
@@ -58,9 +56,6 @@ struct DashboardView: View {
                 completion += 1
             }
             observedDiagnosis = false
-        }
-        .onChange(of: store.deviceTestRunning) { _, isRunning in
-            if isRunning { deviceTestExpanded = true }
         }
     }
 
@@ -274,7 +269,7 @@ struct DashboardView: View {
             .padding(.vertical, 6)
         } label: {
             HStack {
-                StatusIcon(symbol: check.symbol, tone: StatusTone(outcome: check.resultOutcome), size: 28)
+                StatusIcon(symbol: check.symbol, tone: check.isInformational ? .information : StatusTone(outcome: check.resultOutcome), size: 28)
                 Text(check.title)
                 Spacer(minLength: 8)
                 Text(check.outcome).foregroundStyle(.secondary)
@@ -284,80 +279,4 @@ struct DashboardView: View {
         .transition(.opacity)
     }
 
-    private var deviceTest: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            DisclosureGroup(isExpanded: $deviceTestExpanded) {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text(L10n.text("device_test_hint")).foregroundStyle(.secondary)
-                    ViewThatFits(in: .horizontal) {
-                        HStack(alignment: .top, spacing: 10) {
-                            deviceHostField
-                            devicePortPicker
-                            deviceTestButton
-                        }
-                        VStack(alignment: .leading, spacing: 10) {
-                            deviceHostField
-                            HStack { devicePortPicker; deviceTestButton }
-                        }
-                    }
-                }
-            } label: {
-                Label(L10n.text("device_test"), systemImage: "point.3.connected.trianglepath.dotted")
-                    .labelStyle(StatusLabelStyle())
-            }
-            .accessibilityIdentifier("device.section")
-            .disclosureGroupStyle(FullWidthDisclosureStyle(headerInsets: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20)))
-            // Keep the last result visible even if the input section is collapsed.
-            if let connection = store.deviceConnection {
-                VStack(alignment: .leading, spacing: 8) {
-                    Label(connection.outcome, systemImage: connection.symbol).bold()
-                        .labelStyle(StatusLabelStyle(tone: StatusTone(outcome: connection.resultOutcome)))
-                        .accessibilityIdentifier("device.outcome")
-                    Text(connection.reason).foregroundStyle(.secondary)
-                        .accessibilityIdentifier("device.result")
-                    DisclosureGroup(L10n.text("dashboard_technical_details")) {
-                        Text(connection.technicalDetail).font(.caption.monospaced()).textSelection(.enabled)
-                            .padding(.top, 6)
-                            .accessibilityIdentifier("device.detail")
-                    }
-                }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 20)
-                .transition(.opacity)
-            }
-        }
-        .statusPanel(contentPadding: 0)
-        .animation(resultAnimation, value: deviceTestExpanded)
-        .animation(resultAnimation, value: store.deviceConnection)
-    }
-
-    private var deviceHostField: some View {
-        TextField(L10n.text("device_host"), text: $store.deviceHost)
-            .textFieldStyle(.roundedBorder)
-            .frame(minWidth: 120, idealWidth: 280)
-            .accessibilityIdentifier("device.host")
-            .onSubmit { store.testDeviceConnection() }
-    }
-
-    private var devicePortPicker: some View {
-        Picker(L10n.text("device_port"), selection: $store.devicePort) {
-            Text("SMB · 445").tag("445")
-            Text("AFP · 548").tag("548")
-            Text(L10n.text("device_screen_sharing_port")).tag("5900")
-            Text("SSH · 22").tag("22")
-            Text("HTTP · 80").tag("80")
-        }
-        .labelsHidden()
-        .frame(width: 190)
-        .accessibilityIdentifier("device.port")
-    }
-
-    private var deviceTestButton: some View {
-        HStack {
-            Button(L10n.text("device_test_run")) { store.testDeviceConnection() }
-                .disabled(store.deviceTestRunning || store.historyClearRunning)
-                .accessibilityIdentifier("device.test")
-            if store.deviceTestRunning { ProgressView().controlSize(.small) }
-        }
-    }
 }

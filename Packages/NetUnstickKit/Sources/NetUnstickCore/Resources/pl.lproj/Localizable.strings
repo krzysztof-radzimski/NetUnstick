@@ -29,6 +29,7 @@
 "check_bonjour" = "Wykrywanie lokalne";
 "check_cancelled" = "Anulowano";
 "check_dns" = "Ustawienia DNS";
+"check_information" = "Informacja";
 "check_ok" = "Bez problemu";
 "check_permission" = "Odmowa dostępu";
 "check_problem" = "Wymaga uwagi";
@@ -51,9 +52,11 @@
 "device_reachable" = "Urządzenie przyjęło połączenie na tym porcie. Sieć i nasłuchująca usługa działają.";
 "device_refused" = "Urządzenie odpowiada, ale odrzuca ten port. Usługa może być wyłączona lub używać innego portu.";
 "device_screen_sharing_port" = "Udostępnianie ekranu · 5900";
+"device_tab" = "Test urządzenia";
 "device_test" = "Test połączenia z urządzeniem";
 "device_test_hint" = "Odczytowe połączenie TCP z nazwą lub adresem w Twojej sieci. Nazwa i port zostają tutaj; dziennik aktywności zapisuje tylko wynik i typ interfejsu.";
 "device_test_run" = "Sprawdź połączenie";
+"device_test_running" = "Trwa test połączenia z urządzeniem…";
 "device_timedOut" = "Brak odpowiedzi na czas. Pakiety mogą być blokowane lub odpowiedź wraca inną drogą.";
 "device_unknown_result" = "Nie można ocenić wyniku.";
 "device_unreachable" = "Ten Mac nie ma drogi do urządzenia lub urządzenie nie odpowiada na tym łączu.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Nie znaleziono trasy domyślnej.";
 "network_noGateway" = "Nie znaleziono bramy na fizycznym połączeniu.";
 "network_noPhysicalLink" = "Nie ma aktywnego fizycznego połączenia.";
-"network_orphanedTunnel" = "Pozostał interfejs tunelowy bez aktywnego połączenia.";
+"network_orphanedTunnel" = "Pozostały niewykorzystywane interfejsy tunelowe. Sama ich obecność nie dowodzi awarii sieci.";
 "network_residualDefaultRoute" = "Trasa domyślna wskazuje interfejs tunelowy.";
 "network_residualScopedDNS" = "Resolver powiązany z tunelem może nadal działać.";
 "network_residualSearchDomain" = "Domena wyszukiwania może pochodzić z tunelu.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Upewnij się, że odbiornik jest włączony i korzysta z tej samej sieci lokalnej, a potem spróbuj ponownie.";
 "next_permission" = "Sprawdź uprawnienie do sieci lokalnej w Ustawieniach systemowych, a potem ponów diagnostykę.";
 "next_problem" = "Przejrzyj szczegóły i skontaktuj się z administratorem, jeśli problem trwa.";
-"next_residual" = "Sieć lokalna działa. Aby usunąć pozostałe interfejsy, zamknij i uruchom ponownie klienta VPN albo komputer; aplikacja nie kończy cudzych procesów.";
+"next_residual" = "Jeśli problem nadal występuje, uruchom ponownie klienta VPN i powtórz diagnostykę. Aplikacja nie usuwa interfejsów innych programów ani usług systemowych.";
 "next_residual_routes" = "Możesz korzystać z sieci. Jeśli konkretne urządzenie nie odpowiada, sprawdź połączenie poniżej. Pozostałe trasy omów z administratorem VPN.";
 "next_sharing" = "Otwórz Ustawienia systemowe › Ogólne › Udostępnianie › Udostępnianie plików › ⓘ › Opcje…, włącz swoje konto w „Udostępnianie plików i folderów za pomocą SMB” i podaj hasło; potem na drugim Macu wybierz „Połącz jako…”.";
 "next_sharing_nologin" = "Otwórz Ustawienia systemowe › Ogólne › Udostępnianie › Udostępnianie plików › ⓘ › Opcje…, włącz swoje konto w „Udostępnianie plików i folderów za pomocą SMB” i podaj hasło. Opcjonalnie w Użytkownicy i grupy › Gość włącz „Zezwalaj gościom na łączenie się z udostępnianymi folderami”. Potem na drugim Macu wybierz „Połącz jako…”.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Naprawiono — ponowny check potwierdził poprawę.";
 "repair_verified_mock" = "Tylko kandydat: symulowana kontrola przeszła. Nie wykonano naprawy. Po podłączeniu naprawy ponów diagnostykę.";
 "repair_waiting_helper" = "Naprawa czeka na przygotowanie helpera.";
+"report_copied" = "Skopiowano";
+"report_copy" = "Kopiuj";
+"report_copy_failed" = "Nie udało się skopiować raportu. Zaznacz jego tekst i naciśnij ⌘C.";
 "report_preview" = "Podgląd raportu";
 "report_redacted" = "Raport zawiera tylko oczyszczone dane sesji. Sprawdź go przed zapisaniem.";
 "resource" = "Zasób";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Nie znaleziono lokalnego odbiornika; samo to nie dowodzi awarii sieci.";
 "result_permission" = "Odkrywanie lokalne nie mogło się uruchomić, ponieważ system odmówił dostępu.";
 "result_problem" = "Kontrola wykryła możliwy problem.";
-"result_residual" = "Kontrole przeszły; klient VPN zostawił nieaktywne interfejsy tunelowe bez tras.";
+"result_residual" = "Pozostały niewykorzystywane interfejsy tunelowe. Sama ich obecność nie dowodzi awarii sieci.";
 "result_residual_routes" = "Nie wykryto problemu w bieżącej sieci lokalnej ani dostępie do internetu. W systemie nadal są trasy tunelowe po rozłączonej usłudze VPN.";
 "result_sharing" = "Kontrole sieci przeszły; Twoje konto nie ma zapisanego hasła SMB, więc inne komputery Mac nie mogą zalogować się do udostępnionych folderów tego Maca.";
 "result_sharing_nologin" = "Kontrole sieci przeszły, ale ten Mac odrzuca logowanie gościa, a Twoje konto nie ma zapisanego hasła SMB, więc żaden komputer nie zaloguje się do jego udostępnionych folderów.";
@@ -342,7 +348,7 @@
 "state_problem" = "Możliwy problem z siecią";
 "state_problem_detail" = "Sprawdź kontrole i sugerowany następny krok.";
 "state_residual" = "Sieć działa, pozostały ślady VPN";
-"state_residual_detail" = "Kontrole przeszły. Klient VPN zostawił nieaktywne interfejsy tunelowe; zwykłe naprawy sieci pozostają zablokowane, dopóki nie znikną.";
+"state_residual_detail" = "Pozostały niewykorzystywane interfejsy tunelowe. Sama ich obecność nie dowodzi awarii sieci.";
 "state_residual_routes" = "Sieć lokalna i internet działają";
 "state_residual_routes_detail" = "Kontrole trasy lokalnej, DNS i internetu przeszły. Pozostałe trasy tunelowe wymagają osobnej oceny; zmiany sieci pozostają zablokowane.";
 "state_sharing" = "Sieć działa; ten Mac nie jest gotowy do udostępniania plików";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "VPN nieaktywny. Możesz uruchomić diagnostykę.";
 "vpn_inactive_mock" = "VPN wygląda na nieaktywny w tej symulacji";
 "vpn_incomplete" = "Nie udało się w pełni odczytać stanu sieci. Zmiany sieci są zablokowane do ponownej oceny.";
-"vpn_leftover_interfaces" = "Usługa VPN zgłasza rozłączenie, ale klient VPN zostawił nieaktywne interfejsy tunelowe. Zwykłe zmiany sieci są zablokowane.";
+"vpn_leftover_interfaces" = "Usługi VPN zgłaszają rozłączenie, ale pozostały interfejsy tunelowe. Zwykłe zmiany sieci są zablokowane.";
 "vpn_leftover_routes" = "Usługa VPN zgłasza rozłączenie, ale w systemie pozostały trasy tunelowe. Zmiany sieci są zablokowane.";
 "vpn_missing_tunnel" = "Trasa lub resolver wskazuje nieobecny tunel. Zmiany sieci są zablokowane do ponownej oceny.";
 "vpn_stale_repair" = "Wykryto trasy pozostałe po rozłączeniu VPN. Dostępna jest tylko naprawa dokładnie tych tras.";

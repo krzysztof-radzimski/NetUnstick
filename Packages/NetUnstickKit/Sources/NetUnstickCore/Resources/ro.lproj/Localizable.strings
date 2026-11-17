@@ -29,6 +29,7 @@
 "check_bonjour" = "Descoperire locală";
 "check_cancelled" = "Anulat";
 "check_dns" = "Configurări DNS";
+"check_information" = "Informație";
 "check_ok" = "Nicio problemă găsită";
 "check_permission" = "Permisiune refuzată";
 "check_problem" = "Necesită atenție";
@@ -51,9 +52,11 @@
 "device_reachable" = "Dispozitivul a acceptat conexiunea pe acest port. Calea de rețea și serviciul funcționează.";
 "device_refused" = "Dispozitivul răspunde, dar refuză acest port. Serviciul poate fi oprit sau poate folosi alt port.";
 "device_screen_sharing_port" = "Partajare ecran · 5900";
+"device_tab" = "Test dispozitiv";
 "device_test" = "Testarea conexiunii cu un dispozitiv";
 "device_test_hint" = "Conexiune TCP doar pentru verificare la un nume sau o adresă din rețea. Numele și portul rămân aici; istoricul păstrează doar rezultatul și tipul interfeței.";
 "device_test_run" = "Testează conexiunea";
+"device_test_running" = "Se testează conexiunea cu dispozitivul…";
 "device_timedOut" = "Nu a sosit un răspuns la timp. Pachetele pot fi blocate sau răspunsul poate folosi altă rută.";
 "device_unknown_result" = "Rezultatul nu a putut fi evaluat.";
 "device_unreachable" = "Acest Mac nu are o rută utilizabilă către dispozitiv sau dispozitivul nu răspunde pe această legătură.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Nu s-a găsit o rută implicită.";
 "network_noGateway" = "Nu s-a găsit un gateway pe conexiunea fizică.";
 "network_noPhysicalLink" = "Nu există conexiune fizică activă.";
-"network_orphanedTunnel" = "A rămas o interfață de tunel fără conexiune activă.";
+"network_orphanedTunnel" = "Au rămas interfețe tunel neutilizate. Simpla lor prezență nu dovedește o defecțiune de rețea.";
 "network_residualDefaultRoute" = "Ruta implicită indică o interfață de tunel.";
 "network_residualScopedDNS" = "Un resolver DNS asociat tunelului poate fi încă activ.";
 "network_residualSearchDomain" = "Poate exista un domeniu de căutare rămas din tunel.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Asigurați-vă că receptorul este pornit și în aceeași rețea locală, apoi reîncercați.";
 "next_permission" = "Verificați permisiunea pentru rețeaua locală în Configurări sistem, apoi rulați din nou diagnosticarea.";
 "next_problem" = "Consultați detaliile tehnice și contactați administratorul dacă problema persistă.";
-"next_residual" = "Rețeaua locală funcționează. Pentru a elimina interfețele rămase, închideți și redeschideți clientul VPN sau reporniți Mac-ul; aplicația nu oprește alte procese.";
+"next_residual" = "Dacă problema persistă, redeschideți clientul VPN și repetați diagnosticul. Aplicația nu elimină interfețe ale altor aplicații sau servicii de sistem.";
 "next_residual_routes" = "Puteți folosi rețeaua. Dacă un dispozitiv nu răspunde, testați-i conexiunea mai jos. Întrebați administratorul VPN despre rutele rămase.";
 "next_sharing" = "Deschideți Configurări sistem › General › Partajare › Partajare fișiere › ⓘ › Opțiuni… Activați contul în „Partajare fișiere și dosare utilizând SMB” și introduceți parola; apoi folosiți „Conectare ca…” pe celălalt Mac.";
 "next_sharing_nologin" = "Deschideți Configurări sistem › General › Partajare › Partajare fișiere › ⓘ › Opțiuni… Activați contul în „Partajare fișiere și dosare utilizând SMB” și introduceți parola. Opțional, permiteți oaspeți în Utilizatori și grupuri › Utilizator oaspete › „Permite conectarea oaspeților la dosarele partajate”. Apoi folosiți „Conectare ca…” pe celălalt Mac.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Reparat. O verificare nouă a confirmat îmbunătățirea.";
 "repair_verified_mock" = "Doar propunere: verificarea simulată a trecut. Nu s-a efectuat nicio reparație. Rulați din nou diagnosticarea după integrarea unei reparații reale.";
 "repair_waiting_helper" = "Reparația așteaptă pregătirea serviciului auxiliar.";
+"report_copied" = "Copiat";
+"report_copy" = "Copiază";
+"report_copy_failed" = "Raportul nu a putut fi copiat. Selectați textul și apăsați ⌘C.";
 "report_preview" = "Previzualizarea raportului";
 "report_redacted" = "Sunt incluse doar datele sesiunii fără informații sensibile. Verificați-le înainte de salvare.";
 "resource" = "Resursă";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Nu s-a găsit niciun receptor local; aceasta nu dovedește o defecțiune a rețelei.";
 "result_permission" = "Descoperirea locală nu s-a executat deoarece accesul a fost refuzat.";
 "result_problem" = "O verificare a găsit o posibilă problemă.";
-"result_residual" = "Verificările au trecut; clientul VPN a lăsat interfețe de tunel inactive, fără rute.";
+"result_residual" = "Au rămas interfețe tunel neutilizate. Simpla lor prezență nu dovedește o defecțiune de rețea.";
 "result_residual_routes" = "Nu s-a găsit nicio problemă cu rețeaua locală sau accesul actual la internet. Au rămas rute de tunel după deconectarea serviciului VPN.";
 "result_sharing" = "Verificările rețelei au trecut; contul dvs. nu are o parolă SMB salvată, astfel încât alte Mac-uri nu se pot autentifica în dosarele partajate ale acestui Mac.";
 "result_sharing_nologin" = "Verificările au trecut, dar acest Mac refuză oaspeții și contul dvs. nu are o parolă SMB salvată; niciun computer nu se poate autentifica în dosarele partajate.";
@@ -342,7 +348,7 @@
 "state_problem" = "Posibilă problemă de rețea";
 "state_problem_detail" = "Consultați verificările și pasul următor recomandat.";
 "state_residual" = "Rețeaua funcționează, au rămas urme VPN";
-"state_residual_detail" = "Verificările au trecut. Clientul VPN a lăsat interfețe de tunel inactive; reparațiile obișnuite rămân blocate până la dispariția lor.";
+"state_residual_detail" = "Au rămas interfețe tunel neutilizate. Simpla lor prezență nu dovedește o defecțiune de rețea.";
 "state_residual_routes" = "Rețeaua locală și internetul funcționează";
 "state_residual_routes_detail" = "Verificările rutelor locale, DNS și internet au trecut. Rutele de tunel rămase necesită o evaluare separată; modificările rețelei rămân blocate.";
 "state_sharing" = "Rețeaua funcționează; acest Mac nu este pregătit să partajeze fișiere";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "VPN este inactiv. Puteți rula diagnosticarea.";
 "vpn_inactive_mock" = "VPN pare inactiv în această simulare";
 "vpn_incomplete" = "Starea rețelei nu a putut fi citită complet. Modificările sunt suspendate.";
-"vpn_leftover_interfaces" = "VPN indică deconectare, dar au rămas interfețe de tunel inactive. Modificările obișnuite sunt suspendate.";
+"vpn_leftover_interfaces" = "Serviciile VPN raportează deconectarea, dar au rămas interfețe tunel. Modificările obișnuite ale rețelei rămân blocate.";
 "vpn_leftover_routes" = "VPN indică deconectare, dar au rămas rute de tunel. Modificările rețelei sunt suspendate.";
 "vpn_missing_tunnel" = "O rută sau un resolver indică un tunel lipsă. Modificările rețelei sunt suspendate.";
 "vpn_stale_repair" = "Se pot repara doar rutele VPN reziduale verificate.";

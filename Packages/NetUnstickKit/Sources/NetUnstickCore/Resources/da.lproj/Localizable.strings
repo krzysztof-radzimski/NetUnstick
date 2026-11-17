@@ -29,6 +29,7 @@
 "check_bonjour" = "Lokal opdagelse";
 "check_cancelled" = "Annulleret";
 "check_dns" = "DNS-indstillinger";
+"check_information" = "Information";
 "check_ok" = "Ingen fejl fundet";
 "check_permission" = "Tilladelse afvist";
 "check_problem" = "Kræver opmærksomhed";
@@ -51,9 +52,11 @@
 "device_reachable" = "Enheden accepterede portforbindelsen. Netværksstien og tjenesten virker.";
 "device_refused" = "Enheden svarer, men afviser porten. Tjenesten kan være slukket eller bruge en anden port.";
 "device_screen_sharing_port" = "Skærmdeling · 5900";
+"device_tab" = "Enhedstest";
 "device_test" = "Forbindelse til en enhed";
 "device_test_hint" = "Test af TCP-forbindelse uden ændringer. Navn og port bliver i vinduet; historikken gemmer kun resultat og grænsefladetype.";
 "device_test_run" = "Test forbindelse";
+"device_test_running" = "Tester forbindelsen til enheden…";
 "device_timedOut" = "Intet svar i tide. Pakker kan blokeres, eller svaret kan bruge en anden rute.";
 "device_unknown_result" = "Resultatet kunne ikke vurderes.";
 "device_unreachable" = "Denne Mac har ingen brugbar rute til enheden, eller den svarer ikke på forbindelsen.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Ingen standardrute fundet.";
 "network_noGateway" = "Ingen gateway på den fysiske forbindelse.";
 "network_noPhysicalLink" = "Ingen aktiv fysisk forbindelse.";
-"network_orphanedTunnel" = "En tunnelgrænseflade er tilbage uden aktiv forbindelse.";
+"network_orphanedTunnel" = "Ubrugte tunnelgrænseflader er tilbage. Deres tilstedeværelse alene beviser ikke en netværksfejl.";
 "network_residualDefaultRoute" = "Standardruten peger på en tunnel.";
 "network_residualScopedDNS" = "En tunnelbundet DNS-resolver kan stadig være aktiv.";
 "network_residualSearchDomain" = "Et søgedomæne fra tunnelen kan være tilbage.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Kontroller, at modtageren er tændt og på samme lokale netværk. Prøv igen.";
 "next_permission" = "Kontroller tilladelse til lokalt netværk i Systemindstillinger, og kør diagnostik igen.";
 "next_problem" = "Se de tekniske detaljer; kontakt administratoren, hvis problemet fortsætter.";
-"next_residual" = "Det lokale netværk virker. Luk og genåbn VPN-klienten eller genstart Mac for at fjerne resterne. Appen afslutter ikke andre processer.";
+"next_residual" = "Hvis problemet fortsætter, skal du genåbne VPN-klienten og gentage diagnostikken. Appen fjerner ikke grænseflader fra andre apps eller systemtjenester.";
 "next_residual_routes" = "Du kan bruge netværket. Test forbindelsen nedenfor, hvis en enhed ikke svarer. Spørg VPN-administratoren om de resterende ruter.";
 "next_sharing" = "Åbn Systemindstillinger › Generelt › Deling › Fildeling › ⓘ › Indstillinger…, aktiver kontoen under SMB-fildeling, og indtast adgangskoden. Vælg derefter “Opret forbindelse som…” på den anden Mac.";
 "next_sharing_nologin" = "Aktiver kontoen til SMB i Systemindstillinger › Generelt › Deling › Fildeling › ⓘ › Indstillinger…, og indtast adgangskoden. Du kan tillade gæster under Brugere og grupper › Gæst › adgang til delte mapper. Vælg så “Opret forbindelse som…” på den anden Mac.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Repareret. En ny kontrol bekræftede forbedringen.";
 "repair_verified_mock" = "Kun forslag: den simulerede kontrol lykkedes. Ingen reparation er udført. Kør diagnostik igen efter integration af en reel reparation.";
 "repair_waiting_helper" = "Reparationen venter på hjælpeprogrammet.";
+"report_copied" = "Kopieret";
+"report_copy" = "Kopiér";
+"report_copy_failed" = "Rapporten kunne ikke kopieres. Markér teksten, og tryk på ⌘C.";
 "report_preview" = "Rapportvisning";
 "report_redacted" = "Kun rensede sessionsdata. Gennemgå dem før gemning.";
 "resource" = "Ressource";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Ingen lokal modtager fundet; det beviser ikke en netværksfejl.";
 "result_permission" = "Lokal opdagelse blev afvist af systemet.";
 "result_problem" = "En kontrol fandt et muligt problem.";
-"result_residual" = "Kontrollerne lykkedes; VPN-klienten efterlod inaktive tunneler uden ruter.";
+"result_residual" = "Ubrugte tunnelgrænseflader er tilbage. Deres tilstedeværelse alene beviser ikke en netværksfejl.";
 "result_residual_routes" = "Ingen fejl i det aktuelle lokale netværk eller internet. Tunnelruter er tilbage efter VPN-afbrydelse.";
 "result_sharing" = "Netværkskontrollerne lykkedes. Din konto mangler en gemt SMB-adgangskode; andre Mac-computere kan ikke logge ind på delte mapper.";
 "result_sharing_nologin" = "Netværkskontrollerne lykkedes, men denne Mac afviser gæster, og kontoen mangler SMB-adgangskode. Ingen computer kan logge ind på de delte mapper.";
@@ -342,7 +348,7 @@
 "state_problem" = "Der kan være et netværksproblem";
 "state_problem_detail" = "Se kontrollerne og det foreslåede næste trin.";
 "state_residual" = "Netværket virker; VPN-rester er tilbage";
-"state_residual_detail" = "Kontrollerne lykkedes. VPN-klienten efterlod inaktive tunnelgrænseflader; almindelige reparationer er blokeret, indtil de forsvinder.";
+"state_residual_detail" = "Ubrugte tunnelgrænseflader er tilbage. Deres tilstedeværelse alene beviser ikke en netværksfejl.";
 "state_residual_routes" = "Lokalt netværk og internet virker";
 "state_residual_routes_detail" = "Lokale ruter, DNS og internet bestod kontrollen. Tilbageværende tunnelruter kræver særskilt vurdering; ændringer er fortsat blokeret.";
 "state_sharing" = "Netværket virker; denne Mac er ikke klar til fildeling";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "VPN er inaktiv. Du kan køre diagnostik.";
 "vpn_inactive_mock" = "VPN ser inaktiv ud i denne simulering";
 "vpn_incomplete" = "Netværksstatus kunne ikke læses fuldt. Ændringer er sat på pause.";
-"vpn_leftover_interfaces" = "VPN melder afbrudt, men inaktive tunnelgrænseflader er tilbage. Almindelige ændringer er sat på pause.";
+"vpn_leftover_interfaces" = "VPN-tjenester melder afbrudt, men tunnelgrænseflader er tilbage. Almindelige netværksændringer er blokeret.";
 "vpn_leftover_routes" = "VPN melder afbrudt, men tunnelruter er tilbage. Ændringer er sat på pause.";
 "vpn_missing_tunnel" = "En rute eller resolver peger på en manglende tunnel. Ændringer er sat på pause.";
 "vpn_stale_repair" = "Kun bekræftede VPN-resteruter kan repareres.";

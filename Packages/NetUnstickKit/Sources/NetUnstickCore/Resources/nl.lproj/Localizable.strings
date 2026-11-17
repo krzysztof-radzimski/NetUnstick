@@ -29,6 +29,7 @@
 "check_bonjour" = "Lokale detectie";
 "check_cancelled" = "Geannuleerd";
 "check_dns" = "DNS-instellingen";
+"check_information" = "Informatie";
 "check_ok" = "Geen probleem gevonden";
 "check_permission" = "Toestemming geweigerd";
 "check_problem" = "Aandacht vereist";
@@ -51,9 +52,11 @@
 "device_reachable" = "Het apparaat accepteert de verbinding op deze poort. Het netwerkpad en de luisterende service werken.";
 "device_refused" = "Het apparaat reageert maar weigert deze poort. De service staat mogelijk uit of gebruikt een andere poort.";
 "device_screen_sharing_port" = "Schermdeling · 5900";
+"device_tab" = "Apparaattest";
 "device_test" = "Verbinding met een apparaat testen";
 "device_test_hint" = "TCP-verbinding zonder wijzigingen met een naam of adres op uw netwerk. Naam en poort blijven hier; het logboek bewaart alleen de uitkomst en het interfacetype.";
 "device_test_run" = "Verbinding testen";
+"device_test_running" = "Verbinding met het apparaat testen…";
 "device_timedOut" = "Geen tijdig antwoord ontvangen. Pakketten kunnen geblokkeerd zijn of het antwoord kan een andere route gebruiken.";
 "device_unknown_result" = "Het resultaat kon niet worden beoordeeld.";
 "device_unreachable" = "Deze Mac heeft geen bruikbare route naar het apparaat, of het apparaat reageert niet op deze verbinding.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Geen standaardroute gevonden.";
 "network_noGateway" = "Geen gateway gevonden op de fysieke verbinding.";
 "network_noPhysicalLink" = "Geen actieve fysieke verbinding.";
-"network_orphanedTunnel" = "Er blijft een tunnelinterface zonder actieve verbinding achter.";
+"network_orphanedTunnel" = "Ongebruikte tunnelinterfaces blijven over. Alleen hun aanwezigheid bewijst geen netwerkstoring.";
 "network_residualDefaultRoute" = "De standaardroute verwijst naar een tunnelinterface.";
 "network_residualScopedDNS" = "Een aan de tunnel gekoppelde DNS-resolver is mogelijk nog actief.";
 "network_residualSearchDomain" = "Er is mogelijk een zoekdomein van de tunnel achtergebleven.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Zorg dat de ontvanger is ingeschakeld en op hetzelfde lokale netwerk zit en probeer het opnieuw.";
 "next_permission" = "Controleer de toestemming voor het lokale netwerk in Systeeminstellingen en voer de diagnose opnieuw uit.";
 "next_problem" = "Bekijk de technische details en neem contact op met de beheerder als het probleem aanhoudt.";
-"next_residual" = "Het lokale netwerk werkt. Sluit en heropen de VPN-client of herstart de Mac om de restanten te verwijderen; de app beëindigt geen andere processen.";
+"next_residual" = "Als het probleem blijft bestaan, heropen de VPN-client en voer de diagnose opnieuw uit. De app verwijdert geen interfaces van andere apps of systeemdiensten.";
 "next_residual_routes" = "U kunt het netwerk gebruiken. Als een apparaat niet reageert, test dan hieronder de verbinding. Vraag uw VPN-beheerder naar de resterende routes.";
 "next_sharing" = "Open Systeeminstellingen › Algemeen › Delen › Bestandsdeling › ⓘ › Opties… Schakel uw account in onder ‘Deel bestanden en mappen via SMB’ en voer uw wachtwoord in. Gebruik daarna ‘Verbind als…’ op de andere Mac.";
 "next_sharing_nologin" = "Open Systeeminstellingen › Algemeen › Delen › Bestandsdeling › ⓘ › Opties… Schakel uw account in onder ‘Deel bestanden en mappen via SMB’ en voer uw wachtwoord in. Sta eventueel gasten toe via Gebruikers en groepen › Gastgebruiker › ‘Sta toe dat gasten verbinding maken met gedeelde mappen’. Gebruik daarna ‘Verbind als…’ op de andere Mac.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Gerepareerd. Een nieuwe controle heeft de verbetering bevestigd.";
 "repair_verified_mock" = "Alleen een voorstel: de gesimuleerde controle is geslaagd. Er is geen reparatie uitgevoerd. Voer de diagnose opnieuw uit wanneer een echte reparatie is geïntegreerd.";
 "repair_waiting_helper" = "De reparatie wacht tot de hulpservice gereed is.";
+"report_copied" = "Gekopieerd";
+"report_copy" = "Kopiëren";
+"report_copy_failed" = "Het rapport kon niet worden gekopieerd. Selecteer de tekst en druk op ⌘C.";
 "report_preview" = "Rapportvoorvertoning";
 "report_redacted" = "Bevat alleen geschoonde sessiegegevens. Controleer deze voordat u opslaat.";
 "resource" = "Bron";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Geen lokale ontvanger gevonden; dit bewijst geen netwerkstoring.";
 "result_permission" = "Lokale detectie kon niet worden uitgevoerd omdat toegang is geweigerd.";
 "result_problem" = "Een controle heeft een mogelijk probleem gevonden.";
-"result_residual" = "De controles zijn geslaagd; de VPN-client heeft inactieve tunnelinterfaces zonder routes achtergelaten.";
+"result_residual" = "Ongebruikte tunnelinterfaces blijven over. Alleen hun aanwezigheid bewijst geen netwerkstoring.";
 "result_residual_routes" = "Geen probleem gevonden met het huidige lokale netwerk of de internettoegang. Er blijven tunnelroutes achter nadat de VPN-service is verbroken.";
 "result_sharing" = "De netwerkcontroles zijn geslaagd; voor uw account is geen SMB-wachtwoord opgeslagen, waardoor andere Macs niet kunnen inloggen op de gedeelde mappen van deze Mac.";
 "result_sharing_nologin" = "De netwerkcontroles zijn geslaagd, maar deze Mac weigert gasttoegang en uw account heeft geen opgeslagen SMB-wachtwoord. Geen enkele computer kan inloggen op de gedeelde mappen.";
@@ -342,7 +348,7 @@
 "state_problem" = "Mogelijk netwerkprobleem";
 "state_problem_detail" = "Bekijk de controles en de voorgestelde vervolgstap.";
 "state_residual" = "Netwerk werkt, VPN-restanten aanwezig";
-"state_residual_detail" = "De controles zijn geslaagd. De VPN-client heeft inactieve tunnelinterfaces achtergelaten; gewone netwerkreparaties blijven geblokkeerd totdat deze verdwijnen.";
+"state_residual_detail" = "Ongebruikte tunnelinterfaces blijven over. Alleen hun aanwezigheid bewijst geen netwerkstoring.";
 "state_residual_routes" = "Lokaal netwerk en internet werken";
 "state_residual_routes_detail" = "Controles van lokale routes, DNS en internet zijn geslaagd. Resterende tunnelroutes vereisen een aparte beoordeling; netwerkwijzigingen blijven geblokkeerd.";
 "state_sharing" = "Netwerk werkt; deze Mac is niet klaar om bestanden te delen";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "VPN is niet actief. U kunt de diagnose starten.";
 "vpn_inactive_mock" = "VPN lijkt niet actief in deze simulatie";
 "vpn_incomplete" = "De netwerkstatus kon niet volledig worden gelezen. Netwerkwijzigingen zijn gepauzeerd.";
-"vpn_leftover_interfaces" = "VPN meldt een verbroken verbinding, maar er blijven inactieve tunnelinterfaces over. Gewone wijzigingen zijn gepauzeerd.";
+"vpn_leftover_interfaces" = "VPN-diensten melden dat de verbinding verbroken is, maar tunnelinterfaces blijven over. Gewone netwerkwijzigingen blijven geblokkeerd.";
 "vpn_leftover_routes" = "VPN meldt een verbroken verbinding, maar er blijven tunnelroutes over. Netwerkwijzigingen zijn gepauzeerd.";
 "vpn_missing_tunnel" = "Een route of resolver verwijst naar een ontbrekende tunnel. Netwerkwijzigingen zijn gepauzeerd.";
 "vpn_stale_repair" = "Alleen de gecontroleerde achtergebleven VPN-routes kunnen worden gerepareerd.";

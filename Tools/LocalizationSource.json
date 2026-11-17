@@ -52,16 +52,16 @@
       "pl": "Sieć działa, pozostały ślady VPN"
     },
     "state_residual_detail": {
-      "en": "The checks passed. The VPN client left inactive tunnel devices behind; ordinary network repairs stay blocked until they disappear.",
-      "pl": "Kontrole przeszły. Klient VPN zostawił nieaktywne interfejsy tunelowe; zwykłe naprawy sieci pozostają zablokowane, dopóki nie znikną."
+      "en": "Unused tunnel interfaces remain. Their presence alone does not prove a network fault.",
+      "pl": "Pozostały niewykorzystywane interfejsy tunelowe. Sama ich obecność nie dowodzi awarii sieci."
     },
     "result_residual": {
-      "en": "The checks passed; the VPN client left inactive tunnel devices without routes.",
-      "pl": "Kontrole przeszły; klient VPN zostawił nieaktywne interfejsy tunelowe bez tras."
+      "en": "Unused tunnel interfaces remain. Their presence alone does not prove a network fault.",
+      "pl": "Pozostały niewykorzystywane interfejsy tunelowe. Sama ich obecność nie dowodzi awarii sieci."
     },
     "next_residual": {
-      "en": "The local network works. To remove the leftover devices, quit and reopen the VPN client or restart the Mac; the app does not terminate other processes.",
-      "pl": "Sieć lokalna działa. Aby usunąć pozostałe interfejsy, zamknij i uruchom ponownie klienta VPN albo komputer; aplikacja nie kończy cudzych procesów."
+      "en": "If problems persist, reopen the VPN client and repeat diagnostics. The app does not remove other apps’ or system services’ interfaces.",
+      "pl": "Jeśli problem nadal występuje, uruchom ponownie klienta VPN i powtórz diagnostykę. Aplikacja nie usuwa interfejsów innych programów ani usług systemowych."
     },
     "state_residual_routes": {
       "en": "Local network and internet work",
@@ -560,8 +560,8 @@
       "pl": "Aktywna konfiguracja PAC może wpływać na łączność po VPN."
     },
     "network_orphanedTunnel": {
-      "en": "A tunnel interface remains without an active connection.",
-      "pl": "Pozostał interfejs tunelowy bez aktywnego połączenia."
+      "en": "Unused tunnel interfaces remain. Their presence alone does not prove a network fault.",
+      "pl": "Pozostały niewykorzystywane interfejsy tunelowe. Sama ich obecność nie dowodzi awarii sieci."
     },
     "network_routingConflict": {
       "en": "The same network has routes through different interfaces; traffic may take the wrong path.",
@@ -712,8 +712,8 @@
       "pl": "VPN nieaktywny. Możesz uruchomić diagnostykę."
     },
     "vpn_leftover_interfaces": {
-      "en": "VPN reports disconnected, but inactive tunnel interfaces remain. Ordinary changes are paused.",
-      "pl": "Usługa VPN zgłasza rozłączenie, ale klient VPN zostawił nieaktywne interfejsy tunelowe. Zwykłe zmiany sieci są zablokowane."
+      "en": "VPN services report disconnected, but tunnel interfaces remain. Ordinary network changes stay blocked.",
+      "pl": "Usługi VPN zgłaszają rozłączenie, ale pozostały interfejsy tunelowe. Zwykłe zmiany sieci są zablokowane."
     },
     "vpn_unknown_interface": {
       "en": "A tunnel interface remains and VPN status is unknown. Network changes are paused.",
@@ -1616,6 +1616,162 @@
     "updates_incompatible": {
       "en": "The new release is not compatible with this system. You can keep using the current app.",
       "pl": "Nowe wydanie nie jest zgodne z tym systemem. Obecna aplikacja nadal działa."
+    },
+    "device_tab": {
+      "bg": "Тест на устройство",
+      "cs": "Test zařízení",
+      "da": "Enhedstest",
+      "de": "Gerätetest",
+      "el": "Δοκιμή συσκευής",
+      "en": "Device test",
+      "es": "Prueba de dispositivo",
+      "et": "Seadme test",
+      "fi": "Laitetesti",
+      "fr": "Test d’appareil",
+      "ga": "Tástáil gléis",
+      "hr": "Test uređaja",
+      "hu": "Eszközteszt",
+      "it": "Test dispositivo",
+      "lt": "Įrenginio testas",
+      "lv": "Ierīces tests",
+      "mt": "Test tal-apparat",
+      "nl": "Apparaattest",
+      "pl": "Test urządzenia",
+      "pt": "Teste de dispositivo",
+      "ro": "Test dispozitiv",
+      "sk": "Test zariadenia",
+      "sl": "Preizkus naprave",
+      "sv": "Enhetstest"
+    },
+    "device_test_running": {
+      "bg": "Тества се връзката с устройството…",
+      "cs": "Probíhá test připojení k zařízení…",
+      "da": "Tester forbindelsen til enheden…",
+      "de": "Verbindung zum Gerät wird getestet…",
+      "el": "Γίνεται δοκιμή σύνδεσης με τη συσκευή…",
+      "en": "Testing the device connection…",
+      "es": "Probando la conexión con el dispositivo…",
+      "et": "Seadme ühenduse testimine…",
+      "fi": "Testataan yhteyttä laitteeseen…",
+      "fr": "Test de la connexion à l’appareil…",
+      "ga": "An nasc leis an ngléas á thástáil…",
+      "hr": "Testiranje veze s uređajem…",
+      "hu": "Az eszközkapcsolat tesztelése…",
+      "it": "Test della connessione al dispositivo…",
+      "lt": "Tikrinamas ryšys su įrenginiu…",
+      "lv": "Tiek pārbaudīts savienojums ar ierīci…",
+      "mt": "Qed tiġi ttestjata l-konnessjoni mal-apparat…",
+      "nl": "Verbinding met het apparaat testen…",
+      "pl": "Trwa test połączenia z urządzeniem…",
+      "pt": "A testar a ligação ao dispositivo…",
+      "ro": "Se testează conexiunea cu dispozitivul…",
+      "sk": "Prebieha test pripojenia k zariadeniu…",
+      "sl": "Preizkušanje povezave z napravo…",
+      "sv": "Testar anslutningen till enheten…"
+    },
+    "report_copy": {
+      "bg": "Копирай",
+      "cs": "Kopírovat",
+      "da": "Kopiér",
+      "de": "Kopieren",
+      "el": "Αντιγραφή",
+      "en": "Copy",
+      "es": "Copiar",
+      "et": "Kopeeri",
+      "fi": "Kopioi",
+      "fr": "Copier",
+      "ga": "Cóipeáil",
+      "hr": "Kopiraj",
+      "hu": "Másolás",
+      "it": "Copia",
+      "lt": "Kopijuoti",
+      "lv": "Kopēt",
+      "mt": "Ikkopja",
+      "nl": "Kopiëren",
+      "pl": "Kopiuj",
+      "pt": "Copiar",
+      "ro": "Copiază",
+      "sk": "Kopírovať",
+      "sl": "Kopiraj",
+      "sv": "Kopiera"
+    },
+    "report_copied": {
+      "bg": "Копирано",
+      "cs": "Zkopírováno",
+      "da": "Kopieret",
+      "de": "Kopiert",
+      "el": "Αντιγράφηκε",
+      "en": "Copied",
+      "es": "Copiado",
+      "et": "Kopeeritud",
+      "fi": "Kopioitu",
+      "fr": "Copié",
+      "ga": "Cóipeáilte",
+      "hr": "Kopirano",
+      "hu": "Másolva",
+      "it": "Copiato",
+      "lt": "Nukopijuota",
+      "lv": "Nokopēts",
+      "mt": "Ikkopjat",
+      "nl": "Gekopieerd",
+      "pl": "Skopiowano",
+      "pt": "Copiado",
+      "ro": "Copiat",
+      "sk": "Skopírované",
+      "sl": "Kopirano",
+      "sv": "Kopierat"
+    },
+    "report_copy_failed": {
+      "bg": "Отчетът не може да се копира. Изберете текста и натиснете ⌘C.",
+      "cs": "Zprávu nelze zkopírovat. Vyberte text a stiskněte ⌘C.",
+      "da": "Rapporten kunne ikke kopieres. Markér teksten, og tryk på ⌘C.",
+      "de": "Der Bericht konnte nicht kopiert werden. Markiere den Text und drücke ⌘C.",
+      "el": "Δεν ήταν δυνατή η αντιγραφή της αναφοράς. Επιλέξτε το κείμενο και πατήστε ⌘C.",
+      "en": "Could not copy the report. Select its text and press ⌘C.",
+      "es": "No se pudo copiar el informe. Selecciona el texto y pulsa ⌘C.",
+      "et": "Aruannet ei saanud kopeerida. Vali tekst ja vajuta ⌘C.",
+      "fi": "Raporttia ei voitu kopioida. Valitse teksti ja paina ⌘C.",
+      "fr": "Impossible de copier le rapport. Sélectionnez le texte et appuyez sur ⌘C.",
+      "ga": "Níorbh fhéidir an tuairisc a chóipeáil. Roghnaigh an téacs agus brúigh ⌘C.",
+      "hr": "Izvješće nije moguće kopirati. Odaberite tekst i pritisnite ⌘C.",
+      "hu": "A jelentés nem másolható. Jelölje ki a szöveget, és nyomja meg a ⌘C billentyűket.",
+      "it": "Impossibile copiare il rapporto. Seleziona il testo e premi ⌘C.",
+      "lt": "Nepavyko nukopijuoti ataskaitos. Pažymėkite tekstą ir paspauskite ⌘C.",
+      "lv": "Neizdevās kopēt pārskatu. Atlasiet tekstu un nospiediet ⌘C.",
+      "mt": "Ma setax jiġi kkupjat ir-rapport. Agħżel it-test u agħfas ⌘C.",
+      "nl": "Het rapport kon niet worden gekopieerd. Selecteer de tekst en druk op ⌘C.",
+      "pl": "Nie udało się skopiować raportu. Zaznacz jego tekst i naciśnij ⌘C.",
+      "pt": "Não foi possível copiar o relatório. Selecione o texto e prima ⌘C.",
+      "ro": "Raportul nu a putut fi copiat. Selectați textul și apăsați ⌘C.",
+      "sk": "Správu sa nepodarilo skopírovať. Vyberte text a stlačte ⌘C.",
+      "sl": "Poročila ni bilo mogoče kopirati. Izberite besedilo in pritisnite ⌘C.",
+      "sv": "Rapporten kunde inte kopieras. Markera texten och tryck på ⌘C."
+    },
+    "check_information": {
+      "bg": "Информация",
+      "cs": "Informace",
+      "da": "Information",
+      "de": "Information",
+      "el": "Πληροφορία",
+      "en": "Information",
+      "es": "Información",
+      "et": "Teave",
+      "fi": "Tietoa",
+      "fr": "Information",
+      "ga": "Eolas",
+      "hr": "Informacija",
+      "hu": "Információ",
+      "it": "Informazione",
+      "lt": "Informacija",
+      "lv": "Informācija",
+      "mt": "Informazzjoni",
+      "nl": "Informatie",
+      "pl": "Informacja",
+      "pt": "Informação",
+      "ro": "Informație",
+      "sk": "Informácia",
+      "sl": "Informacija",
+      "sv": "Information"
     }
   }
 }

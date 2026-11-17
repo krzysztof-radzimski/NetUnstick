@@ -29,6 +29,7 @@
 "check_bonjour" = "Lokālā atklāšana";
 "check_cancelled" = "Atcelts";
 "check_dns" = "DNS iestatījumi";
+"check_information" = "Informācija";
 "check_ok" = "Problēmas nav atrastas";
 "check_permission" = "Atļauja liegta";
 "check_problem" = "Nepieciešama uzmanība";
@@ -51,9 +52,11 @@
 "device_reachable" = "Ierīce pieņēma savienojumu šajā portā. Tīkla ceļš un pakalpojums darbojas.";
 "device_refused" = "Ierīce atbild, bet noraida šo portu. Pakalpojums var būt izslēgts vai izmantot citu portu.";
 "device_screen_sharing_port" = "Ekrāna koplietošana · 5900";
+"device_tab" = "Ierīces tests";
 "device_test" = "Savienojums ar ierīci";
 "device_test_hint" = "TCP pārbaude nemaina iestatījumus. Nosaukums un ports paliek logā; vēsturē saglabā tikai rezultātu un saskarnes veidu.";
 "device_test_run" = "Pārbaudīt savienojumu";
+"device_test_running" = "Tiek pārbaudīts savienojums ar ierīci…";
 "device_timedOut" = "Atbilde nav saņemta laikā. Paketes var būt bloķētas vai atbilde var izmantot citu maršrutu.";
 "device_unknown_result" = "Rezultātu nevarēja novērtēt.";
 "device_unreachable" = "Šim Mac nav derīga maršruta uz ierīci vai ierīce šajā savienojumā neatbild.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Noklusējuma maršruts nav atrasts.";
 "network_noGateway" = "Fiziskajam savienojumam nav atrasta vārteja.";
 "network_noPhysicalLink" = "Nav aktīva fiziska savienojuma.";
-"network_orphanedTunnel" = "Tuneļa saskarne ir palikusi bez aktīva savienojuma.";
+"network_orphanedTunnel" = "Palikušas neizmantotas tuneļa saskarnes. To klātbūtne vien nepierāda tīkla kļūmi.";
 "network_residualDefaultRoute" = "Noklusējuma maršruts norāda uz tuneļa saskarni.";
 "network_residualScopedDNS" = "Ar tuneli saistītais DNS atrisinātājs var būt aktīvs.";
 "network_residualSearchDomain" = "Var būt palicis tuneļa meklēšanas domēns.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Pārliecinieties, ka uztvērējs ir ieslēgts tajā pašā lokālajā tīklā, un mēģiniet vēlreiz.";
 "next_permission" = "Sistēmas iestatījumos pārbaudiet lokālā tīkla atļauju un atkārtojiet diagnostiku.";
 "next_problem" = "Apskatiet tehnisko informāciju; ja problēma saglabājas, sazinieties ar administratoru.";
-"next_residual" = "Lokālais tīkls darbojas. Aizveriet un atveriet VPN klientu vai pārstartējiet Mac, lai noņemtu paliekas. Lietotne neaptur citus procesus.";
+"next_residual" = "Ja problēma saglabājas, atkārtoti atveriet VPN klientu un atkārtojiet diagnostiku. Lietotne nenoņem citu lietotņu vai sistēmas pakalpojumu saskarnes.";
 "next_residual_routes" = "Tīklu var izmantot. Ja ierīce neatbild, pārbaudiet tās savienojumu zemāk. Par atlikušajiem maršrutiem jautājiet VPN administratoram.";
 "next_sharing" = "Atveriet Sistēmas iestatījumi › Vispārīgi › Koplietošana › Failu koplietošana › ⓘ › Opcijas…, iespējojiet kontu SMB koplietošanai un ievadiet paroli. Otrā Mac izvēlieties “Savienoties kā…”.";
 "next_sharing_nologin" = "Iespējojiet kontu SMB sadaļā Sistēmas iestatījumi › Vispārīgi › Koplietošana › Failu koplietošana › ⓘ › Opcijas… un ievadiet paroli. Pēc izvēles atļaujiet viesiem koplietotās mapes sadaļā Lietotāji un grupas › Viesis. Otrā Mac izvēlieties “Savienoties kā…”.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Salabots. Jauna pārbaude apstiprināja uzlabojumu.";
 "repair_verified_mock" = "Tikai ierosinājums: simulētā pārbaude izdevās. Labojums netika veikts. Pēc īsta labojuma ieviešanas atkārtojiet diagnostiku.";
 "repair_waiting_helper" = "Labojums gaida palīgprogrammas gatavību.";
+"report_copied" = "Nokopēts";
+"report_copy" = "Kopēt";
+"report_copy_failed" = "Neizdevās kopēt pārskatu. Atlasiet tekstu un nospiediet ⌘C.";
 "report_preview" = "Pārskata priekšskatījums";
 "report_redacted" = "Iekļauti tikai attīrīti sesijas dati. Pirms saglabāšanas tos pārskatiet.";
 "resource" = "Resurss";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Lokāls uztvērējs nav atrasts; tas nepierāda tīkla kļūmi.";
 "result_permission" = "Lokālā atklāšana nav atļauta.";
 "result_problem" = "Pārbaude atrada iespējamu problēmu.";
-"result_residual" = "Pārbaudes izdevās; VPN klients atstāja neaktīvus tuneļus bez maršrutiem.";
+"result_residual" = "Palikušas neizmantotas tuneļa saskarnes. To klātbūtne vien nepierāda tīkla kļūmi.";
 "result_residual_routes" = "Lokālajā tīklā vai internetā problēmas netika atrastas. Pēc VPN atvienošanas palika tuneļa maršruti.";
 "result_sharing" = "Tīkla pārbaudes izdevās. Kontam nav saglabātas SMB paroles, tāpēc citi Mac nevar pieteikties koplietotajām mapēm.";
 "result_sharing_nologin" = "Tīkla pārbaudes izdevās, bet viesi tiek noraidīti un kontam nav SMB paroles. Neviens dators nevar pieteikties koplietotajām mapēm.";
@@ -342,7 +348,7 @@
 "state_problem" = "Iespējama tīkla problēma";
 "state_problem_detail" = "Apskatiet pārbaudes un ieteikto nākamo soli.";
 "state_residual" = "Tīkls darbojas, ir VPN paliekas";
-"state_residual_detail" = "Pārbaudes izdevās. VPN klients atstāja neaktīvas tuneļa saskarnes; parastie labojumi ir bloķēti, līdz tās pazūd.";
+"state_residual_detail" = "Palikušas neizmantotas tuneļa saskarnes. To klātbūtne vien nepierāda tīkla kļūmi.";
 "state_residual_routes" = "Lokālais tīkls un internets darbojas";
 "state_residual_routes_detail" = "Lokālie maršruti, DNS un internets pārbaudes izturēja. Atlikušie tuneļa maršruti jāvērtē atsevišķi; izmaiņas ir bloķētas.";
 "state_sharing" = "Tīkls darbojas; šis Mac nav gatavs failu koplietošanai";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "VPN ir neaktīvs. Varat palaist diagnostiku.";
 "vpn_inactive_mock" = "Šajā simulācijā VPN šķiet neaktīvs";
 "vpn_incomplete" = "Tīkla statusu nevarēja pilnīgi nolasīt. Izmaiņas ir apturētas.";
-"vpn_leftover_interfaces" = "VPN ziņo par atvienošanu, bet paliek neaktīvas tuneļa saskarnes. Parastās izmaiņas ir apturētas.";
+"vpn_leftover_interfaces" = "VPN pakalpojumi ziņo par atvienošanu, bet palikušas tuneļa saskarnes. Parastās tīkla izmaiņas joprojām ir bloķētas.";
 "vpn_leftover_routes" = "VPN ziņo par atvienošanu, bet tuneļa maršruti paliek. Izmaiņas ir apturētas.";
 "vpn_missing_tunnel" = "Maršruts vai atrisinātājs norāda uz trūkstošu tuneli. Izmaiņas ir apturētas.";
 "vpn_stale_repair" = "Var labot tikai pārbaudītos atlikušos VPN maršrutus.";

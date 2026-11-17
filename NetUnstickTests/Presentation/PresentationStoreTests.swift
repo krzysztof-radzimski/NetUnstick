@@ -23,14 +23,14 @@ import NetUnstickNetwork
     let vpnServices = VPNServiceStatus.disconnected
     func diagnose() async throws -> [OperationResult] {
         let now = Date()
-        func result(_ id: String, _ reason: String, failure: Bool) -> OperationResult {
-            try! OperationResult(operationID: id, name: id, kind: .diagnostic, startedAt: now, endedAt: now,
-                outcome: failure ? .failure : .success,
-                after: EvidenceSanitizer.sanitize([.errorCode: .errorCode(reason)]),
-                error: failure ? try! OperationError(domain: "network_diagnosis", code: reason) : nil)
+        return NetworkCheckKind.allCases.map { kind in
+            let informational = kind == .interfaceConsistency
+            let reason = informational ? "orphanedTunnel" : "healthy"
+            let id = kind.id
+            return try! OperationResult(operationID: id, name: id, kind: .diagnostic, startedAt: now, endedAt: now,
+                outcome: informational ? .skipped : .success,
+                after: EvidenceSanitizer.sanitize([.errorCode: .errorCode(reason)]))
         }
-        return [result("local_subnet_route", "healthy", failure: false),
-                result("interface_consistency", "orphanedTunnel", failure: true)]
     }
     func repairCandidate() -> RepairCandidatePresentation? { nil }
     func refreshVPN(stabilize: Bool) async -> VPNAssessment { .init(state: .unknown, reasonCode: .residualTunnel) }
@@ -55,9 +55,11 @@ import NetUnstickNetwork
                 after: EvidenceSanitizer.sanitize([.errorCode: .errorCode(reason)]),
                 error: failure ? try! OperationError(domain: "file_sharing", code: reason) : nil)
         }
-        return [result("local_subnet_route", "healthy", failure: false),
-                result(FileSharingReadinessCheck.checkID, code, failure: true)] +
-            (residual ? [result("interface_consistency", NetworkCheckReason.orphanedTunnel.rawValue, failure: true)] : [])
+        let network = try await ResidualPresentationService().diagnose().map { check in
+            residual || check.operationID != NetworkCheckKind.interfaceConsistency.id ? check :
+                result(check.operationID, "healthy", failure: false)
+        }
+        return network + [result(FileSharingReadinessCheck.checkID, code, failure: true)]
     }
     func repairCandidate() -> RepairCandidatePresentation? { nil }
     func refreshVPN(stabilize: Bool) async -> VPNAssessment {

@@ -89,22 +89,31 @@ public struct SnapshotDiagnosticCheck: DiagnosticCheck {
         let outcome: OperationOutcome
         switch finalReason {
         case .healthy, .internetReachable: outcome = .success
-        case .dataIncomplete, .environmentLimited, .internetUnavailable, .localRouteMissing: outcome = .skipped
+        case .dataIncomplete, .environmentLimited, .internetUnavailable, .localRouteMissing, .orphanedTunnel: outcome = .skipped
         case .cancelled: outcome = .cancelled
         case .timedOut, .dnsTimeout: outcome = .timedOut
         default: outcome = .failure
         }
-        let evidence = EvidenceSanitizer.sanitize([
-            .checkStatus: .status(outcome == .success ? .passed : outcome == .failure ? .failed : .unknown),
-            .errorCode: .errorCode(finalReason.rawValue),
-            .count: .count(kind == .physicalLink ? Set(snapshot.interfaces.filter { $0.isUp && ($0.type == "wifi" || $0.type == "ethernet" || $0.type == "wired" || $0.type == "cellular") }.flatMap { $0.addresses.map { $0.contains(":") ? "ipv6" : "ipv4" } }).count : snapshot.interfaces.count)
-        ])
+        var fields = NetworkEvidence.details(for: kind, in: snapshot)
+        fields[.checkStatus] = .status(outcome == .success ? .passed : outcome == .failure ? .failed : .unknown)
+        fields[.errorCode] = .errorCode(finalReason.rawValue)
+        let evidence = EvidenceSanitizer.sanitize(fields)
         return try! OperationResult(operationID: id, name: name, kind: .diagnostic,
                                     startedAt: start, endedAt: max(start, context.clock.now()), outcome: outcome,
-                                    after: evidence,
+                                    before: NetworkEvidence.context(snapshot), after: evidence,
                                     error: outcome == .failure || outcome == .timedOut
                                         ? try? OperationError(domain: "network_diagnosis", code: finalReason.rawValue) : nil,
-                                    nextStep: outcome == .success ? NextStep.reviewDetails.rawValue : NextStep.retryCheck.rawValue)
+                                    nextStep: nextStep(for: finalReason).rawValue)
+    }
+    private func nextStep(for reason: NetworkCheckReason) -> NextStep {
+        switch reason {
+        case .healthy, .internetReachable: .reviewDetails
+        case .orphanedTunnel: .restartVPNClient
+        case .residualDefaultRoute, .localRouteViaTunnel, .residualScopedDNS, .resolverOrder,
+             .residualSearchDomain, .routeViaInactiveTunnel, .routingConflict: .verifyVPN
+        case .activePAC, .activeProxy: .contactSupport
+        default: .retryCheck
+        }
     }
     private func boundedDecision() async -> NetworkCheckReason {
         // The bounded race also handles probes that ignore task cancellation.
@@ -234,8 +243,10 @@ public struct SnapshotDiagnosticCheck: DiagnosticCheck {
             }
             let grouped = Dictionary(grouping: comparable, by: \.destination)
             if grouped.values.contains(where: { Set($0.compactMap(\.interfaceName)).count > 1 }) { return .routingConflict }
-            if !vpnTunnels.isEmpty && s.path?.selectedInterfaces.allSatisfy({ !Self.isTunnel($0) }) == true &&
-                TunnelSignals.forwardingTunnelRouteNames(in: s).isDisjoint(with: vpnTunnels) { return .orphanedTunnel }
+            // Informacja dotyczy tylko tuneli bez żadnego odwołania do ruchu lub konfiguracji.
+            // Pozostawienie takiego interfejsu nie potwierdza awarii ani zgody na naprawę.
+            if !vpnTunnels.isEmpty, s.vpnServices != .connected, s.dynamicStoreVPNKeys.isEmpty,
+               TunnelSignals.unreferencedVPNTunnelNames(in: s) == vpnTunnels { return .orphanedTunnel }
             return .healthy
         }
     }

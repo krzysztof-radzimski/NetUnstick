@@ -29,6 +29,7 @@
 "check_bonjour" = "Kohalik avastamine";
 "check_cancelled" = "Tühistatud";
 "check_dns" = "DNS-i seaded";
+"check_information" = "Teave";
 "check_ok" = "Vigu ei leitud";
 "check_permission" = "Õigusest keelduti";
 "check_problem" = "Vajab tähelepanu";
@@ -51,9 +52,11 @@
 "device_reachable" = "Seade võttis selle pordi ühenduse vastu. Võrgutee ja teenus töötavad.";
 "device_refused" = "Seade vastab, kuid keeldub sellest pordist. Teenus võib olla välja lülitatud või kasutada teist porti.";
 "device_screen_sharing_port" = "Ekraani jagamine · 5900";
+"device_tab" = "Seadme test";
 "device_test" = "Ühendus seadmega";
 "device_test_hint" = "TCP-ühenduse test ei muuda seadeid. Nimi ja port jäävad aknasse; ajalukku salvestatakse tulemus ja liidese tüüp.";
 "device_test_run" = "Kontrolli ühendust";
+"device_test_running" = "Seadme ühenduse testimine…";
 "device_timedOut" = "Vastus ei saabunud õigel ajal. Paketid võivad olla blokeeritud või vastus liikuda teise marsruudiga.";
 "device_unknown_result" = "Tulemust ei saanud hinnata.";
 "device_unreachable" = "Sellel Macil pole kasutatavat marsruuti seadmeni või seade ei vasta sellel ühendusel.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Vaikemarsruuti ei leitud.";
 "network_noGateway" = "Füüsilise ühenduse lüüsi ei leitud.";
 "network_noPhysicalLink" = "Aktiivset füüsilist ühendust pole.";
-"network_orphanedTunnel" = "Tunneliliides on alles ilma aktiivse ühenduseta.";
+"network_orphanedTunnel" = "Kasutamata tunneliliidesed on alles. Ainuüksi nende olemasolu ei tõenda võrguriket.";
 "network_residualDefaultRoute" = "Vaikemarsruut viitab tunneliliidesele.";
 "network_residualScopedDNS" = "Tunneliga seotud DNS-lahendaja võib olla endiselt aktiivne.";
 "network_residualSearchDomain" = "Tunneli otsingudomeen võib olla alles.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Veendu, et vastuvõtja on sisse lülitatud ja samas kohalikus võrgus. Proovi uuesti.";
 "next_permission" = "Kontrolli kohaliku võrgu õigust Süsteemiseadetes ja korda diagnostikat.";
 "next_problem" = "Vaata tehnilisi üksikasju; kui probleem püsib, pöördu halduri poole.";
-"next_residual" = "Kohalik võrk töötab. Jääkide eemaldamiseks sulge ja ava VPN-i klient või taaskäivita Mac. Rakendus ei lõpeta teisi protsesse.";
+"next_residual" = "Kui probleem püsib, ava VPN-klient uuesti ja korda diagnostikat. Rakendus ei eemalda teiste rakenduste ega süsteemiteenuste liideseid.";
 "next_residual_routes" = "Võrku saab kasutada. Kui seade ei vasta, kontrolli allpool selle ühendust. Küsi allesjäänud marsruutide kohta VPN-i haldurilt.";
 "next_sharing" = "Ava Süsteemiseaded › Üldine › Jagamine › Failijagamine › ⓘ › Valikud…, luba konto SMB-jagamiseks ja sisesta parool. Teises Macis vali seejärel „Ühenda kasutajana…“.";
 "next_sharing_nologin" = "Luba konto SMB-jaoks Süsteemiseaded › Üldine › Jagamine › Failijagamine › ⓘ › Valikud… ja sisesta parool. Soovi korral luba külaliste ligipääs jagatud kaustadele jaotises Kasutajad ja rühmad › Külaline. Teises Macis vali „Ühenda kasutajana…“.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Parandatud. Värske kontroll kinnitas paranemist.";
 "repair_verified_mock" = "Ainult ettepanek: simuleeritud kontroll õnnestus. Parandust ei tehtud. Pärast tegeliku paranduse lisamist käivita diagnostika uuesti.";
 "repair_waiting_helper" = "Parandus ootab abiprogrammi valmisolekut.";
+"report_copied" = "Kopeeritud";
+"report_copy" = "Kopeeri";
+"report_copy_failed" = "Aruannet ei saanud kopeerida. Vali tekst ja vajuta ⌘C.";
 "report_preview" = "Aruande eelvaade";
 "report_redacted" = "Sisaldab ainult puhastatud seansiandmeid. Vaata need enne salvestamist üle.";
 "resource" = "Ressurss";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Kohalikku vastuvõtjat ei leitud; see ei tõenda võrguriket.";
 "result_permission" = "Süsteem keelas kohaliku avastamise.";
 "result_problem" = "Kontroll leidis võimaliku probleemi.";
-"result_residual" = "Kontrollid õnnestusid; VPN-i klient jättis passiivsed tunnelid ilma marsruutideta.";
+"result_residual" = "Kasutamata tunneliliidesed on alles. Ainuüksi nende olemasolu ei tõenda võrguriket.";
 "result_residual_routes" = "Praeguses kohalikus võrgus ega internetiühenduses ei leitud viga. Pärast VPN-i katkestamist jäid tunnelimarsruudid alles.";
 "result_sharing" = "Võrgu kontrollid õnnestusid. Kontol pole salvestatud SMB-parooli; teised Macid ei saa jagatud kaustadesse sisse logida.";
 "result_sharing_nologin" = "Võrgu kontrollid õnnestusid, kuid see Mac keeldub külalistest ja kontol pole SMB-parooli. Ükski arvuti ei saa jagatud kaustadesse sisse logida.";
@@ -342,7 +348,7 @@
 "state_problem" = "Võimalik võrguprobleem";
 "state_problem_detail" = "Vaata kontrollide tulemusi ja soovitatud järgmist sammu.";
 "state_residual" = "Võrk töötab, VPN-i jäägid püsivad";
-"state_residual_detail" = "Kontrollid õnnestusid. VPN-i klient jättis passiivsed tunneliliidesed; tavalised parandused on nende kadumiseni blokeeritud.";
+"state_residual_detail" = "Kasutamata tunneliliidesed on alles. Ainuüksi nende olemasolu ei tõenda võrguriket.";
 "state_residual_routes" = "Kohalik võrk ja internet töötavad";
 "state_residual_routes_detail" = "Kohalikud marsruudid, DNS ja internet läbisid kontrolli. Allesjäänud tunnelimarsruute tuleb eraldi hinnata; muudatused on blokeeritud.";
 "state_sharing" = "Võrk töötab; see Mac pole failide jagamiseks valmis";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "VPN pole aktiivne. Võid käivitada diagnostika.";
 "vpn_inactive_mock" = "VPN näib selles simulatsioonis passiivne";
 "vpn_incomplete" = "Võrgu olekut ei saanud täielikult lugeda. Muudatused on peatatud.";
-"vpn_leftover_interfaces" = "VPN teatab katkestusest, kuid passiivsed tunneliliidesed püsivad. Tavalised muudatused on peatatud.";
+"vpn_leftover_interfaces" = "VPN-teenused teatavad ühenduse katkestamisest, kuid tunneliliidesed on alles. Tavalised võrgumuudatused on blokeeritud.";
 "vpn_leftover_routes" = "VPN teatab katkestusest, kuid tunnelimarsruudid püsivad. Muudatused on peatatud.";
 "vpn_missing_tunnel" = "Marsruut või lahendaja viitab puuduvale tunnelile. Muudatused on peatatud.";
 "vpn_stale_repair" = "Parandada saab ainult kinnitatud VPN-i jääkmarsruute.";

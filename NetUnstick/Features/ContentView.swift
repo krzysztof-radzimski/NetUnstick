@@ -18,12 +18,14 @@ struct ContentView: View {
         NavigationSplitView {
             List(selection: $section) {
                 Label(L10n.text("status"), systemImage: "waveform.path").tag("status").accessibilityIdentifier("nav.status")
+                Label(L10n.text("device_tab"), systemImage: "point.3.connected.trianglepath.dotted").tag("device").accessibilityIdentifier("nav.device")
                 Label(L10n.text("activity"), systemImage: "clock.arrow.circlepath").tag("activity").accessibilityIdentifier("nav.activity")
                 Label(L10n.text("settings"), systemImage: "gearshape").tag("settings").accessibilityIdentifier("nav.settings")
             }.navigationTitle("NetUnstick").frame(minWidth: 180)
         } detail: {
             Group {
                 switch section {
+                case "device": DeviceConnectionView(store: store)
                 case "activity": ActivityView(store: store) { previewSheet = true }
                 case "settings": SettingsView(store: store)
                 default: DashboardView(store: store, confirmingRepair: repairConfirmation,
@@ -34,16 +36,29 @@ struct ContentView: View {
         }
         .environment(\.statusHighContrast, highContrast)
         .safeAreaInset(edge: .top) {
-            if updates.hasUpdate, section != "settings" {
-                HStack {
-                    Label(L10n.format("updates_available %@", updates.release.map { "\($0.version) (\($0.build))" } ?? ""),
-                          systemImage: "arrow.down.circle")
-                    Spacer()
-                    Button(L10n.text("updates_details")) { section = "settings" }
+            VStack(spacing: 0) {
+                if store.deviceTestRunning, section != "device" {
+                    HStack {
+                        ProgressView().controlSize(.small)
+                        Text(L10n.text("device_test_running"))
+                        Spacer()
+                        Button(L10n.text("device_tab")) { section = "device" }
+                    }
+                    .padding(12)
+                    .background(.bar)
+                    .accessibilityIdentifier("device.running.banner")
                 }
-                .padding(12)
-                .background(.bar)
-                .accessibilityIdentifier("updates.banner")
+                if updates.hasUpdate, section != "settings" {
+                    HStack {
+                        Label(L10n.format("updates_available %@", updates.release.map { "\($0.version) (\($0.build))" } ?? ""),
+                              systemImage: "arrow.down.circle")
+                        Spacer()
+                        Button(L10n.text("updates_details")) { section = "settings" }
+                    }
+                    .padding(12)
+                    .background(.bar)
+                    .accessibilityIdentifier("updates.banner")
+                }
             }
         }
         .task { updates.checkAtStartup() }

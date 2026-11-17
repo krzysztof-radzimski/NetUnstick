@@ -29,6 +29,7 @@
 "check_bonjour" = "Aimsiú áitiúil";
 "check_cancelled" = "Cealaithe";
 "check_dns" = "Socruithe DNS";
+"check_information" = "Eolas";
 "check_ok" = "Níor aimsíodh fadhb";
 "check_permission" = "Cead diúltaithe";
 "check_problem" = "Aird de dhíth";
@@ -51,9 +52,11 @@
 "device_reachable" = "Ghlac an gléas leis an gceangal ar an bport seo. Oibríonn an chonair líonra agus an tseirbhís.";
 "device_refused" = "Freagraíonn an gléas ach diúltaíonn sé don phort seo. Seans go bhfuil an tseirbhís múchta nó ag úsáid port eile.";
 "device_screen_sharing_port" = "Comhroinnt Scáileáin · 5900";
+"device_tab" = "Tástáil gléis";
 "device_test" = "Ceangal le gléas";
 "device_test_hint" = "Tástáil TCP gan socruithe a athrú. Fanann an t-ainm agus an port san fhuinneog; ní shábháiltear ach an toradh agus cineál an chomhéadain.";
 "device_test_run" = "Tástáil an ceangal";
+"device_test_running" = "An nasc leis an ngléas á thástáil…";
 "device_timedOut" = "Níor tháinig freagra in am. D’fhéadfadh paicéid a bheith bactha nó freagraí ag úsáid ród eile.";
 "device_unknown_result" = "Níorbh fhéidir an toradh a mheas.";
 "device_unreachable" = "Níl ród inúsáidte ag an Mac seo chuig an ngléas, nó níl an gléas ag freagairt ar an nasc seo.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Níor aimsíodh ród réamhshocraithe.";
 "network_noGateway" = "Níor aimsíodh geata ar an gceangal fisiciúil.";
 "network_noPhysicalLink" = "Níl ceangal fisiciúil gníomhach ann.";
-"network_orphanedTunnel" = "Tá comhéadan tolláin fágtha gan ceangal gníomhach.";
+"network_orphanedTunnel" = "Tá comhéadain tolláin neamhúsáidte fágtha. Ní chruthaíonn a láithreacht amháin locht líonra.";
 "network_residualDefaultRoute" = "Díríonn an ród réamhshocraithe ar chomhéadan tolláin.";
 "network_residualScopedDNS" = "D’fhéadfadh réiteoir DNS an tolláin a bheith gníomhach fós.";
 "network_residualSearchDomain" = "D’fhéadfadh fearann cuardaigh ón tollán a bheith fágtha.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Cinntigh go bhfuil an glacadóir ar siúl agus ar an líonra áitiúil céanna, ansin bain triail eile as.";
 "next_permission" = "Seiceáil cead an líonra áitiúil i Socruithe an Chórais agus rith diagnóisic arís.";
 "next_problem" = "Léigh na sonraí teicniúla; téigh i dteagmháil leis an riarthóir má leanann an fhadhb.";
-"next_residual" = "Oibríonn an líonra áitiúil. Dún agus athoscail an cliant VPN nó atosaigh an Mac chun na hiarsmaí a bhaint. Ní stopann an aip próisis eile.";
+"next_residual" = "Má leanann an fhadhb, athoscail an cliant VPN agus déan an diagnóis arís. Ní bhaineann an aip comhéadain a bhaineann le haipeanna eile ná le seirbhísí córais.";
 "next_residual_routes" = "Is féidir an líonra a úsáid. Mura bhfreagraíonn gléas, tástáil a cheangal thíos. Cuir ceist ar riarthóir VPN faoi na ródanna atá fágtha.";
 "next_sharing" = "Oscail Socruithe an Chórais › Ginearálta › Comhroinnt › Comhroinnt Comhad › ⓘ › Roghanna…, cumasaigh do chuntas le haghaidh SMB agus cuir isteach do phasfhocal. Ansin roghnaigh “Ceangail mar…” ar an Mac eile.";
 "next_sharing_nologin" = "Cumasaigh do chuntas do SMB i Socruithe an Chórais › Ginearálta › Comhroinnt › Comhroinnt Comhad › ⓘ › Roghanna… agus cuir isteach do phasfhocal. Is féidir cead a thabhairt d’aíonna faoi Úsáideoirí agus Grúpaí › Aoi › rochtain ar fhillteáin chomhroinnte. Roghnaigh “Ceangail mar…” ar an Mac eile.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Deisithe. Dheimhnigh seiceáil nua an feabhas.";
 "repair_verified_mock" = "Moladh amháin: d’éirigh leis an seiceáil ionsamhlaithe. Ní dhearnadh deisiúchán. Rith diagnóisic arís nuair a bheidh fíordheisiúchán curtha i bhfeidhm.";
 "repair_waiting_helper" = "Tá an deisiúchán ag fanacht leis an gclár cúnta.";
+"report_copied" = "Cóipeáilte";
+"report_copy" = "Cóipeáil";
+"report_copy_failed" = "Níorbh fhéidir an tuairisc a chóipeáil. Roghnaigh an téacs agus brúigh ⌘C.";
 "report_preview" = "Réamhamharc tuairisce";
 "report_redacted" = "Níl ann ach sonraí glanta an tseisiúin. Athbhreithnigh iad sula sábhálann tú.";
 "resource" = "Acmhainn";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Níor aimsíodh glacadóir áitiúil; ní cruthúnas é seo ar locht líonra.";
 "result_permission" = "Diúltaíodh do rochtain don aimsiú áitiúil.";
 "result_problem" = "D’aimsigh seiceáil fadhb fhéideartha.";
-"result_residual" = "D’éirigh leis na seiceálacha; d’fhág an cliant VPN tolláin neamhghníomhacha gan ródanna.";
+"result_residual" = "Tá comhéadain tolláin neamhúsáidte fágtha. Ní chruthaíonn a láithreacht amháin locht líonra.";
 "result_residual_routes" = "Níor aimsíodh fadhb sa líonra áitiúil ná san idirlíon. Tá ródanna tolláin fágtha tar éis dínascadh VPN.";
 "result_sharing" = "D’éirigh leis na seiceálacha líonra. Níl pasfhocal SMB sábháilte do do chuntas, mar sin ní féidir le Macanna eile logáil isteach sna fillteáin chomhroinnte.";
 "result_sharing_nologin" = "D’éirigh leis na seiceálacha líonra, ach diúltaíonn an Mac d’aíonna agus níl pasfhocal SMB don chuntas. Ní féidir le ríomhaire ar bith logáil isteach sna fillteáin chomhroinnte.";
@@ -342,7 +348,7 @@
 "state_problem" = "D’fhéadfadh fadhb líonra a bheith ann";
 "state_problem_detail" = "Féach ar na seiceálacha agus ar an gcéad chéim eile.";
 "state_residual" = "Oibríonn an líonra; tá iarsmaí VPN ann";
-"state_residual_detail" = "D’éirigh leis na seiceálacha. D’fhág an cliant VPN comhéadain tolláin neamhghníomhacha; tá gnáthdheisiúcháin bactha go n-imíonn siad.";
+"state_residual_detail" = "Tá comhéadain tolláin neamhúsáidte fágtha. Ní chruthaíonn a láithreacht amháin locht líonra.";
 "state_residual_routes" = "Oibríonn an líonra áitiúil agus an t-idirlíon";
 "state_residual_routes_detail" = "D’éirigh le ródú áitiúil, DNS agus an t-idirlíon. Teastaíonn measúnú ar leith ar na ródanna tolláin atá fágtha; tá athruithe bactha.";
 "state_sharing" = "Oibríonn an líonra; níl an Mac seo réidh le comhaid a chomhroinnt";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "Tá VPN neamhghníomhach. Is féidir diagnóisic a rith.";
 "vpn_inactive_mock" = "Is cosúil go bhfuil VPN neamhghníomhach san ionsamhlú seo";
 "vpn_incomplete" = "Níorbh fhéidir staid iomlán an líonra a léamh. Tá athruithe ar sos.";
-"vpn_leftover_interfaces" = "Tuairiscíonn VPN dínascadh, ach tá comhéadain tolláin neamhghníomhacha fágtha. Tá gnáthathruithe ar sos.";
+"vpn_leftover_interfaces" = "Tuairiscíonn na seirbhísí VPN go bhfuil siad dícheangailte, ach tá comhéadain tolláin fágtha. Tá gnáthathruithe líonra blocáilte fós.";
 "vpn_leftover_routes" = "Tuairiscíonn VPN go bhfuil sé dícheangailte, ach tá ródanna tolláin fágtha. Tá athruithe ar sos.";
 "vpn_missing_tunnel" = "Díríonn ród nó réiteoir ar thollán atá ar iarraidh. Tá athruithe ar sos.";
 "vpn_stale_repair" = "Ní féidir ach ródanna VPN atá fágtha agus fíoraithe a dheisiú.";

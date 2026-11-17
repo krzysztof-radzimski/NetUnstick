@@ -29,6 +29,7 @@
 "check_bonjour" = "Místní zjišťování";
 "check_cancelled" = "Zrušeno";
 "check_dns" = "Nastavení DNS";
+"check_information" = "Informace";
 "check_ok" = "Bez nalezeného problému";
 "check_permission" = "Přístup odmítnut";
 "check_problem" = "Vyžaduje pozornost";
@@ -51,9 +52,11 @@
 "device_reachable" = "Zařízení přijalo připojení na tomto portu. Síťová cesta i služba fungují.";
 "device_refused" = "Zařízení odpovídá, ale odmítá tento port. Služba může být vypnutá nebo používat jiný port.";
 "device_screen_sharing_port" = "Sdílení obrazovky · 5900";
+"device_tab" = "Test zařízení";
 "device_test" = "Test připojení k zařízení";
 "device_test_hint" = "Připojení TCP pouze pro čtení k názvu nebo adrese v síti. Název a port zůstávají v okně; historie ukládá jen výsledek a typ rozhraní.";
 "device_test_run" = "Otestovat připojení";
+"device_test_running" = "Probíhá test připojení k zařízení…";
 "device_timedOut" = "Odpověď nepřišla včas. Pakety mohou být blokované nebo se odpověď vrací jinou cestou.";
 "device_unknown_result" = "Výsledek nelze posoudit.";
 "device_unreachable" = "Tento Mac nemá použitelnou trasu k zařízení nebo zařízení na tomto spojení neodpovídá.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Nebyla nalezena výchozí trasa.";
 "network_noGateway" = "Na fyzickém připojení nebyla nalezena brána.";
 "network_noPhysicalLink" = "Není aktivní fyzické připojení.";
-"network_orphanedTunnel" = "Zůstalo tunelové rozhraní bez aktivního připojení.";
+"network_orphanedTunnel" = "Zbývají nevyužitá tunelová rozhraní. Samotná jejich přítomnost nedokazuje poruchu sítě.";
 "network_residualDefaultRoute" = "Výchozí trasa ukazuje na tunelové rozhraní.";
 "network_residualScopedDNS" = "Resolver DNS spojený s tunelem může být stále aktivní.";
 "network_residualSearchDomain" = "Z tunelu mohla zůstat vyhledávací doména.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Zapněte přijímač a připojte ho ke stejné místní síti, pak pokus zopakujte.";
 "next_permission" = "Zkontrolujte oprávnění místní sítě v Nastavení systému a zopakujte diagnostiku.";
 "next_problem" = "Prohlédněte technické podrobnosti. Pokud problém trvá, kontaktujte správce.";
-"next_residual" = "Místní síť funguje. Pozůstatky může uvolnit ukončení a nové spuštění klienta VPN nebo restart Macu; aplikace neukončuje cizí procesy.";
+"next_residual" = "Pokud problém přetrvává, znovu otevřete klienta VPN a opakujte diagnostiku. Aplikace neodstraňuje rozhraní jiných programů ani systémových služeb.";
 "next_residual_routes" = "Síť lze používat. Pokud konkrétní zařízení nereaguje, otestujte ho níže. Zbylé trasy řešte se správcem VPN.";
 "next_sharing" = "V Nastavení systému › Obecné › Sdílení › Sdílení souborů › ⓘ › Volby zapněte účet pro SMB a zadejte heslo. Na druhém Macu zvolte „Připojit jako…“.";
 "next_sharing_nologin" = "V možnostech Sdílení souborů zapněte svůj účet pro SMB a zadejte heslo. Volitelně povolte přístup hostů ve volbách účtu Host. Na druhém Macu zvolte „Připojit jako…“.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Opraveno. Nová kontrola potvrdila zlepšení.";
 "repair_verified_mock" = "Pouze návrh: simulovaná kontrola prošla. Oprava neproběhla. Po zavedení skutečné opravy zopakujte diagnostiku.";
 "repair_waiting_helper" = "Oprava čeká na připravenost pomocné služby.";
+"report_copied" = "Zkopírováno";
+"report_copy" = "Kopírovat";
+"report_copy_failed" = "Zprávu nelze zkopírovat. Vyberte text a stiskněte ⌘C.";
 "report_preview" = "Náhled zprávy";
 "report_redacted" = "Zpráva obsahuje jen očištěné údaje relace. Před uložením ji zkontrolujte.";
 "resource" = "Prostředek";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Nebyl nalezen místní přijímač; to samo nedokazuje chybu sítě.";
 "result_permission" = "Místní zjišťování nelze spustit, protože byl odepřen přístup.";
 "result_problem" = "Kontrola odhalila možný problém.";
-"result_residual" = "Kontroly prošly; klient VPN zanechal neaktivní tunelová rozhraní bez tras.";
+"result_residual" = "Zbývají nevyužitá tunelová rozhraní. Samotná jejich přítomnost nedokazuje poruchu sítě.";
 "result_residual_routes" = "Kontroly nenalezly problém s místní sítí ani internetem. Po odpojení VPN zůstaly tunelové trasy.";
 "result_sharing" = "Síťové kontroly prošly; účet nemá uložené heslo SMB, takže se jiné Macy nemohou přihlásit ke sdíleným složkám.";
 "result_sharing_nologin" = "Síťové kontroly prošly, ale tento Mac odmítá hosty a účet nemá uložené heslo SMB; ke složkám se nikdo nepřihlásí.";
@@ -342,7 +348,7 @@
 "state_problem" = "Síť může mít problém";
 "state_problem_detail" = "Prohlédněte kontroly a navržený další krok.";
 "state_residual" = "Síť funguje, zůstaly pozůstatky VPN";
-"state_residual_detail" = "Kontroly prošly. Klient VPN zanechal neaktivní tunelová rozhraní; běžné opravy sítě zůstávají zablokované, dokud nezmizí.";
+"state_residual_detail" = "Zbývají nevyužitá tunelová rozhraní. Samotná jejich přítomnost nedokazuje poruchu sítě.";
 "state_residual_routes" = "Místní síť a internet fungují";
 "state_residual_routes_detail" = "Kontroly místní trasy, DNS a internetu prošly. Zbylé tunelové trasy vyžadují samostatné posouzení; změny sítě jsou zablokované.";
 "state_sharing" = "Síť funguje; tento Mac není připraven sdílet soubory";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "VPN je neaktivní. Můžete spustit diagnostiku.";
 "vpn_inactive_mock" = "VPN se v této simulaci zdá neaktivní";
 "vpn_incomplete" = "Úplný stav sítě nelze přečíst. Změny jsou pozastavené.";
-"vpn_leftover_interfaces" = "VPN hlásí odpojení, ale neaktivní tunelová rozhraní zůstávají. Běžné změny jsou pozastavené.";
+"vpn_leftover_interfaces" = "Služby VPN hlásí odpojení, ale zbývají tunelová rozhraní. Běžné změny sítě jsou blokovány.";
 "vpn_leftover_routes" = "VPN hlásí odpojení, ale tunelové trasy zůstávají. Změny sítě jsou pozastavené.";
 "vpn_missing_tunnel" = "Trasa nebo resolver ukazuje na chybějící tunel. Změny sítě jsou pozastavené.";
 "vpn_stale_repair" = "Lze opravit pouze ověřené pozůstalé trasy VPN.";

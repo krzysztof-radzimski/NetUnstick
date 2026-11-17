@@ -4,8 +4,8 @@ import NetUnstickCore
 import NetUnstickNetwork
 
 enum NetworkPresentationState: String {
-    /// `residual`: the checks pass and the VPN service reports disconnected, but the VPN
-    /// client left tunnel devices behind. The network works; ordinary repairs stay blocked.
+    /// `residual`: podstawowe kontrole łączności przeszły, usługi VPN są rozłączone,
+    /// a spójność interfejsów wykazała tylko niewykorzystywane tunele. Zwykłe naprawy są zablokowane.
     /// `serverNotReady`: every network check passed, but this Mac's own file sharing cannot
     /// accept logins from other Macs; that is a settings change, not a network repair.
     /// `residualRoutes`: all basic network checks passed, but disconnected VPN services
@@ -95,6 +95,9 @@ struct CheckPresentation: Identifiable {
     let symbol: String
     let resultOutcome: OperationOutcome
     let reasonCode: String?
+    var isInformational: Bool {
+        id == "interface_consistency" && resultOutcome == .skipped && reasonCode == NetworkCheckReason.orphanedTunnel.rawValue
+    }
 }
 
 struct RepairCandidatePresentation {
@@ -612,27 +615,35 @@ extension PresentationService {
     private func accept(_ results: [OperationResult]) {
         checks = results.map(Self.present)
         let failing = results.filter { $0.outcome == .failure || $0.outcome == .permissionDenied || $0.outcome == .timedOut }
-        // Leftover tunnel devices after a confirmed disconnect are a nuisance, not an unknown network.
-        let leftoverTunnels = failing.filter {
-            $0.operationID == "interface_consistency" && $0.after.values[.errorCode] == NetworkCheckReason.orphanedTunnel.rawValue
-        }
         let sharingFailures = failing.filter { $0.operationID == "file_sharing_readiness" }
-        let networkFailures = failing.count - leftoverTunnels.count - sharingFailures.count
+        let networkFailures = failing.count - sharingFailures.count
         let disconnectedRoutes = vpn.state == .active && vpn.reasonCode == .tunnelRoute && vpnServices == .disconnected
         // Missing/skipped checks cannot prove that LAN and internet work. Keep the
         // conservative VPN assessment; this affects presentation, never repair permission.
         let basicChecksPassed = NetworkCheckKind.allCases.allSatisfy { kind in
             results.contains { $0.operationID == kind.id && $0.outcome == .success }
         }
+        let unusedTunnelInfo = results.contains {
+            $0.operationID == NetworkCheckKind.interfaceConsistency.id && $0.outcome == .skipped &&
+                $0.after.values[.errorCode] == NetworkCheckReason.orphanedTunnel.rawValue
+        }
+        let connectivityPassedWithUnusedTunnel = NetworkCheckKind.allCases.allSatisfy { kind in
+            results.contains {
+                $0.operationID == kind.id && ($0.outcome == .success ||
+                    (kind == .interfaceConsistency && $0.outcome == .skipped &&
+                     $0.after.values[.errorCode] == NetworkCheckReason.orphanedTunnel.rawValue))
+            }
+        }
+        let verifiedUnusedTunnels = residualTunnelOnly && unusedTunnelInfo && connectivityPassedWithUnusedTunnel
         let verifiedRemainingRoutes = disconnectedRoutes && basicChecksPassed
-        let vpnSettled = vpn.state == .inactive || residualTunnelOnly || verifiedRemainingRoutes
-        if vpnSettled, networkFailures == 0, leftoverTunnels.isEmpty || residualTunnelOnly, !sharingFailures.isEmpty {
+        let vpnSettled = vpn.state == .inactive || verifiedUnusedTunnels || verifiedRemainingRoutes
+        if vpnSettled, networkFailures == 0, !sharingFailures.isEmpty {
             // The network works; only this Mac's own file sharing keeps other Macs from logging in.
             state = .serverNotReady
             let noLogin = sharingFailures.contains { $0.after.values[.errorCode] == FileSharingReason.noLoginMethod.rawValue }
             lastResultText = L10n.text(noLogin ? "result_sharing_nologin" : "result_sharing")
             nextStep = L10n.text(noLogin ? "next_sharing_nologin" : "next_sharing")
-        } else if residualTunnelOnly && networkFailures == 0 && sharingFailures.isEmpty {
+        } else if verifiedUnusedTunnels && networkFailures == 0 && sharingFailures.isEmpty {
             state = .residual
             lastResultText = L10n.text("result_residual")
             nextStep = L10n.text("next_residual")
@@ -681,11 +692,13 @@ extension PresentationService {
         } else { nil }
         let evidence = result.after.values.sorted { $0.key.rawValue < $1.key.rawValue }
             .map { "\($0.key.rawValue): \($0.value)" }.joined(separator: " · ")
+        let informational = result.operationID == "interface_consistency" && result.outcome == .skipped &&
+            code == NetworkCheckReason.orphanedTunnel.rawValue
         return .init(id: result.operationID, title: operationTitle(result.name),
-                     outcome: outcomeTitle(result.outcome),
+                     outcome: informational ? L10n.text("check_information") : outcomeTitle(result.outcome),
                      reason: result.outcome == .success ? nil : reason,
                      technicalDetail: "\(evidence) \(result.error.map { "\($0.domain)/\($0.code)" } ?? "")",
-                     symbol: result.outcome.statusSymbol, resultOutcome: result.outcome, reasonCode: code)
+                     symbol: informational ? "info.circle" : result.outcome.statusSymbol, resultOutcome: result.outcome, reasonCode: code)
     }
     static func operationTitle(_ stableName: String) -> String {
         return L10n.operationTitle(stableName)

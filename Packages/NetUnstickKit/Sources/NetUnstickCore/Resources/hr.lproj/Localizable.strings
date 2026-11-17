@@ -29,6 +29,7 @@
 "check_bonjour" = "Lokalno otkrivanje";
 "check_cancelled" = "Otkazano";
 "check_dns" = "Postavke DNS-a";
+"check_information" = "Informacija";
 "check_ok" = "Nije pronađen problem";
 "check_permission" = "Pristup odbijen";
 "check_problem" = "Potrebna je pozornost";
@@ -51,9 +52,11 @@
 "device_reachable" = "Uređaj je prihvatio vezu na ovom priključku. Mrežna putanja i usluga rade.";
 "device_refused" = "Uređaj odgovara, ali odbija ovaj priključak. Usluga je možda isključena ili koristi drugi priključak.";
 "device_screen_sharing_port" = "Dijeljenje zaslona · 5900";
+"device_tab" = "Test uređaja";
 "device_test" = "Provjera veze s uređajem";
 "device_test_hint" = "TCP veza samo za čitanje s nazivom ili adresom u mreži. Naziv i priključak ostaju u prozoru; povijest sprema samo rezultat i vrstu sučelja.";
 "device_test_run" = "Provjeri vezu";
+"device_test_running" = "Testiranje veze s uređajem…";
 "device_timedOut" = "Odgovor nije stigao na vrijeme. Paketi su možda blokirani ili se odgovor vraća drugom rutom.";
 "device_unknown_result" = "Rezultat se ne može procijeniti.";
 "device_unreachable" = "Ovaj Mac nema upotrebljivu rutu do uređaja ili uređaj ne odgovara na ovoj vezi.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Zadana ruta nije pronađena.";
 "network_noGateway" = "Na fizičkoj vezi nije pronađen pristupnik.";
 "network_noPhysicalLink" = "Nema aktivne fizičke veze.";
-"network_orphanedTunnel" = "Ostalo je tunelsko sučelje bez aktivne veze.";
+"network_orphanedTunnel" = "Preostala su neiskorištena tunelska sučelja. Sama njihova prisutnost ne dokazuje mrežni kvar.";
 "network_residualDefaultRoute" = "Zadana ruta pokazuje na tunelsko sučelje.";
 "network_residualScopedDNS" = "DNS razrješivač vezan uz tunel možda je još aktivan.";
 "network_residualSearchDomain" = "Iz tunela je možda ostala domena pretraživanja.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Uključite prijamnik i povežite ga s istom lokalnom mrežom pa pokušajte ponovno.";
 "next_permission" = "U Postavkama sustava provjerite dozvolu za lokalnu mrežu pa ponovite dijagnostiku.";
 "next_problem" = "Pregledajte tehničke detalje. Ako problem ostane, obratite se administratoru.";
-"next_residual" = "Lokalna mreža radi. Ostatke može osloboditi ponovno pokretanje VPN klijenta ili Maca; aplikacija ne prekida tuđe procese.";
+"next_residual" = "Ako problem potraje, ponovno otvorite VPN klijent i ponovite dijagnostiku. Aplikacija ne uklanja sučelja drugih aplikacija ni sistemskih usluga.";
 "next_residual_routes" = "Mrežu možete koristiti. Ako uređaj ne odgovara, provjerite ga u nastavku. Za preostale rute obratite se administratoru VPN-a.";
 "next_sharing" = "U Postavkama sustava › Općenito › Dijeljenje › Dijeljenje datoteka › ⓘ › Opcije uključite račun za SMB i unesite lozinku. Na drugom Macu odaberite „Poveži se kao…”.";
 "next_sharing_nologin" = "U opcijama Dijeljenja datoteka uključite račun za SMB i unesite lozinku. Po želji dopustite goste u postavkama računa Gost. Na drugom Macu odaberite „Poveži se kao…”.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Popravljeno. Nova provjera potvrdila je poboljšanje.";
 "repair_verified_mock" = "Samo prijedlog: simulirana provjera uspjela je. Popravak nije proveden. Nakon stvarnog popravka ponovite dijagnostiku.";
 "repair_waiting_helper" = "Popravak čeka spremnost pomoćne usluge.";
+"report_copied" = "Kopirano";
+"report_copy" = "Kopiraj";
+"report_copy_failed" = "Izvješće nije moguće kopirati. Odaberite tekst i pritisnite ⌘C.";
 "report_preview" = "Pregled izvješća";
 "report_redacted" = "Izvješće sadrži samo pročišćene podatke sesije. Pregledajte ga prije spremanja.";
 "resource" = "Resurs";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Lokalni prijamnik nije pronađen; samo to ne dokazuje kvar mreže.";
 "result_permission" = "Lokalno otkrivanje nije se moglo pokrenuti jer je pristup odbijen.";
 "result_problem" = "Provjera je otkrila mogući problem.";
-"result_residual" = "Provjere su uspjele; VPN klijent ostavio je neaktivna tunelska sučelja bez ruta.";
+"result_residual" = "Preostala su neiskorištena tunelska sučelja. Sama njihova prisutnost ne dokazuje mrežni kvar.";
 "result_residual_routes" = "Provjere nisu pronašle problem s lokalnom mrežom ili internetom. Nakon prekida VPN-a ostale su tunelske rute.";
 "result_sharing" = "Mrežne provjere uspjele su; račun nema spremljenu SMB lozinku pa se drugi Macovi ne mogu prijaviti u dijeljene mape.";
 "result_sharing_nologin" = "Mrežne provjere uspjele su, ali ovaj Mac odbija goste, a račun nema SMB lozinku; nitko se ne može prijaviti u mape.";
@@ -342,7 +348,7 @@
 "state_problem" = "Moguć problem s mrežom";
 "state_problem_detail" = "Pregledajte provjere i predloženi sljedeći korak.";
 "state_residual" = "Mreža radi, ostali su tragovi VPN-a";
-"state_residual_detail" = "Provjere su uspjele. VPN klijent ostavio je neaktivna tunelska sučelja; uobičajeni popravci blokirani su dok ona ne nestanu.";
+"state_residual_detail" = "Preostala su neiskorištena tunelska sučelja. Sama njihova prisutnost ne dokazuje mrežni kvar.";
 "state_residual_routes" = "Lokalna mreža i internet rade";
 "state_residual_routes_detail" = "Provjere lokalne rute, DNS-a i interneta uspjele su. Preostale tunelske rute zahtijevaju zasebnu procjenu; promjene mreže blokirane su.";
 "state_sharing" = "Mreža radi; ovaj Mac nije spreman za dijeljenje datoteka";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "VPN nije aktivan. Možete pokrenuti dijagnostiku.";
 "vpn_inactive_mock" = "VPN u ovoj simulaciji izgleda neaktivan";
 "vpn_incomplete" = "Cjelovito stanje mreže ne može se pročitati. Promjene su pauzirane.";
-"vpn_leftover_interfaces" = "VPN javlja prekid, ali neaktivna tunelska sučelja ostaju. Uobičajene promjene su pauzirane.";
+"vpn_leftover_interfaces" = "VPN usluge prijavljuju prekid veze, ali preostala su tunelska sučelja. Uobičajene promjene mreže ostaju blokirane.";
 "vpn_leftover_routes" = "VPN javlja prekid, ali tunelske rute ostaju. Promjene mreže su pauzirane.";
 "vpn_missing_tunnel" = "Ruta ili razrješivač pokazuje na tunel koji nedostaje. Promjene mreže su pauzirane.";
 "vpn_stale_repair" = "Mogu se popraviti samo potvrđene preostale VPN rute.";

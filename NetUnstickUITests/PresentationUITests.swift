@@ -1,4 +1,5 @@
 import XCTest
+import AppKit
 
 final class PresentationUITests: XCTestCase {
     private func ensureWindow(_ app: XCUIApplication) {
@@ -89,6 +90,13 @@ final class PresentationUITests: XCTestCase {
         app.buttons["report.preview.open"].click()
         XCTAssertTrue(app.buttons["report.save"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["report.preview.text"].exists)
+        let preview = app.descendants(matching: .any)["report.preview.text"]
+        let expectedReport = preview.staticTexts.firstMatch.value as? String ?? ""
+        XCTAssertFalse(expectedReport.isEmpty)
+        app.buttons["report.copy"].click()
+        XCTAssertEqual(NSPasteboard.general.string(forType: .string), expectedReport)
+        XCTAssertTrue(app.buttons["report.copy"].label.contains("Skopiowano") || app.buttons["report.copy"].label.contains("Copied"))
+        XCTAssertTrue(app.buttons["report.save"].exists, "Kopiowanie pozostawia podgląd otwarty")
         app.buttons["report.save"].click()
         let fileName = app.textFields.matching(NSPredicate(format: "value BEGINSWITH %@", "NetUnstick-report")).firstMatch
         XCTAssertTrue(fileName.waitForExistence(timeout: 5), "The standard save dialog must open after the preview")
@@ -173,9 +181,30 @@ final class PresentationUITests: XCTestCase {
         XCTAssertTrue(status.waitForExistence(timeout: 10))
         status.click()
         app.typeKey(.downArrow, modifierFlags: [])
+        XCTAssertTrue(app.textFields["device.host"].waitForExistence(timeout: 5))
+        app.typeKey(.downArrow, modifierFlags: [])
         XCTAssertTrue(app.buttons["report.preview.open"].waitForExistence(timeout: 5))
         app.typeKey(.downArrow, modifierFlags: [])
         XCTAssertTrue(app.descendants(matching: .any)["settings.helper"].waitForExistence(timeout: 5))
+    }
+
+    func testDeviceTabKeepsInputAndResultWhileSwitchingSections() {
+        let app = launch("healthy")
+        XCTAssertFalse(app.textFields["device.host"].exists)
+        app.descendants(matching: .any)["nav.device"].click()
+        let host = app.textFields["device.host"]
+        XCTAssertTrue(host.waitForExistence(timeout: 5))
+        host.click()
+        host.typeText("invalid host")
+        app.buttons["device.test"].click()
+        XCTAssertTrue(app.staticTexts["device.result"].waitForExistence(timeout: 5))
+        let result = app.staticTexts["device.result"].value as? String
+        app.descendants(matching: .any)["nav.activity"].click()
+        app.descendants(matching: .any)["nav.device"].click()
+        XCTAssertEqual(app.textFields["device.host"].value as? String, "invalid host")
+        XCTAssertEqual(app.staticTexts["device.result"].value as? String, result)
+        app.descendants(matching: .any)["nav.status"].click()
+        XCTAssertFalse(app.textFields["device.host"].exists)
     }
 
     func testScreenshotMatrix() {

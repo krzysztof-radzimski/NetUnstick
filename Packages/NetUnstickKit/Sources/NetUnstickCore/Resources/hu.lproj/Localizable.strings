@@ -29,6 +29,7 @@
 "check_bonjour" = "Helyi felderítés";
 "check_cancelled" = "Megszakítva";
 "check_dns" = "DNS-beállítások";
+"check_information" = "Információ";
 "check_ok" = "Nem találtunk hibát";
 "check_permission" = "Engedély megtagadva";
 "check_problem" = "Figyelmet igényel";
@@ -51,9 +52,11 @@
 "device_reachable" = "Az eszköz elfogadta a kapcsolatot ezen a porton. A hálózati út és a figyelő szolgáltatás működik.";
 "device_refused" = "Az eszköz válaszol, de elutasítja ezt a portot. A szolgáltatás leállhatott vagy más portot használ.";
 "device_screen_sharing_port" = "Képernyőmegosztás · 5900";
+"device_tab" = "Eszközteszt";
 "device_test" = "Eszközkapcsolat tesztelése";
 "device_test_hint" = "Csak ellenőrzésre szolgáló TCP-kapcsolat a hálózat egy nevéhez vagy címéhez. A név és a port itt marad; az előzmények csak az eredményt és a csatoló típusát tárolják.";
 "device_test_run" = "Kapcsolat tesztelése";
+"device_test_running" = "Az eszközkapcsolat tesztelése…";
 "device_timedOut" = "Nem érkezett válasz időben. A csomagok blokkolva lehetnek, vagy a válasz más útvonalat használhat.";
 "device_unknown_result" = "Az eredmény nem értékelhető.";
 "device_unreachable" = "Ennek a Macnek nincs használható útvonala az eszközhöz, vagy az eszköz nem válaszol ezen a kapcsolaton.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Nem található alapértelmezett útvonal.";
 "network_noGateway" = "A fizikai kapcsolaton nem található átjáró.";
 "network_noPhysicalLink" = "Nincs aktív fizikai kapcsolat.";
-"network_orphanedTunnel" = "Aktív kapcsolat nélküli alagútcsatoló maradt.";
+"network_orphanedTunnel" = "Használaton kívüli alagútinterfészek maradtak. Puszta jelenlétük nem bizonyít hálózati hibát.";
 "network_residualDefaultRoute" = "Az alapértelmezett útvonal alagútcsatolóra mutat.";
 "network_residualScopedDNS" = "Egy alagúthoz kötött DNS-feloldó még aktív lehet.";
 "network_residualSearchDomain" = "Az alagút keresési tartománya megmaradhatott.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Győződjön meg arról, hogy a fogadó be van kapcsolva és ugyanazon helyi hálózaton van, majd próbálja újra.";
 "next_permission" = "Ellenőrizze a helyi hálózati engedélyt a Rendszerbeállításokban, majd futtassa újra a diagnosztikát.";
 "next_problem" = "Tekintse át a műszaki részleteket, és ha a hiba megmarad, forduljon a rendszergazdához.";
-"next_residual" = "A helyi hálózat működik. A maradványok eltávolításához zárja be és nyissa meg a VPN-klienst, vagy indítsa újra a Macet; az app nem állít le más folyamatokat.";
+"next_residual" = "Ha a probléma fennáll, nyissa meg újra a VPN-klienst, és ismételje meg a diagnosztikát. Az alkalmazás nem távolítja el más alkalmazások vagy rendszerszolgáltatások interfészeit.";
 "next_residual_routes" = "A hálózat használható. Ha egy eszköz nem válaszol, tesztelje alább a kapcsolatát. A fennmaradó útvonalakról kérdezze VPN-rendszergazdáját.";
 "next_sharing" = "Nyissa meg a Rendszerbeállítások › Általános › Megosztás › Fájlmegosztás › ⓘ › Beállítások… részt. Engedélyezze fiókját a „Fájlok és mappák megosztása SMB használatával” alatt, és adja meg jelszavát; majd válassza a másik Macen a „Kapcsolódás mint…” lehetőséget.";
 "next_sharing_nologin" = "Nyissa meg a Rendszerbeállítások › Általános › Megosztás › Fájlmegosztás › ⓘ › Beállítások… részt. Engedélyezze fiókját a „Fájlok és mappák megosztása SMB használatával” alatt, és adja meg jelszavát. Igény szerint engedélyezze a vendégeket a Felhasználók és csoportok › Vendégfelhasználó › „Vendégek kapcsolódhatnak a megosztott mappákhoz” alatt. Ezután válassza a másik Macen a „Kapcsolódás mint…” lehetőséget.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Javítva. Egy új ellenőrzés igazolta a javulást.";
 "repair_verified_mock" = "Csak javaslat: a szimulált ellenőrzés sikeres. Nem történt javítás. Valódi javítás beépítése után futtassa újra a diagnosztikát.";
 "repair_waiting_helper" = "A javítás a segédszolgáltatás készenlétére vár.";
+"report_copied" = "Másolva";
+"report_copy" = "Másolás";
+"report_copy_failed" = "A jelentés nem másolható. Jelölje ki a szöveget, és nyomja meg a ⌘C billentyűket.";
 "report_preview" = "Jelentés előnézete";
 "report_redacted" = "Csak érzékeny adatoktól megtisztított munkamenetadatokat tartalmaz. Mentés előtt tekintse át.";
 "resource" = "Erőforrás";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Nem találtunk helyi fogadót; ez nem bizonyít hálózati hibát.";
 "result_permission" = "A helyi felderítés nem futott le, mert a hozzáférés megtagadva.";
 "result_problem" = "Egy ellenőrzés lehetséges hibát talált.";
-"result_residual" = "Az ellenőrzések sikeresek; a VPN-kliens útvonalak nélküli inaktív alagútcsatolókat hagyott hátra.";
+"result_residual" = "Használaton kívüli alagútinterfészek maradtak. Puszta jelenlétük nem bizonyít hálózati hibát.";
 "result_residual_routes" = "Nem találtunk hibát az aktuális helyi hálózatban vagy internetelérésben. A VPN-szolgáltatás bontása után alagútútvonalak maradtak.";
 "result_sharing" = "A hálózati ellenőrzések sikeresek; a fiókjához nincs tárolt SMB-jelszó, így más Macek nem jelentkezhetnek be e Mac megosztott mappáiba.";
 "result_sharing_nologin" = "A hálózati ellenőrzések sikeresek, de ez a Mac tiltja a vendégeket, és fiókjához nincs tárolt SMB-jelszó, így egyetlen számítógép sem jelentkezhet be megosztott mappáiba.";
@@ -342,7 +348,7 @@
 "state_problem" = "Lehetséges hálózati hiba";
 "state_problem_detail" = "Tekintse át az ellenőrzéseket és a javasolt következő lépést.";
 "state_residual" = "A hálózat működik, VPN-maradványok vannak";
-"state_residual_detail" = "Az ellenőrzések sikeresek. A VPN-kliens inaktív alagútcsatolókat hagyott hátra; a szokásos hálózati javítások ezek eltűnéséig tiltva maradnak.";
+"state_residual_detail" = "Használaton kívüli alagútinterfészek maradtak. Puszta jelenlétük nem bizonyít hálózati hibát.";
 "state_residual_routes" = "A helyi hálózat és az internet működik";
 "state_residual_routes_detail" = "A helyi útvonalak, a DNS és az internet ellenőrzése sikeres. A fennmaradó alagútútvonalak külön vizsgálatot igényelnek; a hálózat módosítása tiltva marad.";
 "state_sharing" = "A hálózat működik; ez a Mac nem kész a fájlmegosztásra";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "A VPN inaktív. A diagnosztika elindítható.";
 "vpn_inactive_mock" = "A szimulációban a VPN inaktívnak tűnik";
 "vpn_incomplete" = "A hálózat állapota nem olvasható teljesen. A módosítás szünetel.";
-"vpn_leftover_interfaces" = "A VPN bontást jelez, de inaktív alagútcsatolók maradtak. A szokásos módosítások szünetelnek.";
+"vpn_leftover_interfaces" = "A VPN-szolgáltatások bontott kapcsolatot jeleznek, de alagútinterfészek maradtak. A szokásos hálózati módosítások blokkolva maradnak.";
 "vpn_leftover_routes" = "A VPN bontást jelez, de alagútútvonalak maradtak. A hálózat módosítása szünetel.";
 "vpn_missing_tunnel" = "Egy útvonal vagy feloldó hiányzó alagútra mutat. A hálózat módosítása szünetel.";
 "vpn_stale_repair" = "Csak az igazoltan hátramaradt VPN-útvonalak javíthatók.";

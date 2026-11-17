@@ -29,6 +29,7 @@
 "check_bonjour" = "Skoperta lokali";
 "check_cancelled" = "Ikkanċellat";
 "check_dns" = "Settings tad-DNS";
+"check_information" = "Informazzjoni";
 "check_ok" = "Ma nstabet ebda problema";
 "check_permission" = "Permess miċħud";
 "check_problem" = "Jeħtieġ attenzjoni";
@@ -51,9 +52,11 @@
 "device_reachable" = "L-apparat aċċetta l-konnessjoni fuq dan il-port. Il-passaġġ tan-netwerk u s-servizz jaħdmu.";
 "device_refused" = "L-apparat iwieġeb iżda jirrifjuta dan il-port. Is-servizz jista’ jkun mitfi jew juża port ieħor.";
 "device_screen_sharing_port" = "Qsim tal-iskrin · 5900";
+"device_tab" = "Test tal-apparat";
 "device_test" = "Konnessjoni ma’ apparat";
 "device_test_hint" = "Test TCP mingħajr bidliet. L-isem u l-port jibqgħu fit-tieqa; l-istorja żżomm biss ir-riżultat u t-tip ta’ interfaċċa.";
 "device_test_run" = "Ittestja l-konnessjoni";
+"device_test_running" = "Qed tiġi ttestjata l-konnessjoni mal-apparat…";
 "device_timedOut" = "Ma waslitx tweġiba fil-ħin. Il-pakketti jistgħu jkunu mblukkati jew it-tweġiba tuża rotta oħra.";
 "device_unknown_result" = "Ir-riżultat ma setax jiġi vvalutat.";
 "device_unreachable" = "Dan il-Mac m’għandux rotta valida lejn l-apparat, jew l-apparat ma jweġibx fuq din il-konnessjoni.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Ma nstabitx rotta predefinita.";
 "network_noGateway" = "Ma nstabx gateway fuq il-konnessjoni fiżika.";
 "network_noPhysicalLink" = "M’hemmx konnessjoni fiżika attiva.";
-"network_orphanedTunnel" = "Baqqet interfaċċa ta’ mina mingħajr konnessjoni attiva.";
+"network_orphanedTunnel" = "Baqgħu interfaces tal-mina mhux użati. Il-preżenza tagħhom waħedha ma tipprovax ħsara fin-netwerk.";
 "network_residualDefaultRoute" = "Ir-rotta predefinita tindika interfaċċa ta’ mina.";
 "network_residualScopedDNS" = "Riżolvitur DNS marbut mal-mina jista’ jkun għadu attiv.";
 "network_residualSearchDomain" = "Jista’ jkun baqa’ dominju ta’ tfittxija tal-mina.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Kun żgur li r-riċevitur mixgħul u fuq l-istess netwerk lokali, u erġa’ pprova.";
 "next_permission" = "Iċċekkja l-permess tan-netwerk lokali fis-Settings tas-Sistema u rrepeti d-dijanjostika.";
 "next_problem" = "Ara d-dettalji tekniċi; ikkuntattja l-amministratur jekk il-problema tippersisti.";
-"next_residual" = "In-netwerk lokali jaħdem. Agħlaq u erġa’ iftaħ il-VPN jew erġa’ ibda l-Mac biex tneħħi l-fdalijiet. L-app ma twaqqafx proċessi oħra.";
+"next_residual" = "Jekk il-problema tippersisti, erġa’ iftaħ il-klijent VPN u erġa’ agħmel id-dijanjostika. L-app ma tneħħix interfaces ta’ apps oħra jew servizzi tas-sistema.";
 "next_residual_routes" = "Tista’ tuża n-netwerk. Jekk apparat ma jweġibx, ittestja l-konnessjoni tiegħu hawn taħt. Staqsi lill-amministratur tal-VPN dwar ir-rotot li baqgħu.";
 "next_sharing" = "Iftaħ Settings tas-Sistema › Ġenerali › Qsim › Qsim tal-Fajls › ⓘ › Għażliet…, attiva l-kont tiegħek għall-SMB u daħħal il-password. Imbagħad agħżel “Qabbad bħala…” fuq il-Mac l-ieħor.";
 "next_sharing_nologin" = "Attiva l-kont għall-SMB fis-Settings tas-Sistema › Ġenerali › Qsim › Qsim tal-Fajls › ⓘ › Għażliet… u daħħal il-password. Tista’ tippermetti aċċess għall-folders maqsuma taħt Utenti u Gruppi › Mistieden. Imbagħad agħżel “Qabbad bħala…” fuq il-Mac l-ieħor.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Imsewwi. Kontroll ġdid ikkonferma t-titjib.";
 "repair_verified_mock" = "Proposta biss: it-test simulat irnexxa. Ma saret ebda tiswija. Erġa’ ħaddem id-dijanjostika wara li tiddaħħal tiswija vera.";
 "repair_waiting_helper" = "It-tiswija tistenna lill-programm awżiljarju jkun lest.";
+"report_copied" = "Ikkopjat";
+"report_copy" = "Ikkopja";
+"report_copy_failed" = "Ma setax jiġi kkupjat ir-rapport. Agħżel it-test u agħfas ⌘C.";
 "report_preview" = "Previżjoni tar-rapport";
 "report_redacted" = "Fih biss data tas-sessjoni mnaddfa. Irrevediha qabel issalva.";
 "resource" = "Riżorsa";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Ma nstab ebda riċevitur lokali; dan ma jipprovax ħsara fin-netwerk.";
 "result_permission" = "L-iskoperta lokali ma setgħetx issir għax l-aċċess ġie miċħud.";
 "result_problem" = "Kontroll sab problema possibbli.";
-"result_residual" = "Il-kontrolli rnexxew; il-VPN ħalla mini inattivi mingħajr rotot.";
+"result_residual" = "Baqgħu interfaces tal-mina mhux użati. Il-preżenza tagħhom waħedha ma tipprovax ħsara fin-netwerk.";
 "result_residual_routes" = "Ma nstabet ebda problema fin-netwerk lokali jew fl-internet. Baqgħu rotot tal-mina wara li nqata’ l-VPN.";
 "result_sharing" = "It-testijiet tan-netwerk għaddew. Il-kont tiegħek m’għandux password SMB issejvjata, għalhekk Macs oħra ma jistgħux jidħlu fil-folders maqsuma.";
 "result_sharing_nologin" = "It-testijiet għaddew, iżda l-Mac jirrifjuta l-mistednin u l-kont m’għandux password SMB. Ebda kompjuter ma jista’ jidħol fil-folders maqsuma.";
@@ -342,7 +348,7 @@
 "state_problem" = "Jista’ jkun hemm problema fin-netwerk";
 "state_problem_detail" = "Ara l-kontrolli u l-pass li jmiss issuġġerit.";
 "state_residual" = "In-netwerk jaħdem; baqa’ fdalijiet tal-VPN";
-"state_residual_detail" = "Il-kontrolli rnexxew. Il-klijent VPN ħalla interfaċċi ta’ mina inattivi; tiswijiet normali jibqgħu mblukkati sakemm jisparixxu.";
+"state_residual_detail" = "Baqgħu interfaces tal-mina mhux użati. Il-preżenza tagħhom waħedha ma tipprovax ħsara fin-netwerk.";
 "state_residual_routes" = "In-netwerk lokali u l-internet jaħdmu";
 "state_residual_routes_detail" = "Ir-rotot lokali, id-DNS u l-internet għaddew mit-testijiet. Ir-rotot tal-mina li baqgħu jeħtieġu valutazzjoni separata; il-bidliet jibqgħu mblukkati.";
 "state_sharing" = "In-netwerk jaħdem; dan il-Mac mhux lest biex jaqsam fajls";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "Il-VPN inattiv. Tista’ tħaddem id-dijanjostika.";
 "vpn_inactive_mock" = "Il-VPN jidher inattiv f’din is-simulazzjoni";
 "vpn_incomplete" = "L-istat tan-netwerk ma setax jinqara kompletament. Il-bidliet huma sospiżi.";
-"vpn_leftover_interfaces" = "Il-VPN jgħid li nqata’, iżda baqgħu interfaċċi ta’ mina inattivi. Il-bidliet normali huma sospiżi.";
+"vpn_leftover_interfaces" = "Is-servizzi VPN jirrapportaw skonnessjoni, iżda baqgħu interfaces tal-mina. Il-bidliet normali fin-netwerk jibqgħu mblukkati.";
 "vpn_leftover_routes" = "Il-VPN jgħid li nqata’, iżda baqgħu rotot tal-mina. Il-bidliet huma sospiżi.";
 "vpn_missing_tunnel" = "Rotta jew riżolvitur jindika mina nieqsa. Il-bidliet huma sospiżi.";
 "vpn_stale_repair" = "Jistgħu jissewwew biss ir-rotot tal-VPN li baqgħu u ġew ivverifikati.";

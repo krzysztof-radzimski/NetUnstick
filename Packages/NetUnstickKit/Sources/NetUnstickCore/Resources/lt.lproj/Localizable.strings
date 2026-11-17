@@ -29,6 +29,7 @@
 "check_bonjour" = "Vietinių įrenginių paieška";
 "check_cancelled" = "Atšaukta";
 "check_dns" = "DNS nustatymai";
+"check_information" = "Informacija";
 "check_ok" = "Problemų nerasta";
 "check_permission" = "Leidimas nesuteiktas";
 "check_problem" = "Reikia dėmesio";
@@ -51,9 +52,11 @@
 "device_reachable" = "Įrenginys priėmė ryšį šiame prievade. Tinklo kelias ir paslauga veikia.";
 "device_refused" = "Įrenginys atsako, bet atmeta šį prievadą. Paslauga gali būti išjungta arba naudoti kitą prievadą.";
 "device_screen_sharing_port" = "Ekrano bendrinimas · 5900";
+"device_tab" = "Įrenginio testas";
 "device_test" = "Ryšys su įrenginiu";
 "device_test_hint" = "TCP ryšio patikra nekeičia nustatymų. Vardas ir prievadas lieka lange; istorijoje saugomas tik rezultatas ir sąsajos tipas.";
 "device_test_run" = "Tikrinti ryšį";
+"device_test_running" = "Tikrinamas ryšys su įrenginiu…";
 "device_timedOut" = "Atsakymas laiku negautas. Paketai gali būti blokuojami arba atsakymas eiti kitu maršrutu.";
 "device_unknown_result" = "Rezultato įvertinti nepavyko.";
 "device_unreachable" = "Šis „Mac“ neturi tinkamo kelio iki įrenginio arba įrenginys šiame ryšyje neatsako.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Numatytojo maršruto nerasta.";
 "network_noGateway" = "Fiziniame ryšyje nerasta šliuzo.";
 "network_noPhysicalLink" = "Nėra aktyvaus fizinio ryšio.";
-"network_orphanedTunnel" = "Tunelio sąsaja liko be aktyvaus ryšio.";
+"network_orphanedTunnel" = "Liko nenaudojamų tunelio sąsajų. Vien jų buvimas neįrodo tinklo gedimo.";
 "network_residualDefaultRoute" = "Numatytasis maršrutas nukreiptas į tunelio sąsają.";
 "network_residualScopedDNS" = "Su tuneliu susietas DNS sprendiklis gali vis dar veikti.";
 "network_residualSearchDomain" = "Gali būti likęs tunelio paieškos domenas.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Patikrinkite, ar imtuvas įjungtas tame pačiame vietiniame tinkle, ir bandykite dar kartą.";
 "next_permission" = "Sistemos nustatymuose patikrinkite vietinio tinklo leidimą ir pakartokite diagnostiką.";
 "next_problem" = "Peržiūrėkite techninius duomenis; jei problema išlieka, kreipkitės į administratorių.";
-"next_residual" = "Vietinis tinklas veikia. Pašalinkite likučius uždarę ir vėl atidarę VPN programą arba paleidę „Mac“ iš naujo. Programa nestabdo kitų procesų.";
+"next_residual" = "Jei problema išlieka, vėl atidarykite VPN klientą ir pakartokite diagnostiką. Programa nešalina kitų programų ar sistemos tarnybų sąsajų.";
 "next_residual_routes" = "Galite naudoti tinklą. Jei įrenginys neatsako, patikrinkite jo ryšį žemiau. Dėl likusių maršrutų kreipkitės į VPN administratorių.";
 "next_sharing" = "Atverkite Sistemos nustatymai › Bendrieji › Bendrinimas › Failų bendrinimas › ⓘ › Parinktys…, įjunkite paskyrą SMB bendrinimui ir įveskite slaptažodį. Kitame „Mac“ rinkitės „Prisijungti kaip…“.";
 "next_sharing_nologin" = "Įjunkite paskyrą SMB per Sistemos nustatymai › Bendrieji › Bendrinimas › Failų bendrinimas › ⓘ › Parinktys… ir įveskite slaptažodį. Jei reikia, leiskite svečiams jungtis prie bendrinamų aplankų per Naudotojai ir grupės › Svečias. Kitame „Mac“ rinkitės „Prisijungti kaip…“.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Pataisyta. Nauja patikra patvirtino pagerėjimą.";
 "repair_verified_mock" = "Tik siūlymas: imituota patikra sėkminga. Taisymas neatliktas. Įdiegę tikrą taisymą pakartokite diagnostiką.";
 "repair_waiting_helper" = "Laukiama pagalbinės programos parengties.";
+"report_copied" = "Nukopijuota";
+"report_copy" = "Kopijuoti";
+"report_copy_failed" = "Nepavyko nukopijuoti ataskaitos. Pažymėkite tekstą ir paspauskite ⌘C.";
 "report_preview" = "Ataskaitos peržiūra";
 "report_redacted" = "Įtraukti tik išvalyti sesijos duomenys. Prieš išsaugodami juos peržiūrėkite.";
 "resource" = "Išteklius";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Vietinio imtuvo nerasta; tai neįrodo tinklo gedimo.";
 "result_permission" = "Vietinė paieška uždrausta nesuteikus leidimo.";
 "result_problem" = "Patikra aptiko galimą problemą.";
-"result_residual" = "Patikros sėkmingos; VPN programa paliko neaktyvius tunelius be maršrutų.";
+"result_residual" = "Liko nenaudojamų tunelio sąsajų. Vien jų buvimas neįrodo tinklo gedimo.";
 "result_residual_routes" = "Vietinio tinklo ir interneto klaidų nerasta. Atjungus VPN liko tunelio maršrutų.";
 "result_sharing" = "Tinklo patikros sėkmingos. Jūsų paskyra neturi SMB slaptažodžio, todėl kiti „Mac“ negali prisijungti prie bendrinamų aplankų.";
 "result_sharing_nologin" = "Tinklo patikros sėkmingos, bet svečių prisijungimas atmestas, o paskyra neturi SMB slaptažodžio. Nė vienas kompiuteris negali pasiekti bendrinamų aplankų prisijungęs.";
@@ -342,7 +348,7 @@
 "state_problem" = "Galima tinklo problema";
 "state_problem_detail" = "Peržiūrėkite patikras ir siūlomą kitą veiksmą.";
 "state_residual" = "Tinklas veikia, liko VPN pėdsakų";
-"state_residual_detail" = "Patikros sėkmingos. VPN programa paliko neaktyvias tunelio sąsajas; įprastas taisymas blokuojamas, kol jos išnyks.";
+"state_residual_detail" = "Liko nenaudojamų tunelio sąsajų. Vien jų buvimas neįrodo tinklo gedimo.";
 "state_residual_routes" = "Vietinis tinklas ir internetas veikia";
 "state_residual_routes_detail" = "Vietinių maršrutų, DNS ir interneto patikros sėkmingos. Likusius tunelio maršrutus reikia įvertinti atskirai; pakeitimai blokuojami.";
 "state_sharing" = "Tinklas veikia; šis „Mac“ neparuoštas failams bendrinti";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "VPN neaktyvus. Galite vykdyti diagnostiką.";
 "vpn_inactive_mock" = "Šioje imitacijoje VPN atrodo neaktyvus";
 "vpn_incomplete" = "Tinklo būsena nuskaityta nevisiškai. Pakeitimai pristabdyti.";
-"vpn_leftover_interfaces" = "VPN praneša apie atjungimą, bet liko neaktyvių tunelio sąsajų. Įprasti pakeitimai pristabdyti.";
+"vpn_leftover_interfaces" = "VPN tarnybos praneša apie atsijungimą, tačiau liko tunelio sąsajų. Įprasti tinklo pakeitimai lieka blokuojami.";
 "vpn_leftover_routes" = "VPN praneša apie atjungimą, bet tunelio maršrutai liko. Pakeitimai pristabdyti.";
 "vpn_missing_tunnel" = "Maršrutas ar sprendiklis nurodo trūkstamą tunelį. Pakeitimai pristabdyti.";
 "vpn_stale_repair" = "Galima taisyti tik patvirtintus likusius VPN maršrutus.";

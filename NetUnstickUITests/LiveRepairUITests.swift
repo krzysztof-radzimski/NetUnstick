@@ -83,7 +83,7 @@ final class LiveRepairUITests: XCTestCase {
         let parts = target.split(separator: ":", omittingEmptySubsequences: false).map(String.init)
         guard parts.count == 2 else { return XCTFail("Set NETUNSTICK_DEVICE=host:port") }
         let app = try attach()
-        app.descendants(matching: .any)["nav.status"].click()
+        app.descendants(matching: .any)["nav.device"].click()
         let field = app.textFields["device.host"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         let dashboardScroll = app.scrollViews.element(boundBy: 1)
@@ -106,6 +106,7 @@ final class LiveRepairUITests: XCTestCase {
         let outcomeElement = app.descendants(matching: .any)["device.outcome"]
         let outcome = text(outcomeElement).isEmpty ? outcomeElement.staticTexts.firstMatch.label : text(outcomeElement)
         let result = text(app.staticTexts["device.result"])
+        app.buttons["device.details"].click()
         let detail = text(app.staticTexts["device.detail"])
         print("NETUNSTICK_LIVE: device outcome: \(outcome) | result: \(result) | detail: \(detail)")
         XCTAssertFalse(detail.isEmpty)

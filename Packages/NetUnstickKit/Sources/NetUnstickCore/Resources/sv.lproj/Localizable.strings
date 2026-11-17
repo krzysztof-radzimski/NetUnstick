@@ -29,6 +29,7 @@
 "check_bonjour" = "Lokal identifiering";
 "check_cancelled" = "Avbruten";
 "check_dns" = "DNS-inställningar";
+"check_information" = "Information";
 "check_ok" = "Inga problem hittades";
 "check_permission" = "Behörighet nekad";
 "check_problem" = "Behöver åtgärdas";
@@ -51,9 +52,11 @@
 "device_reachable" = "Enheten accepterade anslutningen på porten. Nätverkssökvägen och tjänsten fungerar.";
 "device_refused" = "Enheten svarar men nekar porten. Tjänsten kan vara avstängd eller använda en annan port.";
 "device_screen_sharing_port" = "Skärmdelning · 5900";
+"device_tab" = "Enhetstest";
 "device_test" = "Testa anslutning till en enhet";
 "device_test_hint" = "TCP-anslutning utan ändringar till ett namn eller en adress i nätverket. Namn och port stannar här; loggen sparar bara resultat och gränssnittstyp.";
 "device_test_run" = "Testa anslutning";
+"device_test_running" = "Testar anslutningen till enheten…";
 "device_timedOut" = "Inget svar kom i tid. Paket kan blockeras eller svaret kan använda en annan rutt.";
 "device_unknown_result" = "Resultatet kunde inte bedömas.";
 "device_unreachable" = "Denna Mac har ingen användbar rutt till enheten, eller enheten svarar inte på anslutningen.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Ingen standardrutt hittades.";
 "network_noGateway" = "Ingen gateway hittades på den fysiska anslutningen.";
 "network_noPhysicalLink" = "Ingen aktiv fysisk anslutning.";
-"network_orphanedTunnel" = "Ett tunnelgränssnitt finns kvar utan aktiv anslutning.";
+"network_orphanedTunnel" = "Oanvända tunnelgränssnitt finns kvar. Enbart deras närvaro bevisar inte ett nätverksfel.";
 "network_residualDefaultRoute" = "Standardrutten pekar på ett tunnelgränssnitt.";
 "network_residualScopedDNS" = "En DNS-resolver kopplad till tunneln kan fortfarande vara aktiv.";
 "network_residualSearchDomain" = "En sökdomän från tunneln kan finnas kvar.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Kontrollera att mottagaren är påslagen och ansluten till samma lokala nätverk och försök igen.";
 "next_permission" = "Kontrollera behörigheten för lokalt nätverk i Systeminställningar och kör diagnostiken igen.";
 "next_problem" = "Granska de tekniska detaljerna och kontakta administratören om problemet kvarstår.";
-"next_residual" = "Det lokala nätverket fungerar. Avsluta och öppna VPN-klienten igen eller starta om Mac-datorn för att ta bort resterna; appen avslutar inte andra processer.";
+"next_residual" = "Om problemet kvarstår, öppna VPN-klienten igen och kör diagnostiken på nytt. Appen tar inte bort gränssnitt som tillhör andra appar eller systemtjänster.";
 "next_residual_routes" = "Du kan använda nätverket. Testa anslutningen nedan om en viss enhet inte svarar. Fråga VPN-administratören om de kvarvarande rutterna.";
 "next_sharing" = "Öppna Systeminställningar › Allmänt › Delning › Fildelning › ⓘ › Alternativ… Aktivera ditt konto under ”Dela filer och mappar med SMB” och ange lösenordet. Använd sedan ”Anslut som…” på den andra Mac-datorn.";
 "next_sharing_nologin" = "Öppna Systeminställningar › Allmänt › Delning › Fildelning › ⓘ › Alternativ… Aktivera ditt konto under ”Dela filer och mappar med SMB” och ange lösenordet. Du kan även tillåta gäster under Användare och grupper › Gästanvändare › ”Tillåt gäster att ansluta till delade mappar”. Använd sedan ”Anslut som…” på den andra Mac-datorn.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Reparerat. En ny kontroll bekräftade förbättringen.";
 "repair_verified_mock" = "Endast förslag: den simulerade kontrollen godkändes. Ingen reparation utfördes. Kör diagnostiken igen när en verklig reparation har införts.";
 "repair_waiting_helper" = "Reparationen väntar på att hjälptjänsten blir redo.";
+"report_copied" = "Kopierat";
+"report_copy" = "Kopiera";
+"report_copy_failed" = "Rapporten kunde inte kopieras. Markera texten och tryck på ⌘C.";
 "report_preview" = "Förhandsvisning av rapport";
 "report_redacted" = "Endast rensade sessionsdata ingår. Granska dem innan du sparar.";
 "resource" = "Resurs";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Ingen lokal mottagare hittades; det bevisar inte ett nätverksfel.";
 "result_permission" = "Lokal identifiering kunde inte köras eftersom åtkomst nekades.";
 "result_problem" = "En kontroll hittade ett möjligt problem.";
-"result_residual" = "Kontrollerna godkändes; VPN-klienten lämnade inaktiva tunnelgränssnitt utan rutter.";
+"result_residual" = "Oanvända tunnelgränssnitt finns kvar. Enbart deras närvaro bevisar inte ett nätverksfel.";
 "result_residual_routes" = "Inga problem hittades med det nuvarande lokala nätverket eller internetåtkomsten. Tunnelrutter finns kvar efter att VPN-tjänsten kopplades från.";
 "result_sharing" = "Nätverkskontrollerna godkändes; ditt konto har inget sparat SMB-lösenord, så andra Mac-datorer kan inte logga in på denna Macs delade mappar.";
 "result_sharing_nologin" = "Nätverkskontrollerna godkändes, men denna Mac nekar gästinloggning och ditt konto har inget sparat SMB-lösenord. Ingen dator kan logga in på de delade mapparna.";
@@ -342,7 +348,7 @@
 "state_problem" = "Möjligt nätverksproblem";
 "state_problem_detail" = "Granska kontrollerna och det föreslagna nästa steget.";
 "state_residual" = "Nätverket fungerar, VPN-rester finns kvar";
-"state_residual_detail" = "Kontrollerna godkändes. VPN-klienten lämnade inaktiva tunnelgränssnitt; vanliga nätverksreparationer är blockerade tills de försvinner.";
+"state_residual_detail" = "Oanvända tunnelgränssnitt finns kvar. Enbart deras närvaro bevisar inte ett nätverksfel.";
 "state_residual_routes" = "Lokalt nätverk och internet fungerar";
 "state_residual_routes_detail" = "Kontroller av lokala rutter, DNS och internet godkändes. Kvarvarande tunnelrutter kräver en separat bedömning; nätverksändringar är fortfarande blockerade.";
 "state_sharing" = "Nätverket fungerar; denna Mac kan inte dela filer ännu";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "VPN är inaktivt. Du kan starta diagnostiken.";
 "vpn_inactive_mock" = "VPN verkar inaktivt i denna simulering";
 "vpn_incomplete" = "Nätverksstatusen kunde inte läsas fullständigt. Nätverksändringar är pausade.";
-"vpn_leftover_interfaces" = "VPN rapporterar frånkoppling, men inaktiva tunnelgränssnitt finns kvar. Vanliga ändringar är pausade.";
+"vpn_leftover_interfaces" = "VPN-tjänster rapporterar frånkoppling, men tunnelgränssnitt finns kvar. Vanliga nätverksändringar är fortsatt blockerade.";
 "vpn_leftover_routes" = "VPN rapporterar frånkoppling, men tunnelrutter finns kvar. Nätverksändringar är pausade.";
 "vpn_missing_tunnel" = "En rutt eller resolver pekar på en saknad tunnel. Nätverksändringar är pausade.";
 "vpn_stale_repair" = "Endast de verifierade kvarvarande VPN-rutterna kan repareras.";

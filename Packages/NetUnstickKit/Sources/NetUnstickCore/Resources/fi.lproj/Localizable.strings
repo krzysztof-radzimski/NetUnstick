@@ -29,6 +29,7 @@
 "check_bonjour" = "Paikallinen haku";
 "check_cancelled" = "Peruttu";
 "check_dns" = "DNS-asetukset";
+"check_information" = "Tietoa";
 "check_ok" = "Ei havaittu ongelmaa";
 "check_permission" = "Lupa evätty";
 "check_problem" = "Vaatii huomiota";
@@ -51,9 +52,11 @@
 "device_reachable" = "Laite hyväksyi yhteyden tässä portissa. Verkkoreitti ja palvelu toimivat.";
 "device_refused" = "Laite vastaa mutta hylkää tämän portin. Palvelu voi olla pois päältä tai käyttää toista porttia.";
 "device_screen_sharing_port" = "Näytönjako · 5900";
+"device_tab" = "Laitetesti";
 "device_test" = "Yhteys laitteeseen";
 "device_test_hint" = "TCP-yhteyden testi ei muuta asetuksia. Nimi ja portti jäävät ikkunaan; historiaan tallennetaan vain tulos ja liitäntätyyppi.";
 "device_test_run" = "Testaa yhteys";
+"device_test_running" = "Testataan yhteyttä laitteeseen…";
 "device_timedOut" = "Vastausta ei saatu ajoissa. Paketit voivat estyä tai vastaus käyttää toista reittiä.";
 "device_unknown_result" = "Tulosta ei voitu arvioida.";
 "device_unreachable" = "Tällä Macilla ei ole toimivaa reittiä laitteeseen tai laite ei vastaa tällä yhteydellä.";
@@ -173,7 +176,7 @@
 "network_noDefaultRoute" = "Oletusreittiä ei löytynyt.";
 "network_noGateway" = "Fyysiselle yhteydelle ei löytynyt yhdyskäytävää.";
 "network_noPhysicalLink" = "Ei aktiivista fyysistä yhteyttä.";
-"network_orphanedTunnel" = "Tunneliliitäntä on jäljellä ilman aktiivista yhteyttä.";
+"network_orphanedTunnel" = "Käyttämättömiä tunneliliittymiä on jäljellä. Pelkkä niiden olemassaolo ei osoita verkkovikaa.";
 "network_residualDefaultRoute" = "Oletusreitti osoittaa tunneliliitäntään.";
 "network_residualScopedDNS" = "Tunneliin sidottu DNS-selvitin voi yhä olla aktiivinen.";
 "network_residualSearchDomain" = "Tunnelin hakudomeeni voi olla yhä käytössä.";
@@ -187,7 +190,7 @@
 "next_no_receiver" = "Varmista, että vastaanotin on päällä samassa lähiverkossa, ja yritä uudelleen.";
 "next_permission" = "Tarkista lähiverkon käyttöoikeus Järjestelmäasetuksista ja toista vianmääritys.";
 "next_problem" = "Tarkista tekniset tiedot ja ota yhteyttä ylläpitäjään, jos ongelma jatkuu.";
-"next_residual" = "Lähiverkko toimii. Poista jäänteet sulkemalla ja avaamalla VPN-asiakas tai käynnistämällä Mac uudelleen. Sovellus ei lopeta muita prosesseja.";
+"next_residual" = "Jos ongelma jatkuu, avaa VPN-asiakas uudelleen ja toista diagnostiikka. Sovellus ei poista muiden sovellusten tai järjestelmäpalvelujen liittymiä.";
 "next_residual_routes" = "Voit käyttää verkkoa. Jos jokin laite ei vastaa, testaa sen yhteys alla. Kysy jäljellä olevista reiteistä VPN-ylläpitäjältä.";
 "next_sharing" = "Avaa Järjestelmäasetukset › Yleiset › Jako › Tiedostonjako › ⓘ › Valinnat…, ota tilisi käyttöön SMB-jaossa ja anna salasanasi. Valitse toisessa Macissa ”Yhdistä nimellä…”.";
 "next_sharing_nologin" = "Ota tilisi SMB-käyttöön Järjestelmäasetukset › Yleiset › Jako › Tiedostonjako › ⓘ › Valinnat… ja anna salasana. Voit sallia vieraiden pääsyn jaettuihin kansioihin kohdassa Käyttäjät ja ryhmät › Vieraskäyttäjä. Valitse sitten toisessa Macissa ”Yhdistä nimellä…”.";
@@ -294,6 +297,9 @@
 "repair_verified" = "Korjattu. Uusi tarkistus vahvisti parannuksen.";
 "repair_verified_mock" = "Vain ehdotus: simuloitu tarkistus onnistui. Korjausta ei tehty. Suorita vianmääritys uudelleen oikean korjauksen käyttöönoton jälkeen.";
 "repair_waiting_helper" = "Korjaus odottaa apuohjelman valmiutta.";
+"report_copied" = "Kopioitu";
+"report_copy" = "Kopioi";
+"report_copy_failed" = "Raporttia ei voitu kopioida. Valitse teksti ja paina ⌘C.";
 "report_preview" = "Raportin esikatselu";
 "report_redacted" = "Mukana on vain puhdistetut istuntotiedot. Tarkista ne ennen tallennusta.";
 "resource" = "Resurssi";
@@ -301,7 +307,7 @@
 "result_no_receiver" = "Paikallista vastaanotinta ei löytynyt; se ei todista verkkovikaa.";
 "result_permission" = "Paikallinen haku estettiin käyttöoikeuden puuttuessa.";
 "result_problem" = "Tarkistus havaitsi mahdollisen ongelman.";
-"result_residual" = "Tarkistukset onnistuivat; VPN-asiakas jätti passiivisia tunneleita ilman reittejä.";
+"result_residual" = "Käyttämättömiä tunneliliittymiä on jäljellä. Pelkkä niiden olemassaolo ei osoita verkkovikaa.";
 "result_residual_routes" = "Nykyisessä lähiverkossa tai internetyhteydessä ei havaittu vikaa. Tunnelireittejä jäi VPN-yhteyden katkaisun jälkeen.";
 "result_sharing" = "Verkon tarkistukset onnistuivat. Tililläsi ei ole tallennettua SMB-salasanaa, joten muut Macit eivät voi kirjautua jaettuihin kansioihin.";
 "result_sharing_nologin" = "Verkkotestit onnistuivat, mutta Mac estää vieraat eikä tilillä ole SMB-salasanaa. Mikään tietokone ei voi kirjautua jaettuihin kansioihin.";
@@ -342,7 +348,7 @@
 "state_problem" = "Verkossa voi olla ongelma";
 "state_problem_detail" = "Tarkista tulokset ja suositeltu seuraava vaihe.";
 "state_residual" = "Verkko toimii, VPN-jäänteitä on jäljellä";
-"state_residual_detail" = "Tarkistukset onnistuivat. VPN-asiakas jätti passiivisia tunneliliitäntöjä; tavalliset korjaukset on estetty, kunnes ne poistuvat.";
+"state_residual_detail" = "Käyttämättömiä tunneliliittymiä on jäljellä. Pelkkä niiden olemassaolo ei osoita verkkovikaa.";
 "state_residual_routes" = "Lähiverkko ja internet toimivat";
 "state_residual_routes_detail" = "Lähiverkon reitit, DNS ja internet läpäisivät testit. Tunnelireittien jäänteet vaativat erillisen arvion; muutokset on estetty.";
 "state_sharing" = "Verkko toimii; tämä Mac ei ole valmis tiedostojen jakamiseen";
@@ -382,7 +388,7 @@
 "vpn_inactive_guidance" = "VPN ei ole aktiivinen. Voit suorittaa vianmäärityksen.";
 "vpn_inactive_mock" = "VPN vaikuttaa passiiviselta tässä simulaatiossa";
 "vpn_incomplete" = "Verkon tilaa ei voitu lukea kokonaan. Muutokset on keskeytetty.";
-"vpn_leftover_interfaces" = "VPN ilmoittaa katkaisusta, mutta passiivisia tunneliliitäntöjä on jäljellä. Tavalliset muutokset on keskeytetty.";
+"vpn_leftover_interfaces" = "VPN-palvelut ilmoittavat yhteyden katkenneen, mutta tunneliliittymiä on jäljellä. Tavalliset verkkomuutokset on estetty.";
 "vpn_leftover_routes" = "VPN ilmoittaa yhteyden katkenneen, mutta tunnelireittejä on jäljellä. Muutokset on keskeytetty.";
 "vpn_missing_tunnel" = "Reitti tai selvitin osoittaa puuttuvaan tunneliin. Muutokset on keskeytetty.";
 "vpn_stale_repair" = "Vain varmistetut VPN-reittijäänteet voidaan korjata.";
