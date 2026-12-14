@@ -192,10 +192,14 @@ extension PresentationService {
     private var task: Task<Void, Never>?
     private var operationGeneration = UUID()
     private var watcher: Task<Void, Never>?
-    private var candidateValue: RepairCandidatePresentation?
     @Published private(set) var candidates: [RepairCandidatePresentation] = []
+    @Published private(set) var selectedCandidateIndex = 0
     var helper: HelperPresentationState { helperState }
     private var isPersistentService: Bool { service.scenario == "production" }
+    private var candidateValue: RepairCandidatePresentation? {
+        guard candidates.indices.contains(selectedCandidateIndex) else { return nil }
+        return candidates[selectedCandidateIndex]
+    }
     var candidate: RepairCandidatePresentation? {
         vpn.state == .inactive || candidateValue?.allowsWhenResidualRoute == true ? candidateValue : nil
     }
@@ -234,7 +238,7 @@ extension PresentationService {
     func selectCandidate(_ index: Int) {
         guard candidates.indices.contains(index) else { return }
         service.selectRepairCandidate(index)
-        candidateValue = candidates[index]
+        selectedCandidateIndex = index
     }
     /// Leftover tunnel devices after a disconnect the VPN service itself confirms.
     var residualTunnelOnly: Bool {
@@ -330,7 +334,7 @@ extension PresentationService {
         defer { historyClearRunning = false }
         try await service.clearHistory()
         sessions = []; selectedSessionID = nil
-        candidates = []; candidateValue = nil
+        candidates = []
     }
     func registerHelper() {
         guard !isRunning, !helperSetupRunning else { return }
@@ -450,7 +454,7 @@ extension PresentationService {
         task?.cancel()
         let generation = UUID()
         operationGeneration = generation
-        isRunning = true; progress = 0; state = .investigating; checks = []; candidateValue = nil; candidates = []
+        isRunning = true; progress = 0; state = .investigating; checks = []; candidates = []
         repairPhase = ""
         lastResultText = L10n.text("diagnosis_running")
         nextStep = L10n.text("wait_or_cancel")
@@ -465,8 +469,8 @@ extension PresentationService {
                     }
                 })
                 guard !Task.isCancelled, operationGeneration == generation else { return }
+                selectedCandidateIndex = 0
                 candidates = service.repairCandidates()
-                candidateValue = candidates.first
                 let assessment = await service.refreshVPN(stabilize: false)
                 guard !Task.isCancelled, operationGeneration == generation else { return }
                 vpn = assessment
@@ -545,7 +549,6 @@ extension PresentationService {
             lastResultText = result.outcome == .success ? L10n.text("repair_verified") :
                 L10n.format("repair_outcome", Self.outcomeTitle(result.outcome), result.error?.code ?? L10n.text("no_error_code"))
             nextStep = result.nextStep.map(L10n.nextStep) ?? L10n.text("review_details")
-            candidateValue = nil
             candidates = []
             if isPersistentService {
                 await refreshSessions()
@@ -588,8 +591,8 @@ extension PresentationService {
             guard operationGeneration == generation else { return }
             vpn = assessment
             vpnServices = service.vpnServices
+            selectedCandidateIndex = 0
             candidates = service.repairCandidates()
-            candidateValue = candidates.first
             accept(results)
             lastResultText = L10n.text("repair_verified") + " " + lastResultText
             progress = 1

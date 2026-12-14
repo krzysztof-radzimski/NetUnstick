@@ -19,9 +19,6 @@ struct DashboardView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 statusCard
-                if confirmingRepair, store.candidate != nil {
-                    RepairConfirmationView(store: store, dismiss: dismissRepair)
-                }
                 repairCandidates
                 networkDetails
             }
@@ -191,20 +188,24 @@ struct DashboardView: View {
         }
         ForEach(Array(store.candidates.enumerated()), id: \.offset) { index, candidate in
             if store.vpn.state == .inactive || candidate.allowsWhenResidualRoute {
-                HStack(alignment: .top, spacing: 12) {
-                    Label(candidate.change, systemImage: "wrench.adjustable")
-                        .labelStyle(StatusLabelStyle(tone: .attention))
-                        .fixedSize(horizontal: false, vertical: true)
-                    Spacer(minLength: 8)
-                    Button(L10n.text("review_candidate")) {
-                        store.selectCandidate(index)
-                        showRepair()
+                if confirmingRepair, store.selectedCandidateIndex == index {
+                    RepairConfirmationView(store: store, dismiss: dismissRepair)
+                } else {
+                    HStack(alignment: .top, spacing: 12) {
+                        Label(candidate.change, systemImage: "wrench.adjustable")
+                            .labelStyle(StatusLabelStyle(tone: .attention))
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 8)
+                        Button(L10n.text("review_candidate")) {
+                            store.selectCandidate(index)
+                            showRepair()
+                        }
+                        .disabled(store.isRunning)
+                        .accessibilityIdentifier(index == 0 ? "repair.open" : "repair.open.\(index)")
                     }
-                    .disabled(store.isRunning)
-                    .accessibilityIdentifier(index == 0 ? "repair.open" : "repair.open.\(index)")
+                    .statusPanel(tone: .attention)
+                    .transition(.opacity)
                 }
-                .statusPanel(tone: .attention)
-                .transition(.opacity)
             }
         }
     }

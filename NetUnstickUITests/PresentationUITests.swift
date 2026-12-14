@@ -104,6 +104,21 @@ final class PresentationUITests: XCTestCase {
         XCTAssertTrue(fileName.waitForNonExistence(timeout: 5), "Cancelling the save dialog must close it without saving")
     }
 
+    func testRepairConfirmationReplacesCandidateRowUntilCancelled() {
+        let app = launch("route-blocked")
+        let review = app.buttons["repair.open"]
+        let confirm = app.buttons["repair.confirm"]
+        XCTAssertTrue(review.waitForExistence(timeout: 10))
+
+        review.click()
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        XCTAssertFalse(review.exists)
+
+        app.buttons["repair.cancel"].click()
+        XCTAssertTrue(review.waitForExistence(timeout: 5))
+        XCTAssertFalse(confirm.exists)
+    }
+
     func testCancelAndKeyboardShortcut() {
         let app = launch("operation-progress")
         let cancel = app.buttons["diagnosis.cancel"]
@@ -117,25 +132,27 @@ final class PresentationUITests: XCTestCase {
     }
 
     func testConfirmedRepairRequiresSuccessfulRecheck() {
+        let verifiedResult = NSPredicate(format: "value CONTAINS %@", "Naprawiono")
         let success = launch("repair-success")
         XCTAssertTrue(success.buttons["repair.open"].waitForExistence(timeout: 10))
         success.buttons["repair.open"].click()
         XCTAssertTrue(success.buttons["repair.confirm"].waitForExistence(timeout: 5))
         success.buttons["repair.confirm"].click()
-        let verified = success.staticTexts.matching(NSPredicate(format: "value CONTAINS %@", "Naprawiono")).firstMatch
-        XCTAssertTrue(verified.waitForExistence(timeout: 5))
-        XCTAssertTrue((success.staticTexts["dashboard.result"].value as? String)?.contains("Naprawiono") == true)
+        XCTAssertTrue(success.buttons["diagnosis.cancel"].waitForNonExistence(timeout: 10))
+        success.descendants(matching: .any)["dashboard.details"].disclosureTriangles.firstMatch.click()
+        XCTAssertTrue(success.staticTexts.matching(verifiedResult).firstMatch.waitForExistence(timeout: 5))
         success.terminate()
 
         let failed = launch("repair-failure")
         XCTAssertTrue(failed.buttons["repair.open"].waitForExistence(timeout: 10))
         failed.buttons["repair.open"].click()
         failed.buttons["repair.confirm"].click()
-        let failure = failed.staticTexts["dashboard.result"]
+        XCTAssertTrue(failed.buttons["diagnosis.cancel"].waitForNonExistence(timeout: 10))
+        failed.descendants(matching: .any)["dashboard.details"].disclosureTriangles.firstMatch.click()
         let failedPredicate = NSPredicate(format: "value CONTAINS %@", "recheck_failed")
-        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: failedPredicate, object: failure)], timeout: 5), .completed)
+        XCTAssertTrue(failed.staticTexts.matching(failedPredicate).firstMatch.waitForExistence(timeout: 5))
         XCTAssertFalse(failed.staticTexts["repair.phase"].exists, "No raw phase name stays on screen after a repair")
-        XCTAssertFalse((failed.staticTexts["dashboard.result"].value as? String)?.contains("Naprawiono") == true)
+        XCTAssertFalse(failed.staticTexts.matching(verifiedResult).firstMatch.exists)
     }
 
     func testActiveAndUnknownVPNExplainBlockedChange() {
