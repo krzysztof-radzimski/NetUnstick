@@ -558,3 +558,20 @@ Logi w `Artifacts/Distribution/`: `release-0.4.3-18.log` (build i pierwsza bloka
 Podczas sprawdzania blokady użyto `desktop-app-testing` i mostu `abc-desktop`: `ready=true`, Accessibility i Screen Recording przyznane, `overlay=true`, zgoda projektu przyznana; brak osobnych pól `dpiAwareness`, `ocr.available` i `protectedWindows`. Uruchomiono Xcode, ale nie pojawiło się okno, więc nie potwierdzono odświeżenia konta w interfejsie. Nie przypisujemy temu krokowi usunięcia blokady Apple. Pulpit zwolniono. Lokalny `release-0.4.3-18-desktop-trace.jsonl`: `seq=3` — uruchomienie Xcode bez okna, `seq=4–5` — potwierdzenie braku okna, `seq=6` — zwolnienie pulpitu. Nie jest to test UI NetUnstick.
 
 Repozytorium ITORG odczytano bez zmian. Jego komponent strony pobiera wersję i odnośnik z manifestu; nagłówki aktualizacji i wykluczenie tras już istnieją. Uaktualniono instrukcję przekazania, aby zachować te reguły i wykonać `typecheck`, `build`, potem testy eksportu. Nie publikowano strony, nie instalowano aktualizacji ani nie wykonywano napraw sieci. Ograniczenia odbioru nowych elementów UI pozostają opisane w poprzedniej sekcji.
+
+## Wydanie 0.4.4 (19) dla ITORG — 15 grudnia 2026
+
+Formularz potwierdzenia zajmuje miejsce wybranego wiersza kandydata i zwija się po anulowaniu. Numer aplikacji i helpera to 0.4.4 (19) w konfiguracjach Debug i Release. Kanał ITORG w chwili weryfikacji wskazywał wersję 0.4.3 (18).
+
+| Weryfikacja | Wynik |
+| --- | --- |
+| Release i PKG | Podpisy Developer ID Application i Developer ID Installer zespołu `UGL4ZTH3C6` zweryfikowane. Aplikacja z helperem jest przeznaczona dla Apple Silicon i macOS 14.0 lub nowszego. |
+| Notaryzacja | Zgłoszenie `14c77408-418a-4263-a0ce-60d15457b55e` otrzymało `Accepted` bez uwag. Bilet dołączono i zweryfikowano. Gatekeeper zaakceptował PKG i aplikację jako `Notarized Developer ID`. |
+| Testy NetUnstick | 49 testów prezentacji oraz 10 testów aktualizacji przeszło. Próba wykrycia i pobrania aktualizacji użyła rzeczywistego manifestu i PKG oraz kontrolowanego transportu HTTP. |
+| Eksport ITORG | W izolowanej kopii rewizji `8d0678d` przeszły `npm run typecheck`, `npm run build` i 280 testów. Testy potwierdziły podpis manifestu, bajty plików po eksporcie, zachowanie pięciu wcześniejszych instalatorów i odnośnik do wydania 0.4.4 w każdej wersji językowej. |
+| Przekazanie | ZIP zawiera 9 plików, w tym PKG, podpisany `latest.json`, SHA-256 i instrukcję publikacji. Wszystkie wpisy są zgodne bajt w bajt z plikami źródłowymi. |
+
+- `Artifacts/Distribution/NetUnstick-0.4.4-19-arm64.pkg` ma 2 114 925 bajtów i SHA-256 `a96b83588209f73c107fdad874335790b5f94a43c19d8563e32093cbd5d84d37`.
+- `Artifacts/Distribution/NetUnstick-Updates-0.4.4-19.zip` ma 2 097 529 bajtów i SHA-256 `adcced81ee26987de31e59640578d317068b175740d644c8fef0437f3c8d529d`.
+
+Logi wydania, testów prezentacji, aktualizacji i eksportu ITORG znajdują się w `Artifacts/Distribution/release-0.4.4-19*.log`.
