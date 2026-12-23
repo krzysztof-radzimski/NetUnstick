@@ -171,7 +171,16 @@ extension PresentationService {
     @Published var checks: [CheckPresentation] = []
     @Published var sessions: [ActivitySession] = []
     @Published var progress = 0.0
-    @Published var isRunning = false
+    // Czas dotyczy operacji w tym oknie, niezależnie od sesji wybranej w historii.
+    @Published private(set) var lastOperationEndedAt: Date?
+    // Ostatnia pełna diagnoza pozostaje w szczegółach, nawet gdy naprawa nie przyniosła poprawy.
+    @Published private(set) var unverifiedRepair: OperationOutcome?
+    @Published var isRunning = false {
+        didSet {
+            if isRunning { unverifiedRepair = nil }
+            if oldValue && !isRunning { lastOperationEndedAt = Date() }
+        }
+    }
     @Published var lastResultText = L10n.text("no_result")
     @Published var nextStep = L10n.text("start_next")
     @Published var filter = "all"
@@ -272,8 +281,11 @@ extension PresentationService {
             }
         }
     }
+    var reportSession: ActivitySession? {
+        sessions.first { $0.id == selectedSessionID } ?? sessions.last
+    }
     var reportText: String {
-        guard let session = sessions.first(where: { $0.id == selectedSessionID }) ?? sessions.last else { return "" }
+        guard let session = reportSession else { return "" }
         return service.preview(session)
     }
     var filteredSessions: [ActivitySession] {
@@ -563,6 +575,7 @@ extension PresentationService {
             if result.outcome == .success, !Task.isCancelled {
                 await refreshAfterVerifiedRepair()
             } else {
+                unverifiedRepair = result.outcome
                 isRunning = false
             }
         }
@@ -666,6 +679,12 @@ extension PresentationService {
             state = failing.isEmpty ? .healthy : .problem
             lastResultText = failing.isEmpty ? L10n.text("result_healthy") : L10n.text("result_problem")
             nextStep = failing.isEmpty ? L10n.text("next_healthy") : L10n.text("next_problem")
+        }
+        // Wyróżniamy pierwszą usterkę sieci, a nie surowy kod ani treść polecenia.
+        if state == .problem, let issue = checks.first(where: {
+            $0.resultOutcome == .failure && $0.id != "file_sharing_readiness"
+        }) {
+            lastResultText = issue.reason ?? issue.title
         }
         if results.contains(where: { $0.outcome == .permissionDenied }) {
             lastResultText = L10n.text("result_permission"); nextStep = L10n.text("next_permission")

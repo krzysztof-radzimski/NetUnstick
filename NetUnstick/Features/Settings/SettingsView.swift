@@ -10,20 +10,29 @@ struct SettingsView: View {
     var body: some View {
         Form {
             Section {
-                LabeledContent(L10n.text("settings_version")) {
-                    Text(appVersion)
-                        .textSelection(.enabled)
-                        .accessibilityIdentifier("settings.version")
+                HStack(spacing: 14) {
+                    Image(nsImage: NSApplication.shared.applicationIconImage)
+                        .resizable().frame(width: 50, height: 50)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("NetUnstick")
+                            .font(.system(.title2, design: .rounded, weight: .bold))
+                        HStack(spacing: 4) {
+                            Text(L10n.text("settings_version"))
+                            Text(appVersion)
+                                .monospacedDigit()
+                                .textSelection(.enabled)
+                                .accessibilityIdentifier("settings.version")
+                        }
+                        .foregroundStyle(.secondary)
+                    }
                 }
-            } header: {
-                Label("NetUnstick", systemImage: "point.3.connected.trianglepath.dotted")
-                    .labelStyle(StatusLabelStyle())
+                .padding(.vertical, 6)
             }
             Section {
                 AppUpdateView(store: store)
             } header: {
-                Label(L10n.text("updates_title"), systemImage: "arrow.down.circle")
-                    .labelStyle(StatusLabelStyle(tone: .accent))
+                sectionHeading("updates_title", symbol: "arrow.down.circle")
             }
             Section {
                 Label(store.helper.title, systemImage: store.helper.symbol)
@@ -60,8 +69,7 @@ struct SettingsView: View {
                         .accessibilityIdentifier("helper.unregister")
                 }
             } header: {
-                Label(L10n.text("helper"), systemImage: "wrench.and.screwdriver")
-                    .labelStyle(StatusLabelStyle(tone: .accent))
+                sectionHeading("helper", symbol: "wrench.and.screwdriver")
             }
             Section {
                 Text(L10n.text("settings_privacy_summary")).foregroundStyle(.secondary)
@@ -93,11 +101,11 @@ struct SettingsView: View {
                         }
                     }
                     .padding(.vertical, 8)
+                    .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("history.erase.confirmation")
                 }
             } header: {
-                Label(L10n.text("privacy"), systemImage: "hand.raised")
-                    .labelStyle(StatusLabelStyle())
+                sectionHeading("privacy", symbol: "hand.raised")
             }
             Section {
                 Button(L10n.text("help_gettingStarted")) {
@@ -108,8 +116,7 @@ struct SettingsView: View {
                 }
                 Text(L10n.text("settings_language")).foregroundStyle(.secondary)
             } header: {
-                Label(L10n.text("help_title"), systemImage: "questionmark.circle")
-                    .labelStyle(StatusLabelStyle(tone: .accent))
+                sectionHeading("help_title", symbol: "questionmark.circle")
             }
         }
         .formStyle(.grouped)
@@ -117,6 +124,13 @@ struct SettingsView: View {
         .alert(L10n.text("history_erase_failed"), isPresented: $eraseFailed) {
             Button(L10n.text("ok"), role: .cancel) { }
         } message: { Text(L10n.text("history_erase_failed_detail")) }
+    }
+
+    private func sectionHeading(_ title: String, symbol: String) -> some View {
+        Label(L10n.text(title), systemImage: symbol)
+            .font(.headline)
+            .labelStyle(StatusLabelStyle(tone: .accent))
+            .accessibilityAddTraits(.isHeader)
     }
 
     private var handshakeTone: StatusTone {

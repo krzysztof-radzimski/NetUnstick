@@ -27,13 +27,117 @@
     "sv"
   ],
   "strings": {
+    "repair_unverified": {
+      "bg": "Подобрението не е потвърдено",
+      "cs": "Zlepšení nebylo potvrzeno",
+      "da": "Forbedring ikke bekræftet",
+      "de": "Besserung nicht bestätigt",
+      "el": "Η βελτίωση δεν επιβεβαιώθηκε",
+      "en": "Improvement not confirmed",
+      "es": "No se ha confirmado la mejora",
+      "et": "Paranemist ei kinnitatud",
+      "fi": "Parannusta ei vahvistettu",
+      "fr": "Amélioration non confirmée",
+      "ga": "Níor deimhníodh feabhas",
+      "hr": "Poboljšanje nije potvrđeno",
+      "hu": "A javulás nem igazolható",
+      "it": "Miglioramento non confermato",
+      "lt": "Pagerėjimas nepatvirtintas",
+      "lv": "Uzlabojums nav apstiprināts",
+      "mt": "It-titjib ma ġiex ikkonfermat",
+      "nl": "Verbetering niet bevestigd",
+      "pl": "Nie potwierdzono poprawy",
+      "pt": "Melhoria não confirmada",
+      "ro": "Îmbunătățirea nu a fost confirmată",
+      "sk": "Zlepšenie sa nepotvrdilo",
+      "sl": "Izboljšanje ni potrjeno",
+      "sv": "Förbättring inte bekräftad"
+    },
+    "dashboard_ready": {
+      "bg": "Диагностика на мрежата",
+      "cs": "Diagnostika sítě",
+      "da": "Netværksdiagnostik",
+      "de": "Netzwerkdiagnose",
+      "el": "Διαγνωστικός έλεγχος δικτύου",
+      "en": "Network diagnostics",
+      "es": "Diagnóstico de red",
+      "et": "Võrgu diagnostika",
+      "fi": "Verkon diagnostiikka",
+      "fr": "Diagnostic réseau",
+      "ga": "Diagnóisic líonra",
+      "hr": "Dijagnostika mreže",
+      "hu": "Hálózati diagnosztika",
+      "it": "Diagnosi di rete",
+      "lt": "Tinklo diagnostika",
+      "lv": "Tīkla diagnostika",
+      "mt": "Dijanjostika tan-network",
+      "nl": "Netwerkdiagnose",
+      "pl": "Diagnostyka sieci",
+      "pt": "Diagnóstico de rede",
+      "ro": "Diagnosticarea rețelei",
+      "sk": "Diagnostika siete",
+      "sl": "Diagnostika omrežja",
+      "sv": "Nätverksdiagnostik"
+    },
+    "dashboard_intro": {
+      "bg": "Проверете достъпа до локалната мрежа и интернет, без да променяте настройките.",
+      "cs": "Ověřte přístup k místní síti a internetu beze změny nastavení.",
+      "da": "Tjek adgangen til lokalnetværket og internettet uden at ændre indstillingerne.",
+      "de": "Prüfe den Zugang zum lokalen Netzwerk und zum Internet, ohne Einstellungen zu ändern.",
+      "el": "Ελέγξτε την πρόσβαση στο τοπικό δίκτυο και στο διαδίκτυο χωρίς να αλλάξετε τις ρυθμίσεις.",
+      "en": "Check access to your local network and the internet without changing any settings.",
+      "es": "Comprueba el acceso a la red local y a internet sin cambiar los ajustes.",
+      "et": "Kontrolli juurdepääsu kohtvõrgule ja internetile seadeid muutmata.",
+      "fi": "Tarkista pääsy lähiverkkoon ja internetiin muuttamatta asetuksia.",
+      "fr": "Vérifiez l’accès au réseau local et à Internet sans modifier les réglages.",
+      "ga": "Seiceáil rochtain ar an líonra áitiúil agus ar an idirlíon gan socruithe a athrú.",
+      "hr": "Provjerite pristup lokalnoj mreži i internetu bez promjene postavki.",
+      "hu": "Ellenőrizze a helyi hálózat és az internet elérését a beállítások módosítása nélkül.",
+      "it": "Verifica l’accesso alla rete locale e a internet senza modificare le impostazioni.",
+      "lt": "Patikrinkite prieigą prie vietinio tinklo ir interneto nekeisdami nuostatų.",
+      "lv": "Pārbaudiet piekļuvi lokālajam tīklam un internetam, nemainot iestatījumus.",
+      "mt": "Iċċekkja l-aċċess għan-network lokali u għall-internet mingħajr ma tibdel is-settings.",
+      "nl": "Controleer de toegang tot je lokale netwerk en het internet zonder instellingen te wijzigen.",
+      "pl": "Sprawdź dostęp do sieci lokalnej i internetu bez zmiany ustawień.",
+      "pt": "Verifique o acesso à rede local e à internet sem alterar as definições.",
+      "ro": "Verificați accesul la rețeaua locală și la internet fără a modifica configurările.",
+      "sk": "Overte prístup k lokálnej sieti a internetu bez zmeny nastavení.",
+      "sl": "Preverite dostop do lokalnega omrežja in interneta brez spreminjanja nastavitev.",
+      "sv": "Kontrollera åtkomsten till det lokala nätverket och internet utan att ändra några inställningar."
+    },
+    "dashboard_device_hint": {
+      "bg": "Проверете връзката с конкретен компютър или сървър.",
+      "cs": "Ověřte připojení ke konkrétnímu počítači nebo serveru.",
+      "da": "Test forbindelsen til en bestemt computer eller server.",
+      "de": "Teste die Verbindung zu einem bestimmten Computer oder Server.",
+      "el": "Ελέγξτε τη σύνδεση με έναν συγκεκριμένο υπολογιστή ή διακομιστή.",
+      "en": "Test the connection to a specific computer or server.",
+      "es": "Prueba la conexión a un ordenador o servidor concreto.",
+      "et": "Kontrolli ühendust kindla arvuti või serveriga.",
+      "fi": "Testaa yhteyttä tiettyyn tietokoneeseen tai palvelimeen.",
+      "fr": "Testez la connexion à un ordinateur ou à un serveur précis.",
+      "ga": "Tástáil an nasc le ríomhaire nó le freastalaí ar leith.",
+      "hr": "Provjerite vezu s određenim računalom ili poslužiteljem.",
+      "hu": "Tesztelje a kapcsolatot egy adott számítógéppel vagy kiszolgálóval.",
+      "it": "Prova la connessione a un computer o a un server specifico.",
+      "lt": "Patikrinkite ryšį su konkrečiu kompiuteriu arba serveriu.",
+      "lv": "Pārbaudiet savienojumu ar konkrētu datoru vai serveri.",
+      "mt": "Ittestja l-konnessjoni ma’ kompjuter jew server speċifiku.",
+      "nl": "Test de verbinding met een specifieke computer of server.",
+      "pl": "Sprawdź połączenie z wybranym komputerem lub serwerem.",
+      "pt": "Teste a ligação a um computador ou servidor específico.",
+      "ro": "Testați conexiunea la un anumit computer sau server.",
+      "sk": "Otestujte pripojenie ku konkrétnemu počítaču alebo serveru.",
+      "sl": "Preverite povezavo z določenim računalnikom ali strežnikom.",
+      "sv": "Testa anslutningen till en viss dator eller server."
+    },
     "device_test": {
       "en": "Connection test to a device",
       "pl": "Test połączenia z urządzeniem"
     },
     "device_test_hint": {
       "en": "Read-only TCP connect to a name or address on your network. The name and port stay here; the activity log keeps only the outcome and interface type.",
-      "pl": "Odczytowe połączenie TCP z nazwą lub adresem w Twojej sieci. Nazwa i port zostają tutaj; dziennik aktywności zapisuje tylko wynik i typ interfejsu."
+      "pl": "Wpisz nazwę lub adres urządzenia i wybierz usługę. Test sprawdzi połączenie TCP. Nazwa i port pozostaną w tym oknie."
     },
     "device_host": {
       "en": "Name or address, e.g. Mac-Studio.local",
@@ -100,8 +204,8 @@
       "pl": "Uruchom diagnostykę"
     },
     "diagnosis_hint": {
-      "en": "Starts read-only network checks.",
-      "pl": "Uruchamia kontrole sieci tylko do odczytu."
+      "en": "Diagnostics do not change network settings.",
+      "pl": "Diagnostyka nie zmienia ustawień sieci."
     },
     "cancel": {
       "en": "Cancel",
@@ -208,12 +312,12 @@
       "pl": "Wymaga uwagi"
     },
     "repair_candidate": {
-      "en": "Repair candidate",
-      "pl": "Kandydat do naprawy"
+      "en": "Proposed repair",
+      "pl": "Proponowana naprawa"
     },
     "review_candidate": {
-      "en": "Review candidate",
-      "pl": "Sprawdź kandydata"
+      "en": "Review repair",
+      "pl": "Przejrzyj naprawę"
     },
     "change": {
       "en": "Change",
@@ -821,7 +925,7 @@
     },
     "repair_verified": {
       "en": "Repaired. A fresh check confirmed the improvement.",
-      "pl": "Naprawiono — ponowny check potwierdził poprawę."
+      "pl": "Naprawiono. Ponowna kontrola potwierdziła poprawę."
     },
     "review_details": {
       "en": "Review the operation details.",
@@ -1032,8 +1136,8 @@
       "pl": "Usuń trasy pozostałe po VPN (%lld)"
     },
     "repair_routes_recheck": {
-      "en": "A tunnel route was detected. Review the candidate to recheck VPN status and current routes. This check does not change network settings.",
-      "pl": "Wykryto trasę przez tunel. Sprawdź kandydata, aby ponownie ocenić VPN i aktualne trasy. Samo sprawdzenie nie zmienia ustawień sieci."
+      "en": "A tunnel route was detected. Check the VPN status and routes again before reviewing a repair. This check does not change network settings.",
+      "pl": "Wykryto trasę przez tunel. Sprawdź ponownie stan VPN i trasy, aby zobaczyć, czy naprawa jest możliwa. Ta kontrola nie zmienia ustawień sieci."
     },
     "repair_purpose": {
       "en": "Verify: %@",
@@ -1077,7 +1181,7 @@
     },
     "repair_confirm_generic": {
       "en": "The app rechecks VPN and repair conditions, performs the selected action, then repeats the check.",
-      "pl": "Po potwierdzeniu aplikacja ponownie sprawdzi VPN i warunki, następnie wykona akcję i powtórzy check."
+      "pl": "Po potwierdzeniu aplikacja ponownie sprawdzi stan VPN i warunki naprawy. Następnie wykona wybraną czynność i powtórzy kontrolę."
     },
     "repair_confirm": {
       "en": "Confirm and run",

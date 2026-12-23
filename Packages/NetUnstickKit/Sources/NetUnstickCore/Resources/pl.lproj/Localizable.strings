@@ -39,7 +39,10 @@
 "checks" = "Niezależne kontrole";
 "dashboard_changes_paused" = "Stan VPN blokuje uruchamianie napraw zmieniających ustawienia sieci. Diagnostyka nadal działa.";
 "dashboard_check_count %lld" = "Liczba kontroli: %lld";
+"dashboard_device_hint" = "Sprawdź połączenie z wybranym komputerem lub serwerem.";
+"dashboard_intro" = "Sprawdź dostęp do sieci lokalnej i internetu bez zmiany ustawień.";
 "dashboard_network_details" = "Szczegóły sieci";
+"dashboard_ready" = "Diagnostyka sieci";
 "dashboard_technical_details" = "Szczegóły techniczne";
 "dashboard_vpn_disconnected" = "VPN rozłączony";
 "demo_notice" = "Tryb demonstracyjny · wyniki symulowane. Sieć nie jest zmieniana.";
@@ -54,7 +57,7 @@
 "device_screen_sharing_port" = "Udostępnianie ekranu · 5900";
 "device_tab" = "Test urządzenia";
 "device_test" = "Test połączenia z urządzeniem";
-"device_test_hint" = "Odczytowe połączenie TCP z nazwą lub adresem w Twojej sieci. Nazwa i port zostają tutaj; dziennik aktywności zapisuje tylko wynik i typ interfejsu.";
+"device_test_hint" = "Wpisz nazwę lub adres urządzenia i wybierz usługę. Test sprawdzi połączenie TCP. Nazwa i port pozostaną w tym oknie.";
 "device_test_run" = "Sprawdź połączenie";
 "device_test_running" = "Trwa test połączenia z urządzeniem…";
 "device_timedOut" = "Brak odpowiedzi na czas. Pakiety mogą być blokowane lub odpowiedź wraca inną drogą.";
@@ -62,7 +65,7 @@
 "device_unreachable" = "Ten Mac nie ma drogi do urządzenia lub urządzenie nie odpowiada na tym łączu.";
 "device_via_tunnel" = " Ruch do tego urządzenia idzie przez interfejs tunelowy.";
 "diagnosis_failed" = "Nie udało się zapisać lub wykonać diagnozy.";
-"diagnosis_hint" = "Uruchamia kontrole sieci tylko do odczytu.";
+"diagnosis_hint" = "Diagnostyka nie zmienia ustawień sieci.";
 "diagnosis_running" = "Trwa diagnostyka…";
 "export_failed" = "Nie udało się zapisać raportu";
 "export_failed_detail" = "Wybierz miejsce, w którym możesz zapisać plik, i spróbuj ponownie z podglądu.";
@@ -267,11 +270,11 @@
 "privacy_version_body" = "23 października 2026. Wydawca: ITORG Krzysztof Radzimski. Kontakt w sprawach prywatności: kr@itorg.pl.";
 "privacy_version_title" = "Wersja polityki";
 "problems" = "Problemy";
-"repair_candidate" = "Kandydat do naprawy";
+"repair_candidate" = "Proponowana naprawa";
 "repair_check_again" = "Uruchom diagnostykę ponownie. Szczegóły naprawy są w aktywności.";
 "repair_checking" = "Sprawdzanie sieci po naprawie";
 "repair_confirm" = "Potwierdź i wykonaj";
-"repair_confirm_generic" = "Po potwierdzeniu aplikacja ponownie sprawdzi VPN i warunki, następnie wykona akcję i powtórzy check.";
+"repair_confirm_generic" = "Po potwierdzeniu aplikacja ponownie sprawdzi stan VPN i warunki naprawy. Następnie wykona wybraną czynność i powtórzy kontrolę.";
 "repair_confirm_routes" = "Aplikacja ponownie potwierdzi rozłączenie usług VPN i dokładnie te trasy, usunie każdą z nich osobnym poleceniem, a następnie sprawdzi trasę lokalną.";
 "repair_failed_mock" = "Symulowana naprawa nie powiodła się. Ustawienia pozostały bez zmian.";
 "repair_followup_cancelled" = "Naprawiono wskazany problem, ale pełna diagnoza po naprawie została anulowana.";
@@ -291,10 +294,11 @@
 "repair_retry" = "Ponowienie sprawdzenia bez zmiany systemu";
 "repair_route_impact" = "Ruch do objętych fragmentów sieci lokalnej wróci na fizyczny interfejs; połączenia przez dawny tunel mogą się przerwać";
 "repair_routes_count" = "Trasy tunelowe nakładające się na sieć lokalną: %lld";
-"repair_routes_recheck" = "Wykryto trasę przez tunel. Sprawdź kandydata, aby ponownie ocenić VPN i aktualne trasy. Samo sprawdzenie nie zmienia ustawień sieci.";
+"repair_routes_recheck" = "Wykryto trasę przez tunel. Sprawdź ponownie stan VPN i trasy, aby zobaczyć, czy naprawa jest możliwa. Ta kontrola nie zmienia ustawień sieci.";
 "repair_short_interruption" = "Krótkie zakłócenie łączności";
+"repair_unverified" = "Nie potwierdzono poprawy";
 "repair_verification" = "Nowa obserwacja i ponowne sprawdzenie: %@";
-"repair_verified" = "Naprawiono — ponowny check potwierdził poprawę.";
+"repair_verified" = "Naprawiono. Ponowna kontrola potwierdziła poprawę.";
 "repair_verified_mock" = "Tylko kandydat: symulowana kontrola przeszła. Nie wykonano naprawy. Po podłączeniu naprawy ponów diagnostykę.";
 "repair_waiting_helper" = "Naprawa czeka na przygotowanie helpera.";
 "report_copied" = "Skopiowano";
@@ -313,7 +317,7 @@
 "result_sharing_nologin" = "Kontrole sieci przeszły, ale ten Mac odrzuca logowanie gościa, a Twoje konto nie ma zapisanego hasła SMB, więc żaden komputer nie zaloguje się do jego udostępnionych folderów.";
 "result_timeout" = "Sprawdzenie sieci nie zakończyło się w wyznaczonym czasie.";
 "result_vpn_unknown" = "Stan VPN nie pozwala na jednoznaczny wynik.";
-"review_candidate" = "Sprawdź kandydata";
+"review_candidate" = "Przejrzyj naprawę";
 "review_details" = "Przejrzyj szczegóły operacji.";
 "run_diagnosis" = "Uruchom diagnostykę";
 "save_report" = "Zapisz raport…";

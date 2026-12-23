@@ -39,7 +39,10 @@
 "checks" = "Eraldi kontrollid";
 "dashboard_changes_paused" = "VPN-i olek takistab võrguseadeid muutvate paranduste käivitamist. Diagnostika on endiselt saadaval.";
 "dashboard_check_count %lld" = "Kontrollide arv: %lld";
+"dashboard_device_hint" = "Kontrolli ühendust kindla arvuti või serveriga.";
+"dashboard_intro" = "Kontrolli juurdepääsu kohtvõrgule ja internetile seadeid muutmata.";
 "dashboard_network_details" = "Võrgu üksikasjad";
+"dashboard_ready" = "Võrgu diagnostika";
 "dashboard_technical_details" = "Tehnilised üksikasjad";
 "dashboard_vpn_disconnected" = "VPN katkestatud";
 "demo_notice" = "Eelvaade · simuleeritud tulemused. Võrku ei muudeta.";
@@ -293,6 +296,7 @@
 "repair_routes_count" = "Kohaliku võrguga kattuvad tunnelimarsruudid: %lld";
 "repair_routes_recheck" = "Tuvastati tunnelimarsruut. Vaadake ettepanek üle, et kontrollida uuesti VPN-i olekut ja praeguseid marsruute. Kontroll ei muuda võrguseadeid.";
 "repair_short_interruption" = "Ühenduse lühike katkestus";
+"repair_unverified" = "Paranemist ei kinnitatud";
 "repair_verification" = "Kogu värske olek ja korda: %@";
 "repair_verified" = "Parandatud. Värske kontroll kinnitas paranemist.";
 "repair_verified_mock" = "Ainult ettepanek: simuleeritud kontroll õnnestus. Parandust ei tehtud. Pärast tegeliku paranduse lisamist käivita diagnostika uuesti.";

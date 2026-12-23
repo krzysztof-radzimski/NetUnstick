@@ -39,7 +39,10 @@
 "checks" = "Neovisne provjere";
 "dashboard_changes_paused" = "Status VPN-a sprječava pokretanje popravaka koji mijenjaju mrežne postavke. Dijagnostika je i dalje dostupna.";
 "dashboard_check_count %lld" = "Broj provjera: %lld";
+"dashboard_device_hint" = "Provjerite vezu s određenim računalom ili poslužiteljem.";
+"dashboard_intro" = "Provjerite pristup lokalnoj mreži i internetu bez promjene postavki.";
 "dashboard_network_details" = "Detalji mreže";
+"dashboard_ready" = "Dijagnostika mreže";
 "dashboard_technical_details" = "Tehnički detalji";
 "dashboard_vpn_disconnected" = "VPN prekinut";
 "demo_notice" = "Pregled · simulirani rezultati. Mreža se ne mijenja.";
@@ -293,6 +296,7 @@
 "repair_routes_count" = "Tunelske rute koje preklapaju lokalnu mrežu: %lld";
 "repair_routes_recheck" = "Otkrivena je ruta kroz tunel. Pregledajte prijedlog kako biste ponovno provjerili VPN i trenutačne rute. Provjera ne mijenja mrežne postavke.";
 "repair_short_interruption" = "Kratak prekid veze";
+"repair_unverified" = "Poboljšanje nije potvrđeno";
 "repair_verification" = "Zabilježi novo stanje i ponovi: %@";
 "repair_verified" = "Popravljeno. Nova provjera potvrdila je poboljšanje.";
 "repair_verified_mock" = "Samo prijedlog: simulirana provjera uspjela je. Popravak nije proveden. Nakon stvarnog popravka ponovite dijagnostiku.";

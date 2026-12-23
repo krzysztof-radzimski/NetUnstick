@@ -62,17 +62,17 @@ final class LiveRepairUITests: XCTestCase {
         let start = app.buttons["diagnosis.start"]
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         start.click()
-        // The result text carries the running marker first and the verdict afterwards.
+        // Podczas pracy widoczny jest przycisk anulowania. Wynik pojawia się po zakończeniu.
+        let cancel = app.buttons["diagnosis.cancel"]
+        _ = cancel.waitForExistence(timeout: 5)
         let result = app.staticTexts["dashboard.result"]
-        let running = NSPredicate(format: "value CONTAINS %@ OR label CONTAINS %@", "Trwa diagnostyka", "Trwa diagnostyka")
-        _ = XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: running, object: result)], timeout: 5)
-        let finished = NSPredicate(format: "NOT (value CONTAINS %@) AND NOT (label CONTAINS %@)", "Trwa diagnostyka", "Trwa diagnostyka")
-        let outcome = XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: finished, object: result)], timeout: 120)
+        guard cancel.waitForNonExistence(timeout: 120), result.waitForExistence(timeout: 5) else {
+            return XCTFail("Diagnostyka nie zakończyła się wynikiem.")
+        }
         let state = text(app.descendants(matching: .any)["dashboard.state"])
         let verdict = text(result)
         let next = text(app.staticTexts["dashboard.nextStep"])
         print("NETUNSTICK_LIVE: state: \(state) | result: \(verdict) | next: \(next)")
-        XCTAssertEqual(outcome, .completed, "Diagnosis must finish; last text: \(verdict)")
         XCTAssertFalse(verdict.isEmpty)
     }
 
@@ -106,7 +106,7 @@ final class LiveRepairUITests: XCTestCase {
         let outcomeElement = app.descendants(matching: .any)["device.outcome"]
         let outcome = text(outcomeElement).isEmpty ? outcomeElement.staticTexts.firstMatch.label : text(outcomeElement)
         let result = text(app.staticTexts["device.result"])
-        app.buttons["device.details"].click()
+        app.groups["device.details"].disclosureTriangles.firstMatch.click()
         let detail = text(app.staticTexts["device.detail"])
         print("NETUNSTICK_LIVE: device outcome: \(outcome) | result: \(result) | detail: \(detail)")
         XCTAssertFalse(detail.isEmpty)

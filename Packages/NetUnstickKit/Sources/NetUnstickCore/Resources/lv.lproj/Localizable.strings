@@ -39,7 +39,10 @@
 "checks" = "Atsevišķas pārbaudes";
 "dashboard_changes_paused" = "VPN statuss neļauj sākt labojumus, kas maina tīkla iestatījumus. Diagnostika joprojām ir pieejama.";
 "dashboard_check_count %lld" = "%lld pārbaudes";
+"dashboard_device_hint" = "Pārbaudiet savienojumu ar konkrētu datoru vai serveri.";
+"dashboard_intro" = "Pārbaudiet piekļuvi lokālajam tīklam un internetam, nemainot iestatījumus.";
 "dashboard_network_details" = "Tīkla informācija";
+"dashboard_ready" = "Tīkla diagnostika";
 "dashboard_technical_details" = "Tehniskā informācija";
 "dashboard_vpn_disconnected" = "VPN atvienots";
 "demo_notice" = "Priekšskatījums · simulēti rezultāti. Tīkls netiek mainīts.";
@@ -293,6 +296,7 @@
 "repair_routes_count" = "Tuneļa maršruti, kas pārklāj lokālo tīklu: %lld";
 "repair_routes_recheck" = "Konstatēts maršruts caur tuneli. Pārskatiet ieteikumu, lai atkārtoti pārbaudītu VPN statusu un pašreizējos maršrutus. Pārbaude nemaina tīkla iestatījumus.";
 "repair_short_interruption" = "Īss savienojuma pārtraukums";
+"repair_unverified" = "Uzlabojums nav apstiprināts";
 "repair_verification" = "Fiksēt jaunu stāvokli un atkārtot: %@";
 "repair_verified" = "Salabots. Jauna pārbaude apstiprināja uzlabojumu.";
 "repair_verified_mock" = "Tikai ierosinājums: simulētā pārbaude izdevās. Labojums netika veikts. Pēc īsta labojuma ieviešanas atkārtojiet diagnostiku.";

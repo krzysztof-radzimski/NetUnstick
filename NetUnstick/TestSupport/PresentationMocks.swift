@@ -53,11 +53,12 @@ import NetUnstickNetwork
                     error: try! OperationError(domain: "network_diagnosis", code: code))
             }
         }
-        let names = ["network", "dns", "route", "bonjour"]
-        return names.map { name in
+        let names = [("network", "physical_link"), ("dns", "unicast_dns_resolution"),
+                     ("route", "local_subnet_route"), ("bonjour", "bonjour_discovery")]
+        return names.map { name, operation in
             let bad = (scenario == "dns-residue" && name == "dns") || (scenario == "route-blocked" && name == "route") || (scenario == "bonjour-denied" && name == "bonjour") || (scenario == "permission-denied" && name == "bonjour") || (scenario == "timeout" && name == "network") || (scenario == "no-receiver" && name == "bonjour")
             let outcome: OperationOutcome = bad ? (scenario == "no-receiver" ? .skipped : scenario == "permission-denied" || scenario == "bonjour-denied" ? .permissionDenied : scenario == "timeout" ? .timedOut : .failure) : .success
-            return try! OperationResult(operationID: "mock.\(name)", name: name, kind: .diagnostic, startedAt: now, endedAt: now.addingTimeInterval(0.2), outcome: outcome, error: bad ? try! OperationError(domain: "Mock", code: scenario.replacingOccurrences(of: "-", with: "_")) : nil, nextStep: bad ? "Run a new diagnosis or contact your administrator." : nil)
+            return try! OperationResult(operationID: "mock.\(name)", name: operation, kind: .diagnostic, startedAt: now, endedAt: now.addingTimeInterval(0.2), outcome: outcome, error: bad ? try! OperationError(domain: "Mock", code: scenario.replacingOccurrences(of: "-", with: "_")) : nil, nextStep: bad ? "Run a new diagnosis or contact your administrator." : nil)
         }
     }
     func executeRepair(onPhase: @escaping @Sendable (String, OperationOutcome) -> Void) async -> OperationResult? {

@@ -39,7 +39,10 @@
 "checks" = "Seiceálacha ar leith";
 "dashboard_changes_paused" = "Cuireann stádas VPN cosc ar dheisiúcháin a athraíonn socruithe an líonra a thosú. Tá diagnóisic fós ar fáil.";
 "dashboard_check_count %lld" = "%lld seiceáil";
+"dashboard_device_hint" = "Tástáil an nasc le ríomhaire nó le freastalaí ar leith.";
+"dashboard_intro" = "Seiceáil rochtain ar an líonra áitiúil agus ar an idirlíon gan socruithe a athrú.";
 "dashboard_network_details" = "Sonraí líonra";
+"dashboard_ready" = "Diagnóisic líonra";
 "dashboard_technical_details" = "Sonraí teicniúla";
 "dashboard_vpn_disconnected" = "VPN dícheangailte";
 "demo_notice" = "Réamhamharc · torthaí ionsamhlaithe. Ní athraítear an líonra.";
@@ -293,6 +296,7 @@
 "repair_routes_count" = "Ródanna tolláin a fhorluíonn an líonra áitiúil: %lld";
 "repair_routes_recheck" = "Braitheadh bealach trí thollán. Athbhreithnigh an moladh chun stádas VPN agus na bealaí reatha a sheiceáil arís. Ní athraíonn an tseiceáil seo socruithe líonra.";
 "repair_short_interruption" = "Cur isteach gairid ar an gceangal";
+"repair_unverified" = "Níor deimhníodh feabhas";
 "repair_verification" = "Gabh staid nua agus athdhéan: %@";
 "repair_verified" = "Deisithe. Dheimhnigh seiceáil nua an feabhas.";
 "repair_verified_mock" = "Moladh amháin: d’éirigh leis an seiceáil ionsamhlaithe. Ní dhearnadh deisiúchán. Rith diagnóisic arís nuair a bheidh fíordheisiúchán curtha i bhfeidhm.";

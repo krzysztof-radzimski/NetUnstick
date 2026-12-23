@@ -39,7 +39,10 @@
 "checks" = "Kontrolli separati";
 "dashboard_changes_paused" = "L-istat tal-VPN jipprevjeni li jinbdew tiswijiet li jibdlu s-settings tan-netwerk. Id-dijanjostika tibqa’ disponibbli.";
 "dashboard_check_count %lld" = "%lld kontrolli";
+"dashboard_device_hint" = "Ittestja l-konnessjoni ma’ kompjuter jew server speċifiku.";
+"dashboard_intro" = "Iċċekkja l-aċċess għan-network lokali u għall-internet mingħajr ma tibdel is-settings.";
 "dashboard_network_details" = "Dettalji tan-netwerk";
+"dashboard_ready" = "Dijanjostika tan-network";
 "dashboard_technical_details" = "Dettalji tekniċi";
 "dashboard_vpn_disconnected" = "Il-VPN inqata’";
 "demo_notice" = "Previżjoni · riżultati simulati. Ebda bidla fin-netwerk.";
@@ -293,6 +296,7 @@
 "repair_routes_count" = "Rotot tal-mina li jikkoinċidu man-netwerk lokali: %lld";
 "repair_routes_recheck" = "Instabet rotta minn mina. Irrevedi l-proposta biex terġa’ tiċċekkja l-istat tal-VPN u r-rotot attwali. Din il-verifika ma tbiddilx is-settings tan-netwerk.";
 "repair_short_interruption" = "Interruzzjoni qasira fil-konnessjoni";
+"repair_unverified" = "It-titjib ma ġiex ikkonfermat";
 "repair_verification" = "Aqbad stat ġdid u rrepeti: %@";
 "repair_verified" = "Imsewwi. Kontroll ġdid ikkonferma t-titjib.";
 "repair_verified_mock" = "Proposta biss: it-test simulat irnexxa. Ma saret ebda tiswija. Erġa’ ħaddem id-dijanjostika wara li tiddaħħal tiswija vera.";

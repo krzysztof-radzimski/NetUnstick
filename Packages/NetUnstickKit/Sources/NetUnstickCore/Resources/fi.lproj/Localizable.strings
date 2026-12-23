@@ -39,7 +39,10 @@
 "checks" = "Erilliset tarkistukset";
 "dashboard_changes_paused" = "VPN:n tila estää verkkoasetuksia muuttavien korjausten käynnistämisen. Vianmääritys on edelleen käytettävissä.";
 "dashboard_check_count %lld" = "Tarkistusten määrä: %lld";
+"dashboard_device_hint" = "Testaa yhteyttä tiettyyn tietokoneeseen tai palvelimeen.";
+"dashboard_intro" = "Tarkista pääsy lähiverkkoon ja internetiin muuttamatta asetuksia.";
 "dashboard_network_details" = "Verkon tiedot";
+"dashboard_ready" = "Verkon diagnostiikka";
 "dashboard_technical_details" = "Tekniset tiedot";
 "dashboard_vpn_disconnected" = "VPN katkaistu";
 "demo_notice" = "Esikatselu · simuloidut tulokset. Verkkoa ei muuteta.";
@@ -293,6 +296,7 @@
 "repair_routes_count" = "Paikallisverkon kanssa päällekkäiset tunnelireitit: %lld";
 "repair_routes_recheck" = "Tunnelireitti havaittiin. Tarkista ehdotus, jotta VPN:n tila ja nykyiset reitit tarkistetaan uudelleen. Tarkistus ei muuta verkkoasetuksia.";
 "repair_short_interruption" = "Lyhyt yhteyskatko";
+"repair_unverified" = "Parannusta ei vahvistettu";
 "repair_verification" = "Kerää uusi tila ja toista: %@";
 "repair_verified" = "Korjattu. Uusi tarkistus vahvisti parannuksen.";
 "repair_verified_mock" = "Vain ehdotus: simuloitu tarkistus onnistui. Korjausta ei tehty. Suorita vianmääritys uudelleen oikean korjauksen käyttöönoton jälkeen.";

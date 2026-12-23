@@ -39,7 +39,10 @@
 "checks" = "Verificări independente";
 "dashboard_changes_paused" = "Starea VPN împiedică pornirea reparațiilor care modifică setările rețelei. Diagnosticarea rămâne disponibilă.";
 "dashboard_check_count %lld" = "%lld verificări";
+"dashboard_device_hint" = "Testați conexiunea la un anumit computer sau server.";
+"dashboard_intro" = "Verificați accesul la rețeaua locală și la internet fără a modifica configurările.";
 "dashboard_network_details" = "Detalii rețea";
+"dashboard_ready" = "Diagnosticarea rețelei";
 "dashboard_technical_details" = "Detalii tehnice";
 "dashboard_vpn_disconnected" = "VPN deconectat";
 "demo_notice" = "Previzualizare · rezultate simulate. Rețeaua nu este modificată.";
@@ -293,6 +296,7 @@
 "repair_routes_count" = "Rute de tunel suprapuse cu rețeaua locală: %lld";
 "repair_routes_recheck" = "A fost detectată o rută printr-un tunel. Examinați propunerea pentru a verifica din nou starea VPN și rutele actuale. Verificarea nu modifică setările de rețea.";
 "repair_short_interruption" = "O scurtă întrerupere a conexiunii";
+"repair_unverified" = "Îmbunătățirea nu a fost confirmată";
 "repair_verification" = "Capturează starea nouă și repetă: %@";
 "repair_verified" = "Reparat. O verificare nouă a confirmat îmbunătățirea.";
 "repair_verified_mock" = "Doar propunere: verificarea simulată a trecut. Nu s-a efectuat nicio reparație. Rulați din nou diagnosticarea după integrarea unei reparații reale.";

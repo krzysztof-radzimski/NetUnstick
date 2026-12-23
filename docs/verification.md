@@ -575,3 +575,17 @@ Formularz potwierdzenia zajmuje miejsce wybranego wiersza kandydata i zwija się
 - `Artifacts/Distribution/NetUnstick-Updates-0.4.4-19.zip` ma 2 097 529 bajtów i SHA-256 `adcced81ee26987de31e59640578d317068b175740d644c8fef0437f3c8d529d`.
 
 Logi wydania, testów prezentacji, aktualizacji i eksportu ITORG znajdują się w `Artifacts/Distribution/release-0.4.4-19*.log`.
+
+## Czytelność głównego okna i wyników — 23 grudnia 2026
+
+Na macOS 27.3 (Apple Silicon, Xcode 27.3) zbudowano lokalnie konfiguracje Debug i Release. Skrypt `NetUnstick/TestSupport/check-helper-bundle.sh` potwierdził obecność pomocnika i wymagania dla klienta w obu pakietach. Kompilacje kontrolne wykonano bez podpisu dystrybucyjnego. Nie przygotowywano instalatora.
+
+| Sprawdzenie | Wynik |
+| --- | --- |
+| `python3 Tools/Localization.py` | Zgodne klucze i parametry tłumaczeń, 402 klucze w 24 językach. |
+| `swift test --package-path Packages/NetUnstickKit` | 136 testów zakończonych powodzeniem. Pakiet pominął 8 opcjonalnych testów środowiskowych. |
+| `NetUnstickPresentationTests` | 52 testy przeszły, w tym rozróżnianie pierwszego uruchomienia i wyniku, kolejność problemów oraz oddzielenie nieużywanego tunelu od nierozstrzygniętego wyszukiwania urządzeń. |
+
+Testy XCUITest pracowały w natywnych oknach na danych symulowanych. Sprawdzono pomyślną i niepomyślną kontrolę po symulowanej naprawie, blokadę przy aktywnym i nieznanym VPN, powrót do trwającej diagnozy oraz anulowanie. Test raportu porównał skopiowany tekst z podglądem w osobnym schowku testowym i anulował systemowe okno zapisu. Nie uruchamiano napraw na komputerze ani testów `LiveRepairUITests`.
+
+Niezależnie od wejść XCUITest sterownik `abc-desktop` odczytał okno „Stan” o rozmiarze 820 × 672 punktów wraz ze zrzutem i drzewem dostępności. Widoczne były m.in. nagłówek „Proponowana naprawa” i przycisk „Anuluj”. Dziennik sterownika z 23 grudnia potwierdza odczyt `get_window_state` (wpis 6, 11:10:50 UTC) i zwolnienie pulpitu `end_turn` (wpis 7). Sterownik zgłosił `overlay=true` i obie zgody systemowe. Nie zwrócił pól `dpiAwareness`, `ocr.available` ani `protectedWindows`. Odczyt drzewa nie obejmował odsłuchu VoiceOver.

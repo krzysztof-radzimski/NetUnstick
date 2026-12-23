@@ -39,7 +39,10 @@
 "checks" = "Atskiros patikros";
 "dashboard_changes_paused" = "VPN būsena neleidžia pradėti taisymų, keičiančių tinklo nuostatas. Diagnostika vis dar prieinama.";
 "dashboard_check_count %lld" = "%lld patikros";
+"dashboard_device_hint" = "Patikrinkite ryšį su konkrečiu kompiuteriu arba serveriu.";
+"dashboard_intro" = "Patikrinkite prieigą prie vietinio tinklo ir interneto nekeisdami nuostatų.";
 "dashboard_network_details" = "Tinklo duomenys";
+"dashboard_ready" = "Tinklo diagnostika";
 "dashboard_technical_details" = "Techniniai duomenys";
 "dashboard_vpn_disconnected" = "VPN atjungtas";
 "demo_notice" = "Peržiūra · imituoti rezultatai. Tinklas nekeičiamas.";
@@ -293,6 +296,7 @@
 "repair_routes_count" = "Vietinį tinklą persidengiantys tunelio maršrutai: %lld";
 "repair_routes_recheck" = "Aptiktas maršrutas per tunelį. Peržiūrėkite pasiūlymą, kad būtų dar kartą patikrinta VPN būsena ir esami maršrutai. Patikra nekeičia tinklo nuostatų.";
 "repair_short_interruption" = "Trumpas ryšio pertrūkis";
+"repair_unverified" = "Pagerėjimas nepatvirtintas";
 "repair_verification" = "Užfiksuoti naują būseną ir pakartoti: %@";
 "repair_verified" = "Pataisyta. Nauja patikra patvirtino pagerėjimą.";
 "repair_verified_mock" = "Tik siūlymas: imituota patikra sėkminga. Taisymas neatliktas. Įdiegę tikrą taisymą pakartokite diagnostiką.";

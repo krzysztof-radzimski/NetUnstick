@@ -39,7 +39,10 @@
 "checks" = "Afzonderlijke controles";
 "dashboard_changes_paused" = "Door de VPN-status kunnen reparaties die netwerkinstellingen wijzigen niet worden gestart. Diagnostiek blijft beschikbaar.";
 "dashboard_check_count %lld" = "%lld controles";
+"dashboard_device_hint" = "Test de verbinding met een specifieke computer of server.";
+"dashboard_intro" = "Controleer de toegang tot je lokale netwerk en het internet zonder instellingen te wijzigen.";
 "dashboard_network_details" = "Netwerkdetails";
+"dashboard_ready" = "Netwerkdiagnose";
 "dashboard_technical_details" = "Technische details";
 "dashboard_vpn_disconnected" = "VPN-verbinding verbroken";
 "demo_notice" = "Voorvertoning · gesimuleerde resultaten. Er worden geen netwerkwijzigingen aangebracht.";
@@ -293,6 +296,7 @@
 "repair_routes_count" = "Tunnelroutes die het lokale netwerk overlappen: %lld";
 "repair_routes_recheck" = "Er is een tunnelroute gevonden. Bekijk het voorstel om de VPN-status en huidige routes opnieuw te controleren. Deze controle wijzigt geen netwerkinstellingen.";
 "repair_short_interruption" = "Korte verbindingsonderbreking";
+"repair_unverified" = "Verbetering niet bevestigd";
 "repair_verification" = "Huidige status vastleggen en herhalen: %@";
 "repair_verified" = "Gerepareerd. Een nieuwe controle heeft de verbetering bevestigd.";
 "repair_verified_mock" = "Alleen een voorstel: de gesimuleerde controle is geslaagd. Er is geen reparatie uitgevoerd. Voer de diagnose opnieuw uit wanneer een echte reparatie is geïntegreerd.";

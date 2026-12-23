@@ -61,21 +61,49 @@ private struct FixtureWait: RepairWaiting {
     func settle() async throws {}
 }
 
-@MainActor enum IntegrationFixture {
-    static func make(scenario: String) throws -> AppEnvironment {
+/// Scenariusze UI używają tego samego symulowanego pomocnika przy prezentacji i wykonaniu.
+/// Nie sprawdzają ani nie odświeżają rejestracji prawdziwego demona na komputerze testowym.
+@MainActor struct IntegrationFixture: PresentationService {
+    private let environment: AppEnvironment
+    var scenario: String { environment.scenario }
+    var vpnServices: VPNServiceStatus { environment.vpnServices }
+    let helper = HelperPresentationState.available
+
+    func verifyHelper() async -> HelperHandshakePresentation { .responding(version: PrivilegedProtocol.version) }
+    func diagnose() async throws -> [OperationResult] { try await environment.diagnose() }
+    func diagnose(onCheck: @escaping @Sendable (OperationResult, Int, Int) -> Void) async throws -> [OperationResult] {
+        try await environment.diagnose(onCheck: onCheck)
+    }
+    func repairCandidate() -> RepairCandidatePresentation? { environment.repairCandidate() }
+    func repairCandidates() -> [RepairCandidatePresentation] { environment.repairCandidates() }
+    func selectRepairCandidate(_ index: Int) { environment.selectRepairCandidate(index) }
+    func executeRepair(onPhase: @escaping @Sendable (String, OperationOutcome) -> Void) async -> OperationResult? {
+        await environment.executeRepair(onPhase: onPhase)
+    }
+    func refreshVPN(stabilize: Bool) async -> VPNAssessment { await environment.refreshVPN(stabilize: stabilize) }
+    func recordCancellation() async { await environment.recordCancellation() }
+    func loadSessions() async throws -> [ActivitySession] { try await environment.loadSessions() }
+    func clearHistory() async throws { try await environment.clearHistory() }
+    func preview(_ session: ActivitySession) -> String { environment.preview(session) }
+    func testDeviceConnection(host: String, port: UInt16) async -> OperationResult? {
+        await environment.testDeviceConnection(host: host, port: port)
+    }
+
+    static func make(scenario: String) throws -> Self {
         guard ["healthy", "fault", "verified", "unresolved", "vpn-active", "vpn-unknown"].contains(scenario)
         else { throw SessionStoreError.ioFailure }
         let leaseFailure = scenario == "verified" || scenario == "unresolved"
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent()
         let file = root.appendingPathComponent("DerivedData/UITestSessions/\(UUID().uuidString)/sessions.json")
-        return try AppEnvironment(collector: FixtureNetworkCollector(snapshot: snapshot(vpn: scenario, leaseFailure: leaseFailure)),
+        let environment = try AppEnvironment(collector: FixtureNetworkCollector(snapshot: snapshot(vpn: scenario, leaseFailure: leaseFailure)),
             probe: FixtureConnectivityProbe(failsDNS: ["fault", "vpn-active", "vpn-unknown"].contains(scenario)),
             bonjour: FixtureBonjourBrowser(), store: BoundedSessionStore(fileURL: file),
             fileSharing: FixtureFileSharingProbe(), filters: FixtureContentFilterProbe(),
             repairChecks: FixtureRepairCheckRunner(resolves: scenario == "verified"),
             repairHelper: FixturePrivilegedHelper(), repairWait: FixtureWait(),
             dhcpInterfaces: { leaseFailure ? ["en0"] : [] })
+        return Self(environment: environment)
     }
 
     private static func snapshot(vpn: String, leaseFailure: Bool) -> RawNetworkSnapshot {

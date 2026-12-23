@@ -13,9 +13,9 @@ struct FullWidthDisclosureStyle: DisclosureGroupStyle {
                     configuration.isExpanded.toggle()
                 }
             } label: {
-                HStack(spacing: 8) {
+                HStack(alignment: .firstTextBaseline, spacing: 9) {
                     Image(systemName: "chevron.right")
-                        .font(.caption.weight(.semibold))
+                        .font(.callout.weight(.semibold))
                         .foregroundStyle(.secondary)
                         .rotationEffect(.degrees(configuration.isExpanded ? 90 : 0))
                         .accessibilityHidden(true)
@@ -35,6 +35,7 @@ struct FullWidthDisclosureStyle: DisclosureGroupStyle {
                     EmptyView()
                 } label: {
                     configuration.label
+                        .accessibilityElement(children: .combine)
                 }
                 .disclosureGroupStyle(.automatic)
             }

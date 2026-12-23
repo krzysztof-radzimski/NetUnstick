@@ -39,7 +39,10 @@
 "checks" = "Verificações independentes";
 "dashboard_changes_paused" = "O estado da VPN impede o início de reparações que alterem as definições de rede. O diagnóstico continua disponível.";
 "dashboard_check_count %lld" = "%lld verificações";
+"dashboard_device_hint" = "Teste a ligação a um computador ou servidor específico.";
+"dashboard_intro" = "Verifique o acesso à rede local e à internet sem alterar as definições.";
 "dashboard_network_details" = "Detalhes da rede";
+"dashboard_ready" = "Diagnóstico de rede";
 "dashboard_technical_details" = "Detalhes técnicos";
 "dashboard_vpn_disconnected" = "VPN desligada";
 "demo_notice" = "Pré-visualização · resultados simulados. A rede não é alterada.";
@@ -293,6 +296,7 @@
 "repair_routes_count" = "Rotas de túnel sobrepostas à rede local: %lld";
 "repair_routes_recheck" = "Foi detetada uma rota através de um túnel. Reveja a proposta para voltar a verificar o estado da VPN e as rotas atuais. Esta verificação não altera as definições de rede.";
 "repair_short_interruption" = "Breve interrupção da ligação";
+"repair_unverified" = "Melhoria não confirmada";
 "repair_verification" = "Registar o estado atual e repetir: %@";
 "repair_verified" = "Reparado. Uma nova verificação confirmou a melhoria.";
 "repair_verified_mock" = "Apenas proposta: a verificação simulada passou. Não foi feita qualquer reparação. Repita o diagnóstico quando for integrada uma reparação real.";

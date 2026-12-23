@@ -39,7 +39,10 @@
 "checks" = "Neodvisna preverjanja";
 "dashboard_changes_paused" = "Stanje VPN preprečuje zagon popravil, ki spreminjajo omrežne nastavitve. Diagnostika je še vedno na voljo.";
 "dashboard_check_count %lld" = "Število preverjanj: %lld";
+"dashboard_device_hint" = "Preverite povezavo z določenim računalnikom ali strežnikom.";
+"dashboard_intro" = "Preverite dostop do lokalnega omrežja in interneta brez spreminjanja nastavitev.";
 "dashboard_network_details" = "Podrobnosti omrežja";
+"dashboard_ready" = "Diagnostika omrežja";
 "dashboard_technical_details" = "Tehnične podrobnosti";
 "dashboard_vpn_disconnected" = "VPN prekinjen";
 "demo_notice" = "Predogled · simulirani rezultati. Omrežje se ne spreminja.";
@@ -293,6 +296,7 @@
 "repair_routes_count" = "Tunelske poti, ki prekrivajo krajevno omrežje: %lld";
 "repair_routes_recheck" = "Zaznana je bila pot skozi predor. Preglejte predlog za ponovno preverjanje stanja VPN in trenutnih poti. Preverjanje ne spremeni omrežnih nastavitev.";
 "repair_short_interruption" = "Kratka prekinitev povezave";
+"repair_unverified" = "Izboljšanje ni potrjeno";
 "repair_verification" = "Zajemi novo stanje in ponovi: %@";
 "repair_verified" = "Popravljeno. Novo preverjanje je potrdilo izboljšanje.";
 "repair_verified_mock" = "Le predlog: simulirano preverjanje je uspelo. Popravilo ni bilo izvedeno. Po uvedbi resničnega popravila ponovite diagnostiko.";

@@ -276,6 +276,21 @@ import NetUnstickNetwork
         XCTAssertNil(store.candidate)
     }
 
+    func testDashboardDistinguishesFirstLaunchFromProblemAndShowsSpecificCheck() async {
+        let store = PresentationStore(service: MockPresentationService(scenario: "default"))
+        XCTAssertNil(store.lastOperationEndedAt)
+        store.startDiagnosis()
+        await settle(store)
+        XCTAssertEqual(store.state, .unknown)
+        XCTAssertNotNil(store.lastOperationEndedAt)
+
+        let broken = PresentationStore(service: MockPresentationService(scenario: "dns-residue"))
+        await settle(broken)
+        XCTAssertEqual(broken.state, .problem)
+        XCTAssertEqual(broken.lastResultText, L10n.operationTitle("unicast_dns_resolution"))
+        XCTAssertFalse(broken.nextStep.isEmpty)
+    }
+
     func testVPNStatesBlockRepairAtClick() async throws {
         for scenario in ["vpn-active", "vpn-unknown"] {
             let store = PresentationStore(service: MockPresentationService(scenario: scenario))
@@ -781,6 +796,10 @@ import NetUnstickNetwork
             await settle(store)
             XCTAssertEqual(store.sessions.last?.entries.last?.outcome, outcome)
             XCTAssertEqual(store.lastResultText.contains("Naprawiono"), outcome == .success)
+            XCTAssertEqual(store.unverifiedRepair, outcome == .success ? nil : outcome)
+            store.startDiagnosis()
+            XCTAssertNil(store.unverifiedRepair)
+            await settle(store)
         }
     }
 

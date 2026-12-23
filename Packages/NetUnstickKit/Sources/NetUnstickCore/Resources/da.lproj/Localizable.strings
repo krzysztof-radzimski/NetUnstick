@@ -39,7 +39,10 @@
 "checks" = "Særskilte kontroller";
 "dashboard_changes_paused" = "VPN-status forhindrer start af reparationer, der ændrer netværksindstillinger. Diagnostik er stadig tilgængelig.";
 "dashboard_check_count %lld" = "Antal kontroller: %lld";
+"dashboard_device_hint" = "Test forbindelsen til en bestemt computer eller server.";
+"dashboard_intro" = "Tjek adgangen til lokalnetværket og internettet uden at ændre indstillingerne.";
 "dashboard_network_details" = "Netværksoplysninger";
+"dashboard_ready" = "Netværksdiagnostik";
 "dashboard_technical_details" = "Tekniske oplysninger";
 "dashboard_vpn_disconnected" = "VPN afbrudt";
 "demo_notice" = "Forhåndsvisning · simulerede resultater. Ingen netværksændringer.";
@@ -293,6 +296,7 @@
 "repair_routes_count" = "Tunnelruter, der overlapper det lokale netværk: %lld";
 "repair_routes_recheck" = "En tunnelrute blev registreret. Gennemgå forslaget for at kontrollere VPN-status og aktuelle ruter igen. Kontrollen ændrer ikke netværksindstillingerne.";
 "repair_short_interruption" = "En kort forbindelsesafbrydelse";
+"repair_unverified" = "Forbedring ikke bekræftet";
 "repair_verification" = "Hent en ny status og gentag: %@";
 "repair_verified" = "Repareret. En ny kontrol bekræftede forbedringen.";
 "repair_verified_mock" = "Kun forslag: den simulerede kontrol lykkedes. Ingen reparation er udført. Kør diagnostik igen efter integration af en reel reparation.";

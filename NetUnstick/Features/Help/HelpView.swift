@@ -53,21 +53,29 @@ struct HelpView: View {
             .navigationSplitViewColumnWidth(min: 240, ideal: 280, max: 360)
             .frame(minWidth: 240)
         } detail: {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    Label(navigation.topic.title, systemImage: navigation.topic.symbol)
-                        .font(.largeTitle.bold())
+            NetworkPage { _ in
+                VStack(alignment: .leading, spacing: 20) {
+                    HStack(spacing: 14) {
+                        StatusIcon(symbol: navigation.topic.symbol, size: 46)
+                        Text(navigation.topic.title)
+                            .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                    Divider()
                     ForEach(navigation.topic.sections, id: \.self) { section in
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(L10n.text(section + "_title")).font(.headline)
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(L10n.text(section + "_title"))
+                                .font(.title3.bold())
+                                .accessibilityAddTraits(.isHeader)
                             Text(L10n.text(section + "_body"))
+                                .lineSpacing(4)
                                 .textSelection(.enabled)
                         }
                     }
                 }
-                .padding(28)
                 .frame(maxWidth: 720, alignment: .leading)
             }
+            .id(navigation.topic)
             .frame(minWidth: 430, minHeight: 430)
             .navigationTitle(navigation.topic.title)
             .accessibilityIdentifier("help.content")

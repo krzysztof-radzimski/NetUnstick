@@ -39,7 +39,10 @@
 "checks" = "Nezávislé kontroly";
 "dashboard_changes_paused" = "Stav VPN blokuje spuštění oprav, které mění nastavení sítě. Diagnostika je nadále dostupná.";
 "dashboard_check_count %lld" = "Počet kontrol: %lld";
+"dashboard_device_hint" = "Ověřte připojení ke konkrétnímu počítači nebo serveru.";
+"dashboard_intro" = "Ověřte přístup k místní síti a internetu beze změny nastavení.";
 "dashboard_network_details" = "Podrobnosti sítě";
+"dashboard_ready" = "Diagnostika sítě";
 "dashboard_technical_details" = "Technické podrobnosti";
 "dashboard_vpn_disconnected" = "VPN odpojeno";
 "demo_notice" = "Náhled · simulované výsledky. Síť se nemění.";
@@ -293,6 +296,7 @@
 "repair_routes_count" = "Tunelové trasy překrývající místní síť: %lld";
 "repair_routes_recheck" = "Byla zjištěna trasa přes tunel. Prověřte návrh a znovu ověřte stav VPN a aktuální trasy. Kontrola nemění nastavení sítě.";
 "repair_short_interruption" = "Krátké přerušení připojení";
+"repair_unverified" = "Zlepšení nebylo potvrzeno";
 "repair_verification" = "Získat nový stav a zopakovat: %@";
 "repair_verified" = "Opraveno. Nová kontrola potvrdila zlepšení.";
 "repair_verified_mock" = "Pouze návrh: simulovaná kontrola prošla. Oprava neproběhla. Po zavedení skutečné opravy zopakujte diagnostiku.";

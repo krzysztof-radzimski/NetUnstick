@@ -4,6 +4,7 @@ import NetUnstickNetwork
 
 struct DashboardView: View {
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ObservedObject var store: PresentationStore
     @State private var expandedCheckIDs: Set<String> = []
     @State private var networkDetailsExpanded = false
@@ -13,28 +14,63 @@ struct DashboardView: View {
     let confirmingRepair: Bool
     let showRepair: () -> Void
     let dismissRepair: () -> Void
-    let showReport: () -> Void
+    let showDevice: () -> Void
+
+    private enum Anchor: Hashable { case status, confirmation }
 
     var body: some View {
-        ScrollView {
+        ScrollViewReader { reader in
+            dashboard
+                .onChange(of: confirmingRepair ? store.selectedCandidateIndex : nil) { _, index in
+                    guard index != nil else { return }
+                    withAnimation(resultAnimation) {
+                        reader.scrollTo(Anchor.confirmation)
+                    }
+                }
+                .onChange(of: store.isRunning) { _, running in
+                    guard running else { return }
+                    withAnimation(resultAnimation) {
+                        reader.scrollTo(Anchor.status, anchor: .top)
+                    }
+                }
+        }
+    }
+
+    private var dashboard: some View {
+        NetworkPage { width in
             VStack(alignment: .leading, spacing: 20) {
-                statusCard
-                repairCandidates
-                networkDetails
+                statusBanner(width: width)
+                    .id(Anchor.status)
+                if width >= 790, !typeSize.isAccessibilitySize {
+                    HStack(alignment: .top, spacing: 20) {
+                        findings
+                        VStack(spacing: 16) {
+                            vpnPanel
+                            deviceLink
+                        }
+                        .frame(width: width * 0.34)
+                    }
+                } else {
+                    vpnPanel
+                    findings
+                    deviceLink
+                }
             }
-            .padding(28)
-            .frame(maxWidth: 800, alignment: .leading)
         }
         .navigationTitle(L10n.text("status"))
         .onChange(of: store.state, initial: true) { _, state in
             if store.isRunning, state == .investigating { observedDiagnosis = true }
         }
-        .onChange(of: store.isRunning) { wasRunning, isRunning in
+        .onChange(of: store.isRunning, initial: true) { wasRunning, isRunning in
             if isRunning {
                 observedDiagnosis = store.state == .investigating
+                networkDetailsExpanded = false
+                expandedCheckIDs.removeAll()
+                if confirmingRepair { dismissRepair() }
                 return
             }
-            guard wasRunning, !isRunning else { return }
+            networkDetailsExpanded = needsAttention
+            guard wasRunning else { return }
             if reviewRoutesAfterDiagnosis {
                 reviewRoutesAfterDiagnosis = false
                 if store.progress == 1,
@@ -43,12 +79,7 @@ struct DashboardView: View {
                     showRepair()
                 }
             }
-            networkDetailsExpanded = needsAttention
-            if needsAttention {
-                expandedCheckIDs = Set(store.checks.filter { $0.reason != nil }.map(\.id))
-            }
-            // A failed repair can retain the earlier network verdict. Only celebrate a
-            // diagnosis observed in this view, never that stale verdict after a repair.
+            // Wynik sprzed nieudanej naprawy nie może uruchomić animacji sukcesu.
             if observedDiagnosis, !reduceMotion, store.state == .healthy, store.progress == 1 {
                 completion += 1
             }
@@ -64,117 +95,236 @@ struct DashboardView: View {
         reduceMotion ? nil : .easeInOut(duration: 0.22)
     }
 
-    private var statusTone: StatusTone {
-        store.isRunning ? .accent : StatusTone(state: store.state)
-    }
+    private var ready: Bool { !store.isRunning && store.lastOperationEndedAt == nil }
+    private var descriptionFont: Font { typeSize.isAccessibilitySize ? .system(size: 22) : .title3 }
 
     private var needsAttention: Bool {
+        guard !ready else { return false }
         switch store.state {
-        case .problem, .unknown, .serverNotReady: true
-        case .healthy, .investigating, .residual, .residualRoutes: false
+        case .problem, .unknown, .serverNotReady: return true
+        case .healthy, .investigating, .residual, .residualRoutes: return false
         }
     }
 
-    private var hasResult: Bool {
-        !store.isRunning && store.lastResultText != L10n.text("no_result")
+    private var statusTone: StatusTone {
+        if store.isRunning { return .accent }
+        if let outcome = store.unverifiedRepair { return outcome == .failure ? .failure : .attention }
+        return ready ? .information : StatusTone(state: store.state)
     }
 
-    private var changesPaused: Bool {
-        store.vpn.state != .inactive && store.candidate?.allowsWhenResidualRoute != true
+    private var statusSymbol: String {
+        if store.isRunning { return store.repairPhase.isEmpty ? "waveform.path.ecg" : "wrench.adjustable" }
+        if let outcome = store.unverifiedRepair { return outcome.statusSymbol }
+        if ready { return "network" }
+        switch store.state {
+        case .healthy: return "checkmark"
+        case .unknown: return "questionmark"
+        default: return store.state.symbol
+        }
     }
 
-    private var statusCard: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(alignment: .top, spacing: 14) {
-                StatusIcon(symbol: store.isRunning ? "waveform.path" : store.state.symbol,
-                           tone: statusTone, size: 56, isWorking: store.isRunning, completion: completion)
-                Text(store.state.title).font(.title2.bold()).fixedSize(horizontal: false, vertical: true)
-                    .contentTransition(.opacity)
-                    .padding(.top, 5)
-                Spacer(minLength: 0)
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("dashboard.state")
+    private var statusTitle: String {
+        if ready { return L10n.text("dashboard_ready") }
+        if store.isRunning && !store.repairPhase.isEmpty { return store.repairPhase }
+        if store.unverifiedRepair != nil { return L10n.text("repair_unverified") }
+        return store.state.title
+    }
 
-            if store.disconnectBanner {
-                Label(L10n.text("dashboard_vpn_disconnected"), systemImage: "info.circle")
-                    .labelStyle(StatusLabelStyle())
-                    .accessibilityIdentifier("dashboard.disconnect")
-            }
-            if changesPaused {
-                Label(L10n.text("dashboard_changes_paused"), systemImage: "lock.shield")
-                    .labelStyle(StatusLabelStyle(tone: .attention))
-                    .font(.callout)
-                    .accessibilityIdentifier("dashboard.repairGate")
-            }
-            if hasResult, needsAttention {
-                resultSummary
-                    .transition(.opacity)
-            }
-            HStack(spacing: 12) {
-                Button(L10n.text("run_diagnosis")) { store.startDiagnosis() }
+    private func statusBanner(width: CGFloat) -> some View {
+        NetworkBanner(width: width, tone: statusTone, symbol: statusSymbol,
+                      working: store.isRunning, completion: completion) {
+            VStack(alignment: .leading, spacing: 12) {
+                if !store.isRunning, let ended = store.lastOperationEndedAt {
+                    HStack(spacing: 7) {
+                        Image(systemName: "clock")
+                            .accessibilityHidden(true)
+                        Text(L10n.text("last_result"))
+                        Text(ended, format: .dateTime.day().month().hour().minute())
+                            .monospacedDigit()
+                    }
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .accessibilityElement(children: .combine)
+                }
+                HStack(spacing: 12) {
+                    if typeSize.isAccessibilitySize {
+                        StatusIcon(symbol: statusSymbol, tone: statusTone, isWorking: store.isRunning)
+                    }
+                    Text(statusTitle)
+                        .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .contentTransition(.opacity)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier(store.isRunning && !store.repairPhase.isEmpty ? "repair.phase" : "dashboard.title")
+                }
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel(statusTitle)
+                .accessibilityIdentifier("dashboard.state")
+
+                if store.isRunning {
+                    operationProgress
+                } else {
+                    if ready {
+                        Text(L10n.text("dashboard_intro"))
+                            .font(descriptionFont)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } else {
+                        resultSummary
+                    }
+                    Button { store.startDiagnosis() } label: {
+                        Label(L10n.text("run_diagnosis"), systemImage: "waveform.path.ecg")
+                            .fontWeight(.semibold)
+                            .padding(.horizontal, 4)
+                            .padding(.vertical, 3)
+                    }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
-                    .disabled(store.isRunning || store.historyClearRunning)
+                    .disabled(store.historyClearRunning)
                     .accessibilityIdentifier("diagnosis.start")
                     .accessibilityHint(L10n.text("diagnosis_hint"))
-                if store.isRunning {
-                    Button(L10n.text("cancel")) { store.cancel() }
-                        .accessibilityIdentifier("diagnosis.cancel")
+                    .padding(.top, 8)
                 }
             }
-            if store.isRunning {
-                VStack(alignment: .leading, spacing: 6) {
-                    ProgressView(value: store.progress)
-                        .accessibilityIdentifier("diagnosis.progress")
-                        .animation(resultAnimation, value: store.progress)
-                    if store.repairPhase.isEmpty {
-                        Text(L10n.text("diagnosis_running")).foregroundStyle(.secondary)
-                            .accessibilityIdentifier("operation.active")
-                    } else {
-                        Text(store.repairPhase).foregroundStyle(.secondary)
-                            .accessibilityIdentifier("repair.phase")
-                    }
-                }
-                .transition(.opacity)
-            } else if !store.repairPhase.isEmpty {
-                Text(store.repairPhase).foregroundStyle(.secondary)
-                    .accessibilityIdentifier("repair.phase")
-            }
         }
-        .statusPanel(tone: statusTone, emphasized: true)
-        .phaseAnimator([false, true, false], trigger: completion) { content, highlight in
-            content.overlay {
-                RoundedRectangle(cornerRadius: 18)
-                    .strokeBorder(statusTone.color.opacity(highlight && !reduceMotion ? 0.6 : 0), lineWidth: 2)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-            }
-        } animation: { highlight in
-            reduceMotion ? nil : .easeOut(duration: highlight ? 0.14 : 0.4)
-        }
-        .animation(resultAnimation, value: store.state)
         .animation(resultAnimation, value: store.isRunning)
     }
 
+    @ViewBuilder private var operationProgress: some View {
+        if store.state == .investigating {
+            HStack {
+                Text(L10n.text("diagnosis_running"))
+                    .accessibilityIdentifier("operation.active")
+                Spacer()
+                if store.progress > 0 {
+                    Text(store.progress, format: .percent.precision(.fractionLength(0)))
+                        .monospacedDigit()
+                }
+            }
+            ProgressView(value: store.progress > 0 ? store.progress : nil)
+                .progressViewStyle(.linear)
+                .accessibilityIdentifier("diagnosis.progress")
+                .animation(resultAnimation, value: store.progress)
+        } else {
+            // Procent poprzedniej diagnostyki nie mierzy postępu naprawy.
+            ProgressView().controlSize(.small)
+                .accessibilityLabel(store.repairPhase)
+                .accessibilityIdentifier("diagnosis.progress")
+        }
+        Button(L10n.text("cancel")) { store.cancel() }
+            .controlSize(.large)
+            .accessibilityIdentifier("diagnosis.cancel")
+            .padding(.top, 8)
+    }
+
     private var resultSummary: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(store.lastResultText).accessibilityIdentifier("dashboard.result")
+        VStack(alignment: .leading, spacing: 8) {
+            Text(store.lastResultText)
+                .accessibilityIdentifier("dashboard.result")
             if !store.nextStep.isEmpty {
-                Text(store.nextStep).foregroundStyle(.secondary)
+                Text(store.nextStep)
+                    .foregroundStyle(.primary.opacity(0.8))
                     .accessibilityIdentifier("dashboard.nextStep")
             }
+        }
+        .font(descriptionFont)
+        .lineSpacing(2)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var vpnPanel: some View {
+        let paused = store.vpn.state != .inactive && store.candidate?.allowsWhenResidualRoute != true
+        let tone: StatusTone = store.vpn.state == .inactive ? .information : .attention
+        return HStack(alignment: .top, spacing: 14) {
+            StatusIcon(symbol: paused ? "lock.shield" : "shield", tone: tone)
+            VStack(alignment: .leading, spacing: 5) {
+                if store.disconnectBanner && store.vpn.state == .inactive {
+                    Text(L10n.text("dashboard_vpn_disconnected"))
+                        .font(.headline)
+                        .accessibilityIdentifier("dashboard.disconnect")
+                } else {
+                    Text("VPN").font(.headline)
+                }
+                Text(store.vpnStatus)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("dashboard.vpn")
+                if paused {
+                    Text(L10n.text("diagnosis_hint"))
+                        .foregroundStyle(.secondary)
+                        .accessibilityHint(L10n.text("dashboard_changes_paused"))
+                        .accessibilityIdentifier("dashboard.repairGate")
+                }
+            }
+        }
+        .statusPanel(tone: tone == .attention ? .attention : .neutral)
+    }
+
+    private var deviceLink: some View {
+        Button(action: showDevice) {
+            HStack(alignment: .center, spacing: 14) {
+                StatusIcon(symbol: "desktopcomputer", tone: .accent)
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(L10n.text("device_tab")).font(.headline)
+                    Text(L10n.text("dashboard_device_hint"))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.headline)
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+            }
+            .statusPanel()
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("dashboard.device")
+    }
+
+    private var findings: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            repairCandidates
+            if ready {
+                scope
+            } else {
+                networkDetails
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var scope: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Text(L10n.text("checks")).font(.title3.bold())
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16, alignment: .leading),
+                                     count: typeSize.isAccessibilitySize ? 1 : 2),
+                      alignment: .leading, spacing: 20) {
+                scopeItem("local_subnet_route", symbol: "point.3.connected.trianglepath.dotted")
+                scopeItem("unicast_dns_resolution", symbol: "network")
+                scopeItem("internet_path", symbol: "globe")
+                scopeItem("bonjour_discovery", symbol: "desktopcomputer")
+            }
+        }
+        .statusPanel()
+        .accessibilityIdentifier("dashboard.scope")
+    }
+
+    private func scopeItem(_ name: String, symbol: String) -> some View {
+        HStack(spacing: 10) {
+            StatusIcon(symbol: symbol, size: 38)
+            Text(L10n.operationTitle(name)).fixedSize(horizontal: false, vertical: true)
         }
     }
 
     @ViewBuilder private var repairCandidates: some View {
         if store.routeRepairNeedsRecheck {
             VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .top, spacing: 12) {
+                HStack(spacing: 12) {
                     Label(L10n.operationTitle("removeStaleTunnelRoutes"), systemImage: "wrench.adjustable")
                         .labelStyle(StatusLabelStyle(tone: .attention))
+                        .font(.headline)
                     Spacer(minLength: 8)
-                    Button(L10n.text("review_candidate")) {
+                    Button(L10n.operationTitle("retryCheck")) {
                         reviewRoutesAfterDiagnosis = true
                         store.startDiagnosis()
                     }
@@ -184,16 +334,19 @@ struct DashboardView: View {
                 Text(L10n.text("repair_routes_recheck")).foregroundStyle(.secondary)
             }
             .statusPanel(tone: .attention)
+            .accessibilityElement(children: .contain)
             .accessibilityIdentifier("repair.routes.pending")
         }
         ForEach(Array(store.candidates.enumerated()), id: \.offset) { index, candidate in
             if store.vpn.state == .inactive || candidate.allowsWhenResidualRoute {
                 if confirmingRepair, store.selectedCandidateIndex == index {
                     RepairConfirmationView(store: store, dismiss: dismissRepair)
+                        .id(Anchor.confirmation)
                 } else {
-                    HStack(alignment: .top, spacing: 12) {
+                    HStack(spacing: 12) {
                         Label(candidate.change, systemImage: "wrench.adjustable")
                             .labelStyle(StatusLabelStyle(tone: .attention))
+                            .fontWeight(.semibold)
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 8)
                         Button(L10n.text("review_candidate")) {
@@ -211,44 +364,50 @@ struct DashboardView: View {
     }
 
     private var networkDetails: some View {
-        DisclosureGroup(isExpanded: $networkDetailsExpanded) {
-            VStack(alignment: .leading, spacing: 16) {
-                Text(store.state.explanation).foregroundStyle(.secondary)
-                Label(store.vpnStatus, systemImage: "network.badge.shield.half.filled")
-                    .labelStyle(StatusLabelStyle(tone: store.vpn.state == .inactive ? .information : .attention))
-                    .accessibilityIdentifier("dashboard.vpn")
-                if hasResult, !needsAttention {
-                    resultSummary
-                }
-                if !store.checks.isEmpty {
-                    Text(L10n.text("checks")).font(.headline)
-                    ForEach(store.checks) { check in
+        let summary = DashboardSummary(checks: store.checks)
+        return DisclosureGroup(isExpanded: $networkDetailsExpanded) {
+            VStack(alignment: .leading, spacing: 0) {
+                if store.checks.isEmpty {
+                    Text(L10n.text("no_checks")).foregroundStyle(.secondary)
+                } else {
+                    ForEach(summary.orderedChecks) { check in
+                        Divider()
                         checkRow(check)
                     }
-                } else {
-                    Text(L10n.text("no_checks")).foregroundStyle(.secondary)
+                    if !store.isRunning, store.unverifiedRepair == nil, store.state.explanation != store.lastResultText {
+                        Divider()
+                        Text(store.state.explanation)
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.top, 14)
+                    }
                 }
-                Button(L10n.text("preview_report")) { showReport() }
-                    .disabled(store.sessions.isEmpty)
-                    .accessibilityIdentifier("report.preview.open")
             }
         } label: {
-            HStack {
-                Label(L10n.text("dashboard_network_details"), systemImage: "list.bullet.clipboard")
-                    .labelStyle(StatusLabelStyle())
-                Spacer()
-                if !store.checks.isEmpty {
-                    Text(store.checks.count.formatted())
-                        .foregroundStyle(.secondary)
-                        .accessibilityLabel(Text(L10n.format("dashboard_check_count %lld", store.checks.count)))
+            VStack(alignment: .leading, spacing: 18) {
+                HStack(spacing: 10) {
+                    Text(L10n.text("dashboard_network_details")).font(.title3.bold())
+                    Spacer(minLength: 4)
+                    if !store.checks.isEmpty {
+                        Text(store.checks.count.formatted())
+                            .font(.headline.monospacedDigit())
+                            .padding(.vertical, 3)
+                            .padding(.horizontal, 8)
+                            .background(.quaternary, in: Capsule())
+                            .accessibilityLabel(Text(L10n.format("dashboard_check_count %lld", store.checks.count)))
+                    }
+                }
+                if !networkDetailsExpanded && !summary.groups.isEmpty {
+                    CheckOverview(summary: summary)
                 }
             }
         }
-        .accessibilityIdentifier("dashboard.details")
         .disclosureGroupStyle(FullWidthDisclosureStyle(headerInsets: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20)))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("dashboard.details")
         .statusPanel(contentPadding: 0)
         .animation(resultAnimation, value: networkDetailsExpanded)
-        .animation(resultAnimation, value: store.checks.map(\.id))
     }
 
     private func checkRow(_ check: CheckPresentation) -> some View {
@@ -259,25 +418,27 @@ struct DashboardView: View {
                 else { expandedCheckIDs.remove(check.id) }
             }
         )) {
-            VStack(alignment: .leading, spacing: 8) {
+            Text(check.technicalDetail)
+                .font(.callout.monospaced())
+                .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(.quaternary, in: RoundedRectangle(cornerRadius: 10))
+                .accessibilityIdentifier("check.\(check.id).detail")
+        } label: {
+            VStack(alignment: .leading, spacing: 5) {
+                OutcomeLabel(title: check.title, outcome: check.outcome, symbol: check.symbol, tone: check.tone)
                 if let reason = check.reason {
-                    Text(reason).foregroundStyle(.secondary)
+                    Text(reason)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .foregroundStyle(.secondary)
                         .accessibilityIdentifier("check.\(check.id).reason")
                 }
-                Text(check.technicalDetail).font(.caption.monospaced()).textSelection(.enabled)
-                    .accessibilityIdentifier("check.\(check.id).detail")
             }
             .padding(.vertical, 6)
-        } label: {
-            HStack {
-                StatusIcon(symbol: check.symbol, tone: check.isInformational ? .information : StatusTone(outcome: check.resultOutcome), size: 28)
-                Text(check.title)
-                Spacer(minLength: 8)
-                Text(check.outcome).foregroundStyle(.secondary)
-            }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("check.\(check.id)")
-        .transition(.opacity)
     }
-
 }

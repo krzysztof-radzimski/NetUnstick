@@ -2,16 +2,24 @@ import XCTest
 import AppKit
 
 final class PresentationUITests: XCTestCase {
+    private func ensureForeground(_ app: XCUIApplication) {
+        if app.state != .runningForeground { app.activate() }
+    }
+
     private func ensureWindow(_ app: XCUIApplication) {
         if !app.windows.firstMatch.waitForExistence(timeout: 2) {
             app.typeKey("n", modifierFlags: .command)
             XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 5), "A standard window must open")
         }
+        ensureForeground(app)
     }
 
-    private func launch(_ scenario: String, appearance: String? = nil, contrast: Bool = false) -> XCUIApplication {
+    private func launch(_ scenario: String, appearance: String? = nil, contrast: Bool = false,
+                        compact: Bool = false, pasteboard: NSPasteboard? = nil) -> XCUIApplication {
         let app = XCUIApplication()
+        app.launchEnvironment["NETUNSTICK_TEST_PASTEBOARD"] = pasteboard?.name.rawValue
         app.launchArguments = ["--scenario=\(scenario)"]
+        if compact { app.launchArguments.append("--ui-compact") }
         if let appearance { app.launchArguments += [appearance == "Dark" ? "--ui-dark" : "--ui-light"] }
         if contrast { app.launchArguments += ["--ui-light", "--ui-contrast"] }
         app.launch()
@@ -27,10 +35,21 @@ final class PresentationUITests: XCTestCase {
         return app
     }
 
+    private func checkDisclosure(_ id: String, in app: XCUIApplication) -> XCUIElement {
+        app.groups["check.\(id)"].disclosureTriangles.firstMatch
+    }
+
+    private func expandSummary(_ app: XCUIApplication) {
+        XCTAssertTrue(app.staticTexts["dashboard.result"].waitForExistence(timeout: 10))
+        ensureForeground(app)
+        app.groups["dashboard.details"].disclosureTriangles.firstMatch.click()
+    }
+
     func testRealCompositionWithFakeSystemBoundary() {
         let healthy = launchIntegration("healthy")
         healthy.buttons["diagnosis.start"].click()
-        XCTAssertTrue(healthy.buttons["check.unicast_dns_resolution"].waitForExistence(timeout: 10))
+        expandSummary(healthy)
+        XCTAssertTrue(checkDisclosure("unicast_dns_resolution", in: healthy).waitForExistence(timeout: 5))
         XCTAssertFalse(healthy.buttons["repair.open"].exists)
         healthy.terminate()
 
@@ -41,6 +60,7 @@ final class PresentationUITests: XCTestCase {
             XCTAssertTrue(privileged.waitForExistence(timeout: 10))
             privileged.click()
             XCTAssertTrue(app.buttons["repair.confirm"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.buttons["repair.confirm"].isEnabled)
             app.buttons["repair.confirm"].click()
             let result = app.staticTexts["dashboard.result"]
             let fragment = verified ? "Naprawiono" : "recheck_failed"
@@ -60,18 +80,20 @@ final class PresentationUITests: XCTestCase {
         for scenario in ["vpn-active", "vpn-unknown"] {
             let app = launchIntegration(scenario)
             app.buttons["diagnosis.start"].click()
-            XCTAssertTrue(app.buttons["check.unicast_dns_resolution"].waitForExistence(timeout: 10))
+            XCTAssertTrue(checkDisclosure("unicast_dns_resolution", in: app).waitForExistence(timeout: 10))
             XCTAssertFalse(app.buttons["repair.open"].exists)
             app.terminate()
         }
     }
 
     func testNavigationDetailsRepairAndReport() {
-        let app = launch("dns-residue")
+        let board = NSPasteboard.withUniqueName()
+        defer { board.releaseGlobally() }
+        let app = launch("dns-residue", compact: true, pasteboard: board)
         XCTAssertTrue(app.buttons["diagnosis.start"].waitForExistence(timeout: 10))
         let state = app.descendants(matching: .any)["dashboard.state"]
         XCTAssertTrue(state.exists)
-        let dns = app.buttons["check.mock.dns"]
+        let dns = checkDisclosure("mock.dns", in: app)
         XCTAssertTrue(dns.waitForExistence(timeout: 10))
         let dashboardScroll = app.scrollViews.element(boundBy: 1)
         for _ in 0..<3 where !dns.isHittable { dashboardScroll.swipeUp() }
@@ -84,6 +106,8 @@ final class PresentationUITests: XCTestCase {
         XCTAssertFalse(detailText.contains("192.0.2.53"))
         app.buttons["repair.open"].click()
         XCTAssertTrue(app.buttons["repair.confirm"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["repair.cancel"].isHittable)
+        captureWindow(app, "repair-confirmation")
         app.buttons["repair.cancel"].click()
         app.descendants(matching: .any)["nav.activity"].click()
         XCTAssertTrue(app.buttons["report.preview.open"].exists)
@@ -93,8 +117,9 @@ final class PresentationUITests: XCTestCase {
         let preview = app.descendants(matching: .any)["report.preview.text"]
         let expectedReport = preview.staticTexts.firstMatch.value as? String ?? ""
         XCTAssertFalse(expectedReport.isEmpty)
+        captureWindow(app, "report-preview")
         app.buttons["report.copy"].click()
-        XCTAssertEqual(NSPasteboard.general.string(forType: .string), expectedReport)
+        XCTAssertEqual(board.string(forType: .string), expectedReport)
         XCTAssertTrue(app.buttons["report.copy"].label.contains("Skopiowano") || app.buttons["report.copy"].label.contains("Copied"))
         XCTAssertTrue(app.buttons["report.save"].exists, "Kopiowanie pozostawia podgląd otwarty")
         app.buttons["report.save"].click()
@@ -119,6 +144,18 @@ final class PresentationUITests: XCTestCase {
         XCTAssertFalse(confirm.exists)
     }
 
+    func testRouteRecheckOnlyOffersDiagnosisWhilePlanIsMissing() {
+        let app = launch("route-recheck", appearance: "Aqua")
+        let recheck = app.buttons["repair.routes.recheck"]
+        XCTAssertTrue(recheck.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["repair.confirm"].exists)
+        captureWindow(app, "route-recheck-Aqua")
+        recheck.click()
+        XCTAssertTrue(recheck.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["repair.confirm"].exists)
+        XCTAssertFalse(app.buttons["repair.open"].exists)
+    }
+
     func testCancelAndKeyboardShortcut() {
         let app = launch("operation-progress")
         let cancel = app.buttons["diagnosis.cancel"]
@@ -131,26 +168,45 @@ final class PresentationUITests: XCTestCase {
         XCTAssertFalse(app.buttons["diagnosis.cancel"].exists)
     }
 
+    func testProgressCanBeFoundFromAnotherTab() {
+        let app = launch("operation-progress")
+        XCTAssertTrue(app.buttons["diagnosis.cancel"].waitForExistence(timeout: 5))
+        app.descendants(matching: .any)["nav.device"].click()
+        let banner = app.groups["diagnosis.running.banner"]
+        XCTAssertTrue(banner.waitForExistence(timeout: 3))
+        banner.buttons.firstMatch.click()
+        XCTAssertTrue(app.buttons["diagnosis.cancel"].waitForExistence(timeout: 3))
+        app.buttons["diagnosis.cancel"].click()
+        XCTAssertTrue(app.staticTexts["dashboard.result"].waitForExistence(timeout: 3))
+    }
+
     func testConfirmedRepairRequiresSuccessfulRecheck() {
         let verifiedResult = NSPredicate(format: "value CONTAINS %@", "Naprawiono")
         let success = launch("repair-success")
         XCTAssertTrue(success.buttons["repair.open"].waitForExistence(timeout: 10))
+        ensureForeground(success)
         success.buttons["repair.open"].click()
         XCTAssertTrue(success.buttons["repair.confirm"].waitForExistence(timeout: 5))
+        ensureForeground(success)
         success.buttons["repair.confirm"].click()
         XCTAssertTrue(success.buttons["diagnosis.cancel"].waitForNonExistence(timeout: 10))
-        success.descendants(matching: .any)["dashboard.details"].disclosureTriangles.firstMatch.click()
-        XCTAssertTrue(success.staticTexts.matching(verifiedResult).firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(success.staticTexts.matching(verifiedResult)["dashboard.result"].waitForExistence(timeout: 5))
         success.terminate()
 
         let failed = launch("repair-failure")
         XCTAssertTrue(failed.buttons["repair.open"].waitForExistence(timeout: 10))
+        ensureForeground(failed)
         failed.buttons["repair.open"].click()
+        XCTAssertTrue(failed.buttons["repair.confirm"].waitForExistence(timeout: 5))
+        ensureForeground(failed)
         failed.buttons["repair.confirm"].click()
         XCTAssertTrue(failed.buttons["diagnosis.cancel"].waitForNonExistence(timeout: 10))
-        failed.descendants(matching: .any)["dashboard.details"].disclosureTriangles.firstMatch.click()
         let failedPredicate = NSPredicate(format: "value CONTAINS %@", "recheck_failed")
-        XCTAssertTrue(failed.staticTexts.matching(failedPredicate).firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(failed.staticTexts.matching(failedPredicate)["dashboard.result"].waitForExistence(timeout: 5))
+        let title = "Nie potwierdzono poprawy"
+        let unverified = NSPredicate(format: "label == %@ OR value == %@", title, title)
+        XCTAssertTrue(failed.descendants(matching: .any).matching(unverified).firstMatch.waitForExistence(timeout: 3))
+        captureWindow(failed, "repair-unverified")
         XCTAssertFalse(failed.staticTexts["repair.phase"].exists, "No raw phase name stays on screen after a repair")
         XCTAssertFalse(failed.staticTexts.matching(verifiedResult).firstMatch.exists)
     }
@@ -158,6 +214,7 @@ final class PresentationUITests: XCTestCase {
     func testActiveAndUnknownVPNExplainBlockedChange() {
         for scenario in ["vpn-active", "vpn-unknown"] {
             let app = launch(scenario)
+            XCTAssertTrue(app.staticTexts["dashboard.result"].waitForExistence(timeout: 10))
             XCTAssertTrue(app.staticTexts["dashboard.vpn"].waitForExistence(timeout: 10))
             XCTAssertFalse(app.buttons["repair.open"].exists)
             app.terminate()
@@ -169,6 +226,7 @@ final class PresentationUITests: XCTestCase {
         app.descendants(matching: .any)["nav.settings"].click()
         XCTAssertTrue(app.buttons["helper.register"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["helper.settings"].exists)
+        captureWindow(app, "settings")
         app.descendants(matching: .any)["nav.status"].click()
         XCTAssertTrue(app.buttons["diagnosis.start"].exists)
         app.terminate()
@@ -186,7 +244,8 @@ final class PresentationUITests: XCTestCase {
         denied.terminate()
 
         let absent = launch("no-receiver")
-        let bonjour = absent.buttons["check.mock.bonjour"]
+        expandSummary(absent)
+        let bonjour = checkDisclosure("mock.bonjour", in: absent)
         XCTAssertTrue(bonjour.waitForExistence(timeout: 10))
         XCTAssertTrue(bonjour.label.contains("niejednoznaczny") || bonjour.label.contains("Not conclusive"))
         XCTAssertFalse(absent.buttons["repair.open"].exists)
@@ -216,6 +275,9 @@ final class PresentationUITests: XCTestCase {
         app.buttons["device.test"].click()
         XCTAssertTrue(app.staticTexts["device.result"].waitForExistence(timeout: 5))
         let result = app.staticTexts["device.result"].value as? String
+        ensureForeground(app)
+        app.groups["device.details"].disclosureTriangles.firstMatch.click()
+        XCTAssertTrue(app.staticTexts["device.detail"].waitForExistence(timeout: 5))
         app.descendants(matching: .any)["nav.activity"].click()
         app.descendants(matching: .any)["nav.device"].click()
         XCTAssertEqual(app.textFields["device.host"].value as? String, "invalid host")
@@ -224,24 +286,88 @@ final class PresentationUITests: XCTestCase {
         XCTAssertFalse(app.textFields["device.host"].exists)
     }
 
+    func testDashboardBeforeFirstCheckAndDeviceShortcut() {
+        let app = launch("default", appearance: "Aqua")
+        XCTAssertTrue(app.buttons["diagnosis.start"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["dashboard.result"].exists)
+        XCTAssertTrue(app.staticTexts["dashboard.vpn"].exists)
+        captureWindow(app, "ready-Aqua")
+
+        app.buttons["dashboard.device"].click()
+        XCTAssertTrue(app.textFields["device.host"].waitForExistence(timeout: 5))
+        captureWindow(app, "device-Aqua")
+        app.descendants(matching: .any)["nav.status"].click()
+        app.buttons["diagnosis.start"].click()
+        XCTAssertTrue(app.staticTexts["dashboard.result"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["dashboard.nextStep"].exists)
+        XCTAssertTrue(app.staticTexts["dashboard.vpn"].exists)
+        app.descendants(matching: .any)["nav.activity"].click()
+        XCTAssertTrue(app.descendants(matching: .any)["activity.filter"].waitForExistence(timeout: 5))
+        captureWindow(app, "activity-Aqua")
+    }
+
+    func testSidebarOpensHelpInItsOwnWindow() {
+        let app = launch("default")
+        app.buttons["nav.help"].click()
+        let topic = app.descendants(matching: .any)["help.topic.gettingStarted"]
+        let help = app.windows.containing(.any, identifier: "help.topic.gettingStarted").firstMatch
+        guard help.waitForExistence(timeout: 5) else {
+            return XCTFail("Brak okna pomocy z pierwszym tematem.")
+        }
+        XCTAssertTrue(app.buttons["diagnosis.start"].exists)
+        captureWindow(app, "help", window: help)
+        app.typeKey("w", modifierFlags: .command)
+        XCTAssertTrue(topic.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["diagnosis.start"].isHittable)
+    }
+
+    private func captureWindow(_ app: XCUIApplication, _ name: String, window: XCUIElement? = nil) {
+        // Zrzut XCUITest obejmuje prostokąt ekranu, także gdy okno testowe zostanie zasłonięte.
+        ensureForeground(app)
+        guard app.wait(for: .runningForeground, timeout: 3) else {
+            return XCTFail("Okno aplikacji jest zasłonięte.")
+        }
+        let image = XCTAttachment(screenshot: (window ?? app.windows.firstMatch).screenshot())
+        image.name = name
+        image.lifetime = .keepAlways
+        add(image)
+    }
+
+    func testCompactWindowShowsControlsAndDisclosure() {
+        let app = launch("healthy", appearance: "Dark", compact: true)
+        XCTAssertTrue(app.staticTexts["dashboard.result"].waitForExistence(timeout: 5))
+        XCTAssertLessThan(app.windows.firstMatch.frame.width, 900)
+        ensureForeground(app)
+        XCTAssertTrue(app.buttons["diagnosis.start"].isHittable)
+        XCTAssertTrue(app.staticTexts["dashboard.vpn"].isHittable)
+        captureWindow(app, "compact-Dark")
+        expandSummary(app)
+        let dns = checkDisclosure("mock.dns", in: app)
+        XCTAssertTrue(dns.waitForExistence(timeout: 5))
+        dns.click()
+        XCTAssertTrue(app.staticTexts["check.mock.dns.detail"].waitForExistence(timeout: 5))
+        app.descendants(matching: .any)["nav.device"].click()
+        XCTAssertTrue(app.textFields["device.host"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["device.test"].isHittable)
+        captureWindow(app, "compact-device-Dark")
+    }
+
     func testScreenshotMatrix() {
         for scenario in ["healthy", "dns-residue", "vpn-unknown", "operation-progress"] {
             for style in ["Aqua", "Dark"] {
                 let app = launch(scenario, appearance: style)
                 XCTAssertTrue(app.descendants(matching: .any)["dashboard.state"].waitForExistence(timeout: 10))
-                let attachment = XCTAttachment(screenshot: app.screenshot())
-                attachment.name = "\(scenario)-\(style)"
-                attachment.lifetime = .keepAlways
-                add(attachment)
+                if scenario != "operation-progress" {
+                    XCTAssertTrue(app.staticTexts["dashboard.result"].waitForExistence(timeout: 5))
+                }
+                captureWindow(app, "\(scenario)-\(style)")
                 app.terminate()
             }
         }
         let app = launch("dns-residue", contrast: true)
         XCTAssertTrue(app.descendants(matching: .any)["dashboard.state"].waitForExistence(timeout: 10))
-        let attachment = XCTAttachment(screenshot: app.screenshot())
-        attachment.name = "dns-residue-increased-contrast"
-        attachment.lifetime = .keepAlways
-        add(attachment)
+        XCTAssertTrue(app.staticTexts["dashboard.result"].waitForExistence(timeout: 5))
+        captureWindow(app, "dns-residue-increased-contrast")
         app.terminate()
 
         let variant = XCUIApplication()
@@ -249,10 +375,8 @@ final class PresentationUITests: XCTestCase {
         variant.launch()
         ensureWindow(variant)
         XCTAssertTrue(variant.descendants(matching: .any)["dashboard.state"].waitForExistence(timeout: 10))
-        let capture = XCTAttachment(screenshot: variant.screenshot())
-        capture.name = "dns-residue-large-text"
-        capture.lifetime = .keepAlways
-        add(capture)
+        XCTAssertTrue(variant.staticTexts["dashboard.result"].waitForExistence(timeout: 5))
+        captureWindow(variant, "dns-residue-large-text")
         variant.terminate()
 
         let reduced = XCUIApplication()
@@ -260,10 +384,8 @@ final class PresentationUITests: XCTestCase {
         reduced.launch()
         ensureWindow(reduced)
         XCTAssertTrue(reduced.descendants(matching: .any)["dashboard.state"].waitForExistence(timeout: 10))
-        let reducedCapture = XCTAttachment(screenshot: reduced.screenshot())
-        reducedCapture.name = "dns-residue-reduce-motion"
-        reducedCapture.lifetime = .keepAlways
-        add(reducedCapture)
+        XCTAssertTrue(reduced.staticTexts["dashboard.result"].waitForExistence(timeout: 5))
+        captureWindow(reduced, "dns-residue-reduce-motion")
         reduced.terminate()
     }
 }

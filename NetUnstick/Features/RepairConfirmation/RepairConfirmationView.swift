@@ -1,27 +1,32 @@
 import SwiftUI
 import NetUnstickCore
 
-/// Rendered inside the main window rather than as a sheet: an attached sheet window is
-/// invisible to some accessibility drivers, and an in-window panel keeps the candidate,
-/// its consequences and the decision visible together.
+/// Opis zmiany i decyzja pozostają razem w głównym oknie.
 struct RepairConfirmationView: View {
     @ObservedObject var store: PresentationStore
+    @Environment(\.dynamicTypeSize) private var typeSize
     let dismiss: () -> Void
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 14) {
             Label(L10n.text("repair_candidate"), systemImage: "wrench.adjustable")
                 .labelStyle(StatusLabelStyle(tone: .attention))
-                .font(.title2.bold()).accessibilityIdentifier("repair.confirmation")
+                .font(.system(.title2, design: .rounded, weight: .bold))
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("repair.confirmation")
             if let item = store.candidate {
-                LabeledContent(L10n.text("change"), value: item.change)
-                LabeledContent(L10n.text("why"), value: item.reason)
-                LabeledContent(L10n.text("resource"), value: item.resource)
-                LabeledContent(L10n.text("impact"), value: item.impact)
-                LabeledContent(L10n.text("permission"), value: item.permission)
-                LabeledContent(L10n.text("verification"), value: item.verification)
+                Grid(alignment: .topLeading, horizontalSpacing: 18, verticalSpacing: 10) {
+                    field("change", value: item.change)
+                    field("why", value: item.reason)
+                    field("resource", value: item.resource)
+                    field("impact", value: item.impact)
+                    field("permission", value: item.permission)
+                    field("verification", value: item.verification)
+                }
                 if item.requiresHelper {
+                    Divider()
                     VStack(alignment: .leading, spacing: 10) {
                         Label(store.helper.title, systemImage: store.helper.symbol)
+                            .fontWeight(.semibold)
                             .accessibilityIdentifier("repair.helper.status")
                         Text(store.helperSetupGuidance).foregroundStyle(.secondary)
                             .accessibilityIdentifier("repair.helper.guidance")
@@ -45,10 +50,12 @@ struct RepairConfirmationView: View {
                     }
                 }
             }
+            Divider()
             Text(store.candidate?.allowsWhenResidualRoute == true ?
                  L10n.text("repair_confirm_routes") :
                  L10n.text("repair_confirm_generic"))
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             HStack {
                 Spacer()
                 Button(L10n.text("cancel")) { dismiss() }
@@ -61,9 +68,25 @@ struct RepairConfirmationView: View {
                     .disabled(!store.canConfirmRepair)
                     .accessibilityIdentifier("repair.confirm")
             }
+            .controlSize(.large)
         }
         .statusPanel(tone: .attention, emphasized: true)
         .accessibilityElement(children: .contain)
     }
 
+    @ViewBuilder private func field(_ key: String, value: String) -> some View {
+        let label = Text(L10n.text(key)).fontWeight(.semibold)
+        let detail = Text(value).fixedSize(horizontal: false, vertical: true)
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 4) {
+                label
+                detail
+            }
+        } else {
+            GridRow {
+                label
+                detail
+            }
+        }
+    }
 }

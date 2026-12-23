@@ -39,7 +39,10 @@
 "checks" = "Vérifications indépendantes";
 "dashboard_changes_paused" = "L’état du VPN empêche de lancer les réparations qui modifient les paramètres réseau. Le diagnostic reste disponible.";
 "dashboard_check_count %lld" = "%lld vérifications";
+"dashboard_device_hint" = "Testez la connexion à un ordinateur ou à un serveur précis.";
+"dashboard_intro" = "Vérifiez l’accès au réseau local et à Internet sans modifier les réglages.";
 "dashboard_network_details" = "Détails du réseau";
+"dashboard_ready" = "Diagnostic réseau";
 "dashboard_technical_details" = "Détails techniques";
 "dashboard_vpn_disconnected" = "VPN déconnecté";
 "demo_notice" = "Mode aperçu · résultats simulés. Aucune modification du réseau.";
@@ -293,6 +296,7 @@
 "repair_routes_count" = "Routes tunnel recouvrant le réseau local : %lld";
 "repair_routes_recheck" = "Une route passant par un tunnel a été détectée. Examinez la proposition pour revérifier le VPN et les routes actuelles. Cette vérification ne modifie pas les réglages réseau.";
 "repair_short_interruption" = "Brève interruption de connexion";
+"repair_unverified" = "Amélioration non confirmée";
 "repair_verification" = "Capturer l’état actuel et répéter : %@";
 "repair_verified" = "Réparé. Une nouvelle vérification a confirmé l’amélioration.";
 "repair_verified_mock" = "Proposition uniquement : la vérification simulée a réussi. Aucune réparation effectuée. Relancez le diagnostic lorsqu’une réparation réelle sera intégrée.";

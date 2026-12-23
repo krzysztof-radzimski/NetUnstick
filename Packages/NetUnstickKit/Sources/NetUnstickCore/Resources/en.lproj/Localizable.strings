@@ -39,7 +39,10 @@
 "checks" = "Independent checks";
 "dashboard_changes_paused" = "Repairs that change network settings cannot be started because of VPN status. Diagnostics remain available.";
 "dashboard_check_count %lld" = "%lld checks";
+"dashboard_device_hint" = "Test the connection to a specific computer or server.";
+"dashboard_intro" = "Check access to your local network and the internet without changing any settings.";
 "dashboard_network_details" = "Network details";
+"dashboard_ready" = "Network diagnostics";
 "dashboard_technical_details" = "Technical details";
 "dashboard_vpn_disconnected" = "VPN disconnected";
 "demo_notice" = "Preview mode · simulated results. No network changes are made.";
@@ -62,7 +65,7 @@
 "device_unreachable" = "This Mac has no usable route to the device, or the device is not responding on this link.";
 "device_via_tunnel" = "Traffic to this device uses a tunnel interface.";
 "diagnosis_failed" = "Diagnostics could not be completed or saved.";
-"diagnosis_hint" = "Starts read-only network checks.";
+"diagnosis_hint" = "Diagnostics do not change network settings.";
 "diagnosis_running" = "Diagnostics in progress…";
 "export_failed" = "The report could not be saved";
 "export_failed_detail" = "Choose a writable location and try again from the preview.";
@@ -267,7 +270,7 @@
 "privacy_version_body" = "23 October 2026. Publisher: ITORG Krzysztof Radzimski. Privacy contact: kr@itorg.pl.";
 "privacy_version_title" = "Policy version";
 "problems" = "Problems";
-"repair_candidate" = "Repair candidate";
+"repair_candidate" = "Proposed repair";
 "repair_check_again" = "Run diagnostics again. Repair details are in Activity.";
 "repair_checking" = "Checking the network after repair";
 "repair_confirm" = "Confirm and run";
@@ -291,8 +294,9 @@
 "repair_retry" = "Repeat the check without system changes";
 "repair_route_impact" = "Local traffic returns to the physical interface. Connections using the former tunnel may be interrupted.";
 "repair_routes_count" = "Tunnel routes overlapping the local network: %lld";
-"repair_routes_recheck" = "A tunnel route was detected. Review the candidate to recheck VPN status and current routes. This check does not change network settings.";
+"repair_routes_recheck" = "A tunnel route was detected. Check the VPN status and routes again before reviewing a repair. This check does not change network settings.";
 "repair_short_interruption" = "A brief connection interruption";
+"repair_unverified" = "Improvement not confirmed";
 "repair_verification" = "Capture fresh state and repeat: %@";
 "repair_verified" = "Repaired. A fresh check confirmed the improvement.";
 "repair_verified_mock" = "Candidate only: the simulated check passed. No repair was performed. Run diagnosis again after a real repair is integrated.";
@@ -313,7 +317,7 @@
 "result_sharing_nologin" = "The network checks passed, but this Mac rejects guest logins and your account has no SMB password stored, so no computer can log in to its shared folders.";
 "result_timeout" = "The network check did not finish in time.";
 "result_vpn_unknown" = "VPN status prevents a clear result.";
-"review_candidate" = "Review candidate";
+"review_candidate" = "Review repair";
 "review_details" = "Review the operation details.";
 "run_diagnosis" = "Run diagnostics";
 "save_report" = "Save report…";

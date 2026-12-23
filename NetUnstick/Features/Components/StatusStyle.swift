@@ -6,14 +6,14 @@ private struct StatusHighContrastKey: EnvironmentKey {
 }
 
 extension EnvironmentValues {
-    /// Carries the app's live macOS contrast observation and the Debug appearance override.
+    /// Uwzględnia zmiany kontrastu w macOS oraz wymuszenie wyglądu w testach.
     var statusHighContrast: Bool {
         get { self[StatusHighContrastKey.self] }
         set { self[StatusHighContrastKey.self] = newValue }
     }
 }
 
-/// Color supplements the existing outcome text and symbol; it never determines a verdict.
+/// Kolor uzupełnia tekst i symbol wyniku.
 enum StatusTone {
     case accent, information, success, attention, failure, neutral
 
@@ -87,18 +87,19 @@ struct StatusIcon: View {
     }
 }
 
-/// Keeps text at the system's normal contrast and tints only the accompanying icon.
+/// Kolor dotyczy tylko ikony. Tekst zachowuje kontrast systemowy.
 struct StatusLabelStyle: LabelStyle {
     @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.statusHighContrast) private var highContrast
     var tone: StatusTone = .information
 
     func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
             configuration.icon
                 .foregroundStyle(highContrast || contrast == .increased ? Color.primary : tone.color)
                 .accessibilityHidden(true)
             configuration.title
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }
@@ -113,35 +114,85 @@ private struct StatusPanel: ViewModifier {
 
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        let accent = tone == .neutral ? Color.primary : tone.color
         content
             .padding(contentPadding ?? (emphasized ? 24 : 20))
             .frame(maxWidth: .infinity, alignment: .leading)
-            // An opaque system surface also respects Reduce Transparency, without a blur.
             .background {
                 shape.fill(Color(nsColor: .controlBackgroundColor))
-                    .overlay {
-                        shape.fill(LinearGradient(
-                            colors: [tone.color.opacity(tintOpacity), tone.color.opacity(0.025)],
-                            startPoint: .topLeading, endPoint: .bottomTrailing))
-                    }
+                    .overlay { shape.fill(accent.opacity(tintOpacity)) }
+                    .shadow(color: .black.opacity(highContrast ? 0 : 0.045), radius: 5, y: 2)
             }
             .overlay {
-                shape.strokeBorder(highContrast ? Color.primary : tone.color.opacity(emphasized ? 0.30 : 0.18),
+                shape.strokeBorder(highContrast ? Color.primary : accent.opacity(tone == .neutral ? 0.105 : 0.28),
                                    lineWidth: highContrast ? 2 : 1)
                     .allowsHitTesting(false)
             }
     }
 
     private var tintOpacity: Double {
-        if highContrast { return 0.035 }
-        return colorScheme == .dark ? 0.16 : 0.08
+        if highContrast { return 0 }
+        if tone == .neutral { return colorScheme == .dark ? 0.035 : 0 }
+        return colorScheme == .dark ? 0.1 : 0.045
     }
 
     private var highContrast: Bool { contrastOverride || contrast == .increased }
 }
 
 extension View {
-    func statusPanel(tone: StatusTone = .information, emphasized: Bool = false, contentPadding: CGFloat? = nil) -> some View {
+    func statusPanel(tone: StatusTone = .neutral, emphasized: Bool = false, contentPadding: CGFloat? = nil) -> some View {
         modifier(StatusPanel(tone: tone, emphasized: emphasized, contentPadding: contentPadding))
+    }
+}
+
+/// Na szerokim ekranie ogranicza długość wierszy tekstu, w małym oknie oddaje miejsce treści.
+struct NetworkPage<Content: View>: View {
+    @ViewBuilder let content: (CGFloat) -> Content
+
+    var body: some View {
+        GeometryReader { proxy in
+            let margin: CGFloat = proxy.size.width < 700 ? 20 : 32
+            let width = min(1160, max(0, proxy.size.width - 2 * margin))
+            ScrollView {
+                content(width)
+                    .frame(width: width, alignment: .leading)
+                    .padding(.top, 20)
+                    .padding(.bottom, 32)
+                    .frame(maxWidth: .infinity)
+            }
+        }
+        .background(Color(nsColor: .windowBackgroundColor))
+    }
+}
+
+struct OutcomeLabel: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    let title: String
+    let outcome: String
+    let symbol: String
+    let tone: StatusTone
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                Text(title).fontWeight(.medium)
+                Spacer(minLength: 8)
+                verdict
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                Text(title).fontWeight(.medium)
+                verdict
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var verdict: some View {
+        Label(outcome, systemImage: symbol)
+            .labelStyle(StatusLabelStyle(tone: tone))
+            .font(typeSize.isAccessibilitySize ? .system(size: 18, weight: .medium) : .callout.weight(.medium))
+            .padding(.horizontal, 10)
+            .padding(.vertical, 4)
+            .background(tone.color.opacity(0.1), in: Capsule())
     }
 }

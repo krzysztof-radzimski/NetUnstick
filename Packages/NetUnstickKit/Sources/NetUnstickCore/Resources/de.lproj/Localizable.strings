@@ -39,7 +39,10 @@
 "checks" = "Einzelprüfungen";
 "dashboard_changes_paused" = "Wegen des VPN-Status können Reparaturen, die Netzwerkeinstellungen ändern, nicht gestartet werden. Die Diagnose bleibt verfügbar.";
 "dashboard_check_count %lld" = "%lld Prüfungen";
+"dashboard_device_hint" = "Teste die Verbindung zu einem bestimmten Computer oder Server.";
+"dashboard_intro" = "Prüfe den Zugang zum lokalen Netzwerk und zum Internet, ohne Einstellungen zu ändern.";
 "dashboard_network_details" = "Netzwerkdetails";
+"dashboard_ready" = "Netzwerkdiagnose";
 "dashboard_technical_details" = "Technische Details";
 "dashboard_vpn_disconnected" = "VPN getrennt";
 "demo_notice" = "Vorschau · simulierte Ergebnisse. Das Netzwerk wird nicht verändert.";
@@ -293,6 +296,7 @@
 "repair_routes_count" = "Tunnelrouten, die das lokale Netzwerk überlappen: %lld";
 "repair_routes_recheck" = "Eine Tunnelroute wurde erkannt. Prüfen Sie den Vorschlag, um VPN-Status und aktuelle Routen erneut zu kontrollieren. Diese Prüfung ändert keine Netzwerkeinstellungen.";
 "repair_short_interruption" = "Kurze Verbindungsunterbrechung";
+"repair_unverified" = "Besserung nicht bestätigt";
 "repair_verification" = "Aktuellen Zustand erfassen und wiederholen: %@";
 "repair_verified" = "Repariert. Eine erneute Prüfung hat die Verbesserung bestätigt.";
 "repair_verified_mock" = "Nur Vorschlag: Die simulierte Prüfung war erfolgreich. Es wurde keine Reparatur durchgeführt. Starten Sie die Diagnose erneut, sobald eine echte Reparatur integriert ist.";

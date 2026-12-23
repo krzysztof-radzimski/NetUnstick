@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import NetUnstickCore
 
@@ -9,6 +10,22 @@ import NetUnstickCore
         return false
         #endif
     }
+    #if DEBUG
+    private static var usesMockScenario: Bool {
+        ProcessInfo.processInfo.arguments.contains { $0.hasPrefix("--scenario=") }
+    }
+    #endif
+
+    static var reportPasteboard: NSPasteboard {
+        #if DEBUG
+        // Test z danymi symulowanymi nie zastępuje zawartości schowka użytkownika.
+        if usesMockScenario, let name = ProcessInfo.processInfo.environment["NETUNSTICK_TEST_PASTEBOARD"] {
+            return NSPasteboard(name: .init(name))
+        }
+        #endif
+        return .general
+    }
+
     static func makeStore() -> PresentationStore {
         #if DEBUG
         if let scenario = ProcessInfo.processInfo.arguments.first(where: { $0.hasPrefix("--integration-scenario=") })?
@@ -16,7 +33,7 @@ import NetUnstickCore
            let environment = try? IntegrationFixture.make(scenario: scenario) {
             return PresentationStore(service: environment)
         }
-        if ProcessInfo.processInfo.arguments.contains(where: { $0.hasPrefix("--scenario=") }) {
+        if usesMockScenario {
             return PresentationStore(service: MockPresentationService.fromLaunchArguments())
         }
         #endif
