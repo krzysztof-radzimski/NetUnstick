@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Skærmdeling · 5900";
 "device_tab" = "Enhedstest";
 "device_test" = "Forbindelse til en enhed";
-"device_test_hint" = "Test af TCP-forbindelse uden ændringer. Navn og port bliver i vinduet; historikken gemmer kun resultat og grænsefladetype.";
+"device_test_hint" = "Indtast enhedens navn eller adresse, og vælg en tjeneste. Testen kontrollerer TCP-forbindelsen. Navnet og porten forbliver i dette vindue.";
 "device_test_run" = "Test forbindelse";
 "device_test_running" = "Tester forbindelsen til enheden…";
 "device_timedOut" = "Intet svar i tide. Pakker kan blokeres, eller svaret kan bruge en anden rute.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Denne Mac har ingen brugbar rute til enheden, eller den svarer ikke på forbindelsen.";
 "device_via_tunnel" = "Trafik til denne enhed bruger en tunnel.";
 "diagnosis_failed" = "Diagnostik kunne ikke fuldføres eller gemmes.";
-"diagnosis_hint" = "Starter netværkskontrol uden ændringer.";
+"diagnosis_hint" = "Diagnosen ændrer ikke netværksindstillingerne.";
 "diagnosis_running" = "Diagnostik i gang…";
 "export_failed" = "Rapporten kunne ikke gemmes";
 "export_failed_detail" = "Vælg en placering med skriveadgang, og prøv igen fra visningen.";
@@ -270,11 +270,11 @@
 "privacy_version_body" = "23. oktober 2026. Udgiver: ITORG Krzysztof Radzimski. Kontakt om privatliv: kr@itorg.pl.";
 "privacy_version_title" = "Politikkens version";
 "problems" = "Problemer";
-"repair_candidate" = "Mulig reparation";
+"repair_candidate" = "Foreslået reparation";
 "repair_check_again" = "Kør diagnostik igen. Reparationsdetaljer findes i Aktivitet.";
 "repair_checking" = "Kontrollerer netværket efter reparation";
 "repair_confirm" = "Bekræft og kør";
-"repair_confirm_generic" = "Appen kontrollerer igen VPN og reparationsbetingelserne, udfører den valgte handling og gentager kontrollen.";
+"repair_confirm_generic" = "Når du bekræfter, kontrollerer appen VPN-status og betingelserne for reparationen igen. Derefter udfører den den valgte handling og gentager kontrollen.";
 "repair_confirm_routes" = "Appen kontrollerer igen VPN-afbrydelsen og netop disse ruter, fjerner hver rute separat og bekræfter derefter lokal routing.";
 "repair_failed_mock" = "Simuleret reparation mislykkedes. Ingen ændringer.";
 "repair_followup_cancelled" = "Det valgte problem er repareret, men den fulde efterkontrol blev annulleret.";
@@ -294,7 +294,7 @@
 "repair_retry" = "Gentag kontrollen uden systemændringer";
 "repair_route_impact" = "Lokal trafik vender tilbage til den fysiske grænseflade. Forbindelser gennem den tidligere tunnel kan blive afbrudt.";
 "repair_routes_count" = "Tunnelruter, der overlapper det lokale netværk: %lld";
-"repair_routes_recheck" = "En tunnelrute blev registreret. Gennemgå forslaget for at kontrollere VPN-status og aktuelle ruter igen. Kontrollen ændrer ikke netværksindstillingerne.";
+"repair_routes_recheck" = "Der blev fundet en rute gennem en tunnel. Kontrollér VPN-status og ruter igen for at se, om en reparation er mulig. Kontrollen ændrer ikke netværksindstillingerne.";
 "repair_short_interruption" = "En kort forbindelsesafbrydelse";
 "repair_unverified" = "Forbedring ikke bekræftet";
 "repair_verification" = "Hent en ny status og gentag: %@";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "Netværkskontrollerne lykkedes, men denne Mac afviser gæster, og kontoen mangler SMB-adgangskode. Ingen computer kan logge ind på de delte mapper.";
 "result_timeout" = "Netværkskontrollen blev ikke færdig i tide.";
 "result_vpn_unknown" = "VPN-status forhindrer et entydigt resultat.";
-"review_candidate" = "Gennemgå forslag";
+"review_candidate" = "Gennemgå reparation";
 "review_details" = "Se handlingens detaljer.";
 "run_diagnosis" = "Kør diagnostik";
 "save_report" = "Gem rapport…";

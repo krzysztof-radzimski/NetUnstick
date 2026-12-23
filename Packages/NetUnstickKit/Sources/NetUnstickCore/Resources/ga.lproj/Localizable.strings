@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Comhroinnt Scáileáin · 5900";
 "device_tab" = "Tástáil gléis";
 "device_test" = "Ceangal le gléas";
-"device_test_hint" = "Tástáil TCP gan socruithe a athrú. Fanann an t-ainm agus an port san fhuinneog; ní shábháiltear ach an toradh agus cineál an chomhéadain.";
+"device_test_hint" = "Cuir isteach ainm nó seoladh an ghléis agus roghnaigh seirbhís. Seiceálann an tástáil an nasc TCP. Fanann an t-ainm agus an port san fhuinneog seo amháin.";
 "device_test_run" = "Tástáil an ceangal";
 "device_test_running" = "An nasc leis an ngléas á thástáil…";
 "device_timedOut" = "Níor tháinig freagra in am. D’fhéadfadh paicéid a bheith bactha nó freagraí ag úsáid ród eile.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Níl ród inúsáidte ag an Mac seo chuig an ngléas, nó níl an gléas ag freagairt ar an nasc seo.";
 "device_via_tunnel" = "Úsáideann trácht chuig an ngléas seo comhéadan tolláin.";
 "diagnosis_failed" = "Níorbh fhéidir diagnóisic a chríochnú nó a shábháil.";
-"diagnosis_hint" = "Tosaíonn seiceálacha líonra gan athruithe.";
+"diagnosis_hint" = "Ní athraíonn an diagnóis socruithe an líonra.";
 "diagnosis_running" = "Diagnóisic ar siúl…";
 "export_failed" = "Níorbh fhéidir an tuairisc a shábháil";
 "export_failed_detail" = "Roghnaigh suíomh inscríofa agus bain triail eile as ón réamhamharc.";
@@ -274,7 +274,7 @@
 "repair_check_again" = "Rith diagnóisic arís. Tá sonraí an deisiúcháin sa Ghníomhaíocht.";
 "repair_checking" = "An líonra á sheiceáil tar éis deisiúcháin";
 "repair_confirm" = "Deimhnigh agus rith";
-"repair_confirm_generic" = "Athsheiceálann an aip VPN agus coinníollacha an deisiúcháin, déanann sí an gníomh roghnaithe, ansin athdhéanann sí an seiceáil.";
+"repair_confirm_generic" = "Tar éis duit an gníomh a dheimhniú, seiceálfaidh an aip stádas an VPN agus na coinníollacha don deisiúchán arís. Ansin déanfaidh sí an gníomh roghnaithe agus an tseiceáil arís.";
 "repair_confirm_routes" = "Athsheiceálann an aip dínascadh VPN agus na ródanna beachta seo, baineann sí gach ród ar leith, ansin fíoraíonn sí ródú áitiúil.";
 "repair_failed_mock" = "Theip ar an deisiúchán ionsamhlaithe. Níor athraíodh socruithe.";
 "repair_followup_cancelled" = "Deisíodh an fhadhb roghnaithe, ach cealaíodh an diagnóisic iomlán ina dhiaidh.";
@@ -294,11 +294,11 @@
 "repair_retry" = "Athdhéan an seiceáil gan athruithe córais";
 "repair_route_impact" = "Fillfidh trácht áitiúil ar an gcomhéadan fisiciúil. D’fhéadfaí cur isteach ar cheangail a úsáideann an sean-tollán.";
 "repair_routes_count" = "Ródanna tolláin a fhorluíonn an líonra áitiúil: %lld";
-"repair_routes_recheck" = "Braitheadh bealach trí thollán. Athbhreithnigh an moladh chun stádas VPN agus na bealaí reatha a sheiceáil arís. Ní athraíonn an tseiceáil seo socruithe líonra.";
+"repair_routes_recheck" = "Braitheadh bealach trí thollán. Seiceáil stádas an VPN agus na bealaí arís le fáil amach an féidir an fhadhb a dheisiú. Ní athraíonn an tseiceáil seo socruithe an líonra.";
 "repair_short_interruption" = "Cur isteach gairid ar an gceangal";
 "repair_unverified" = "Níor deimhníodh feabhas";
 "repair_verification" = "Gabh staid nua agus athdhéan: %@";
-"repair_verified" = "Deisithe. Dheimhnigh seiceáil nua an feabhas.";
+"repair_verified" = "Deisithe. Dheimhnigh an athsheiceáil go raibh feabhas ann.";
 "repair_verified_mock" = "Moladh amháin: d’éirigh leis an seiceáil ionsamhlaithe. Ní dhearnadh deisiúchán. Rith diagnóisic arís nuair a bheidh fíordheisiúchán curtha i bhfeidhm.";
 "repair_waiting_helper" = "Tá an deisiúchán ag fanacht leis an gclár cúnta.";
 "report_copied" = "Cóipeáilte";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "D’éirigh leis na seiceálacha líonra, ach diúltaíonn an Mac d’aíonna agus níl pasfhocal SMB don chuntas. Ní féidir le ríomhaire ar bith logáil isteach sna fillteáin chomhroinnte.";
 "result_timeout" = "Níor chríochnaigh an seiceáil líonra in am.";
 "result_vpn_unknown" = "Cuireann stádas VPN cosc ar thoradh soiléir.";
-"review_candidate" = "Athbhreithnigh an moladh";
+"review_candidate" = "Athbhreithnigh an deisiúchán";
 "review_details" = "Léigh sonraí na hoibríochta.";
 "run_diagnosis" = "Rith diagnóisic";
 "save_report" = "Sábháil tuairisc…";

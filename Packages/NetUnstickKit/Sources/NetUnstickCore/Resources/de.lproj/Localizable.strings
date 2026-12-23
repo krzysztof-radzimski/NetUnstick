@@ -39,8 +39,8 @@
 "checks" = "Einzelprüfungen";
 "dashboard_changes_paused" = "Wegen des VPN-Status können Reparaturen, die Netzwerkeinstellungen ändern, nicht gestartet werden. Die Diagnose bleibt verfügbar.";
 "dashboard_check_count %lld" = "%lld Prüfungen";
-"dashboard_device_hint" = "Teste die Verbindung zu einem bestimmten Computer oder Server.";
-"dashboard_intro" = "Prüfe den Zugang zum lokalen Netzwerk und zum Internet, ohne Einstellungen zu ändern.";
+"dashboard_device_hint" = "Testen Sie die Verbindung zu einem bestimmten Computer oder Server.";
+"dashboard_intro" = "Prüfen Sie den Zugriff auf das lokale Netzwerk und das Internet, ohne Einstellungen zu ändern.";
 "dashboard_network_details" = "Netzwerkdetails";
 "dashboard_ready" = "Netzwerkdiagnose";
 "dashboard_technical_details" = "Technische Details";
@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Bildschirmfreigabe · 5900";
 "device_tab" = "Gerätetest";
 "device_test" = "Verbindung zu einem Gerät testen";
-"device_test_hint" = "Schreibgeschützte TCP-Verbindung zu einem Namen oder einer Adresse im Netzwerk. Name und Port bleiben hier; das Protokoll speichert nur Ergebnis und Schnittstellentyp.";
+"device_test_hint" = "Geben Sie den Namen oder die Adresse des Geräts ein und wählen Sie einen Dienst. Der Test prüft die TCP-Verbindung. Name und Port bleiben in diesem Fenster.";
 "device_test_run" = "Verbindung testen";
 "device_test_running" = "Verbindung zum Gerät wird getestet…";
 "device_timedOut" = "Keine rechtzeitige Antwort. Pakete werden möglicherweise blockiert oder die Antwort nutzt eine andere Route.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Dieser Mac hat keine nutzbare Route zum Gerät oder das Gerät antwortet nicht über diese Verbindung.";
 "device_via_tunnel" = "Der Datenverkehr zu diesem Gerät nutzt eine Tunnelschnittstelle.";
 "diagnosis_failed" = "Die Diagnose konnte nicht abgeschlossen oder gespeichert werden.";
-"diagnosis_hint" = "Startet schreibgeschützte Netzwerkprüfungen.";
+"diagnosis_hint" = "Die Diagnose ändert keine Netzwerkeinstellungen.";
 "diagnosis_running" = "Diagnose läuft …";
 "export_failed" = "Bericht konnte nicht gesichert werden";
 "export_failed_detail" = "Wählen Sie einen beschreibbaren Speicherort und versuchen Sie es erneut über die Vorschau.";
@@ -274,7 +274,7 @@
 "repair_check_again" = "Starten Sie die Diagnose erneut. Reparaturdetails finden Sie unter Aktivität.";
 "repair_checking" = "Netzwerk wird nach der Reparatur geprüft";
 "repair_confirm" = "Bestätigen und ausführen";
-"repair_confirm_generic" = "Die App prüft VPN und Reparaturbedingungen erneut, führt die gewählte Aktion aus und wiederholt die Prüfung.";
+"repair_confirm_generic" = "Nach Ihrer Bestätigung prüft die App erneut den VPN-Status und die Voraussetzungen für die Reparatur. Dann führt sie die gewählte Aktion aus und wiederholt die Prüfung.";
 "repair_confirm_routes" = "Die App prüft erneut die VPN-Trennung und genau diese Routen, entfernt jede Route einzeln und überprüft danach das lokale Routing.";
 "repair_failed_mock" = "Die simulierte Reparatur ist fehlgeschlagen. Keine Einstellungen wurden geändert.";
 "repair_followup_cancelled" = "Das Zielproblem wurde repariert, aber die vollständige Nachdiagnose wurde abgebrochen.";
@@ -294,11 +294,11 @@
 "repair_retry" = "Prüfung ohne Systemänderungen wiederholen";
 "repair_route_impact" = "Lokaler Datenverkehr nutzt wieder die physische Schnittstelle. Verbindungen über den bisherigen Tunnel können unterbrochen werden.";
 "repair_routes_count" = "Tunnelrouten, die das lokale Netzwerk überlappen: %lld";
-"repair_routes_recheck" = "Eine Tunnelroute wurde erkannt. Prüfen Sie den Vorschlag, um VPN-Status und aktuelle Routen erneut zu kontrollieren. Diese Prüfung ändert keine Netzwerkeinstellungen.";
+"repair_routes_recheck" = "Eine Route führt durch einen Tunnel. Prüfen Sie den VPN-Status und die Routen erneut, um festzustellen, ob eine Reparatur möglich ist. Die Prüfung ändert keine Netzwerkeinstellungen.";
 "repair_short_interruption" = "Kurze Verbindungsunterbrechung";
-"repair_unverified" = "Besserung nicht bestätigt";
+"repair_unverified" = "Verbesserung nicht bestätigt";
 "repair_verification" = "Aktuellen Zustand erfassen und wiederholen: %@";
-"repair_verified" = "Repariert. Eine erneute Prüfung hat die Verbesserung bestätigt.";
+"repair_verified" = "Reparatur erfolgreich. Eine erneute Prüfung hat die Verbesserung bestätigt.";
 "repair_verified_mock" = "Nur Vorschlag: Die simulierte Prüfung war erfolgreich. Es wurde keine Reparatur durchgeführt. Starten Sie die Diagnose erneut, sobald eine echte Reparatur integriert ist.";
 "repair_waiting_helper" = "Die Reparatur wartet auf die Bereitschaft des Hilfsdienstes.";
 "report_copied" = "Kopiert";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "Die Netzwerkprüfungen waren erfolgreich, aber dieser Mac verweigert Gastanmeldungen und für Ihr Konto ist kein SMB-Passwort gespeichert. Kein Computer kann sich an seinen geteilten Ordnern anmelden.";
 "result_timeout" = "Die Netzwerkprüfung wurde nicht rechtzeitig abgeschlossen.";
 "result_vpn_unknown" = "Der VPN-Status verhindert ein eindeutiges Ergebnis.";
-"review_candidate" = "Vorschlag prüfen";
+"review_candidate" = "Reparatur prüfen";
 "review_details" = "Prüfen Sie die Details des Vorgangs.";
 "run_diagnosis" = "Diagnose starten";
 "save_report" = "Bericht sichern …";

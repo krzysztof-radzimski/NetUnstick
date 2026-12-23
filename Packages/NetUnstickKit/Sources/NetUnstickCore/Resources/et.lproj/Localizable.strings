@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Ekraani jagamine · 5900";
 "device_tab" = "Seadme test";
 "device_test" = "Ühendus seadmega";
-"device_test_hint" = "TCP-ühenduse test ei muuda seadeid. Nimi ja port jäävad aknasse; ajalukku salvestatakse tulemus ja liidese tüüp.";
+"device_test_hint" = "Sisesta seadme nimi või aadress ja vali teenus. Test kontrollib TCP-ühendust. Nimi ja port jäävad ainult sellesse aknasse.";
 "device_test_run" = "Kontrolli ühendust";
 "device_test_running" = "Seadme ühenduse testimine…";
 "device_timedOut" = "Vastus ei saabunud õigel ajal. Paketid võivad olla blokeeritud või vastus liikuda teise marsruudiga.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Sellel Macil pole kasutatavat marsruuti seadmeni või seade ei vasta sellel ühendusel.";
 "device_via_tunnel" = "Liiklus selle seadmeni kasutab tunneliliidest.";
 "diagnosis_failed" = "Diagnostikat ei saanud lõpetada või salvestada.";
-"diagnosis_hint" = "Käivitab võrgu kontrollid ilma muudatusteta.";
+"diagnosis_hint" = "Diagnostika ei muuda võrguseadeid.";
 "diagnosis_running" = "Diagnostika käib…";
 "export_failed" = "Aruannet ei saanud salvestada";
 "export_failed_detail" = "Vali kirjutatav asukoht ja proovi eelvaatest uuesti.";
@@ -270,11 +270,11 @@
 "privacy_version_body" = "23. oktoober 2026. Väljaandja: ITORG Krzysztof Radzimski. Privaatsusküsimuste kontakt: kr@itorg.pl.";
 "privacy_version_title" = "Põhimõtete versioon";
 "problems" = "Probleemid";
-"repair_candidate" = "Parandusettepanek";
+"repair_candidate" = "Soovitatud parandus";
 "repair_check_again" = "Käivita diagnostika uuesti. Paranduse üksikasjad on tegevustes.";
 "repair_checking" = "Võrgu kontroll pärast parandust";
 "repair_confirm" = "Kinnita ja käivita";
-"repair_confirm_generic" = "Rakendus kontrollib uuesti VPN-i ja paranduse tingimusi, teeb valitud toimingu ning kordab kontrolli.";
+"repair_confirm_generic" = "Pärast kinnitamist kontrollib rakendus uuesti VPN-i olekut ja paranduse eeltingimusi. Seejärel teeb rakendus valitud toimingu ja kordab kontrolli.";
 "repair_confirm_routes" = "Rakendus kontrollib uuesti VPN-i katkestust ja täpselt neid marsruute, eemaldab igaühe eraldi ning kontrollib kohalikku marsruutimist.";
 "repair_failed_mock" = "Simuleeritud parandus ebaõnnestus. Seadeid ei muudetud.";
 "repair_followup_cancelled" = "Valitud probleem parandati, kuid täielik järelkontroll tühistati.";
@@ -294,11 +294,11 @@
 "repair_retry" = "Korda kontrolli süsteemi muutmata";
 "repair_route_impact" = "Kohalik liiklus naaseb füüsilisele liidesele. Endist tunnelit kasutavad ühendused võivad katkeda.";
 "repair_routes_count" = "Kohaliku võrguga kattuvad tunnelimarsruudid: %lld";
-"repair_routes_recheck" = "Tuvastati tunnelimarsruut. Vaadake ettepanek üle, et kontrollida uuesti VPN-i olekut ja praeguseid marsruute. Kontroll ei muuda võrguseadeid.";
+"repair_routes_recheck" = "Leiti läbi tunneli kulgev marsruut. Kontrolli VPN-i olekut ja marsruute uuesti, et näha, kas parandus on võimalik. Kontroll ei muuda võrguseadeid.";
 "repair_short_interruption" = "Ühenduse lühike katkestus";
 "repair_unverified" = "Paranemist ei kinnitatud";
 "repair_verification" = "Kogu värske olek ja korda: %@";
-"repair_verified" = "Parandatud. Värske kontroll kinnitas paranemist.";
+"repair_verified" = "Parandatud. Korduskontroll kinnitas paranemist.";
 "repair_verified_mock" = "Ainult ettepanek: simuleeritud kontroll õnnestus. Parandust ei tehtud. Pärast tegeliku paranduse lisamist käivita diagnostika uuesti.";
 "repair_waiting_helper" = "Parandus ootab abiprogrammi valmisolekut.";
 "report_copied" = "Kopeeritud";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "Võrgu kontrollid õnnestusid, kuid see Mac keeldub külalistest ja kontol pole SMB-parooli. Ükski arvuti ei saa jagatud kaustadesse sisse logida.";
 "result_timeout" = "Võrgu kontroll ei lõppenud õigel ajal.";
 "result_vpn_unknown" = "VPN-i olek takistab selget tulemust.";
-"review_candidate" = "Vaata ettepanekut";
+"review_candidate" = "Vaata parandus üle";
 "review_details" = "Vaata toimingu üksikasju.";
 "run_diagnosis" = "Käivita diagnostika";
 "save_report" = "Salvesta aruanne…";

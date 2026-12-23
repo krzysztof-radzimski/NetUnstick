@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Screen Sharing · 5900";
 "device_tab" = "Device test";
 "device_test" = "Connection test to a device";
-"device_test_hint" = "Read-only TCP connect to a name or address on your network. The name and port stay here; the activity log keeps only the outcome and interface type.";
+"device_test_hint" = "Enter the device name or address and choose a service. The test checks the TCP connection. The name and port stay in this window.";
 "device_test_run" = "Test connection";
 "device_test_running" = "Testing the device connection…";
 "device_timedOut" = "No response arrived in time. Packets may be blocked or the response may use another route.";
@@ -274,7 +274,7 @@
 "repair_check_again" = "Run diagnostics again. Repair details are in Activity.";
 "repair_checking" = "Checking the network after repair";
 "repair_confirm" = "Confirm and run";
-"repair_confirm_generic" = "The app rechecks VPN and repair conditions, performs the selected action, then repeats the check.";
+"repair_confirm_generic" = "After you confirm, the app checks the VPN status and repair requirements again. It then performs the selected action and repeats the check.";
 "repair_confirm_routes" = "The app rechecks VPN disconnection and these exact routes, removes each route separately, then verifies local routing.";
 "repair_failed_mock" = "Simulated repair failed. No settings were changed.";
 "repair_followup_cancelled" = "The target issue was repaired, but the full follow-up diagnosis was cancelled.";
@@ -294,7 +294,7 @@
 "repair_retry" = "Repeat the check without system changes";
 "repair_route_impact" = "Local traffic returns to the physical interface. Connections using the former tunnel may be interrupted.";
 "repair_routes_count" = "Tunnel routes overlapping the local network: %lld";
-"repair_routes_recheck" = "A tunnel route was detected. Check the VPN status and routes again before reviewing a repair. This check does not change network settings.";
+"repair_routes_recheck" = "A route through a tunnel was detected. Check the VPN status and routes again to see if a repair is possible. This check does not change network settings.";
 "repair_short_interruption" = "A brief connection interruption";
 "repair_unverified" = "Improvement not confirmed";
 "repair_verification" = "Capture fresh state and repeat: %@";

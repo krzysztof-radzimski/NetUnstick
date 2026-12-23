@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Compartir pantalla · 5900";
 "device_tab" = "Prueba de dispositivo";
 "device_test" = "Probar conexión con un dispositivo";
-"device_test_hint" = "Conexión TCP sin cambios a un nombre o dirección de su red. El nombre y el puerto se quedan aquí; el registro solo guarda el resultado y el tipo de interfaz.";
+"device_test_hint" = "Introduce el nombre o la dirección del dispositivo y elige un servicio. Se comprobará la conexión TCP. El nombre y el puerto quedan solo en esta ventana.";
 "device_test_run" = "Probar conexión";
 "device_test_running" = "Probando la conexión con el dispositivo…";
 "device_timedOut" = "No llegó una respuesta a tiempo. Los paquetes pueden estar bloqueados o la respuesta puede usar otra ruta.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Este Mac no tiene una ruta válida al dispositivo o este no responde en este enlace.";
 "device_via_tunnel" = "El tráfico a este dispositivo usa una interfaz de túnel.";
 "diagnosis_failed" = "No se pudo completar o guardar el diagnóstico.";
-"diagnosis_hint" = "Inicia comprobaciones de red sin modificarla.";
+"diagnosis_hint" = "El diagnóstico no cambia los ajustes de red.";
 "diagnosis_running" = "Diagnóstico en curso…";
 "export_failed" = "No se pudo guardar el informe";
 "export_failed_detail" = "Elija una ubicación con permiso de escritura y reinténtelo desde la vista previa.";
@@ -274,7 +274,7 @@
 "repair_check_again" = "Repita el diagnóstico. Los detalles de la reparación están en Actividad.";
 "repair_checking" = "Comprobando la red tras la reparación";
 "repair_confirm" = "Confirmar y ejecutar";
-"repair_confirm_generic" = "La app comprueba la VPN y las condiciones de reparación, ejecuta la acción elegida y repite la comprobación.";
+"repair_confirm_generic" = "Tras la confirmación, la app volverá a comprobar el estado de la VPN y los requisitos de la reparación. Después ejecutará la acción elegida y repetirá la comprobación.";
 "repair_confirm_routes" = "La app comprueba de nuevo la desconexión de la VPN y estas rutas exactas, elimina cada una por separado y verifica las rutas locales.";
 "repair_failed_mock" = "La reparación simulada falló. No se modificó ningún ajuste.";
 "repair_followup_cancelled" = "Se reparó el problema concreto, pero se canceló el diagnóstico completo posterior.";
@@ -294,11 +294,11 @@
 "repair_retry" = "Repetir la comprobación sin cambios del sistema";
 "repair_route_impact" = "El tráfico local vuelve a la interfaz física. Las conexiones que usaban el túnel anterior pueden interrumpirse.";
 "repair_routes_count" = "Rutas de túnel que se solapan con la red local: %lld";
-"repair_routes_recheck" = "Se detectó una ruta por un túnel. Revise la propuesta para volver a comprobar el estado de la VPN y las rutas actuales. Esta comprobación no cambia la configuración de red.";
+"repair_routes_recheck" = "Se detectó una ruta a través de un túnel. Vuelve a comprobar el estado de la VPN y las rutas para ver si es posible realizar una reparación. Esta comprobación no cambia los ajustes de red.";
 "repair_short_interruption" = "Breve interrupción de la conexión";
 "repair_unverified" = "No se ha confirmado la mejora";
 "repair_verification" = "Capturar estado actual y repetir: %@";
-"repair_verified" = "Reparado. Una nueva comprobación confirmó la mejora.";
+"repair_verified" = "Problema resuelto. Una nueva comprobación confirmó la mejora.";
 "repair_verified_mock" = "Solo una propuesta: la comprobación simulada fue satisfactoria. No se realizó ninguna reparación. Repita el diagnóstico cuando se integre una reparación real.";
 "repair_waiting_helper" = "La reparación espera a que el servicio auxiliar esté listo.";
 "report_copied" = "Copiado";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "Las comprobaciones de red fueron satisfactorias, pero este Mac rechaza accesos de invitados y su cuenta no tiene una contraseña SMB guardada. Ningún ordenador puede iniciar sesión en sus carpetas compartidas.";
 "result_timeout" = "La comprobación de red no finalizó a tiempo.";
 "result_vpn_unknown" = "El estado de la VPN impide un resultado claro.";
-"review_candidate" = "Revisar propuesta";
+"review_candidate" = "Revisar reparación";
 "review_details" = "Revise los detalles de la operación.";
 "run_diagnosis" = "Iniciar diagnóstico";
 "save_report" = "Guardar informe…";

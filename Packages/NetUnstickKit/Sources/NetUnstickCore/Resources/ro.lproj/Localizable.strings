@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Partajare ecran · 5900";
 "device_tab" = "Test dispozitiv";
 "device_test" = "Testarea conexiunii cu un dispozitiv";
-"device_test_hint" = "Conexiune TCP doar pentru verificare la un nume sau o adresă din rețea. Numele și portul rămân aici; istoricul păstrează doar rezultatul și tipul interfeței.";
+"device_test_hint" = "Introduceți numele sau adresa dispozitivului și alegeți un serviciu. Testul verifică conexiunea TCP. Numele și portul rămân doar în această fereastră.";
 "device_test_run" = "Testează conexiunea";
 "device_test_running" = "Se testează conexiunea cu dispozitivul…";
 "device_timedOut" = "Nu a sosit un răspuns la timp. Pachetele pot fi blocate sau răspunsul poate folosi altă rută.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Acest Mac nu are o rută utilizabilă către dispozitiv sau dispozitivul nu răspunde pe această legătură.";
 "device_via_tunnel" = "Traficul către acest dispozitiv folosește o interfață de tunel.";
 "diagnosis_failed" = "Diagnosticarea nu a putut fi finalizată sau salvată.";
-"diagnosis_hint" = "Pornește verificări ale rețelei fără modificări.";
+"diagnosis_hint" = "Diagnosticarea nu modifică setările de rețea.";
 "diagnosis_running" = "Diagnosticare în curs…";
 "export_failed" = "Raportul nu a putut fi salvat";
 "export_failed_detail" = "Alegeți o locație cu drept de scriere și reîncercați din previzualizare.";
@@ -274,7 +274,7 @@
 "repair_check_again" = "Rulați din nou diagnosticarea. Detaliile reparației sunt în Activitate.";
 "repair_checking" = "Verificarea rețelei după reparație";
 "repair_confirm" = "Confirmă și execută";
-"repair_confirm_generic" = "Aplicația reverifică VPN și condițiile reparației, execută acțiunea selectată, apoi repetă verificarea.";
+"repair_confirm_generic" = "După confirmare, aplicația verifică din nou starea conexiunii VPN și condițiile necesare pentru reparație. Apoi execută acțiunea aleasă și repetă verificarea.";
 "repair_confirm_routes" = "Aplicația reverifică deconectarea VPN și exact aceste rute, elimină fiecare rută separat, apoi verifică rutarea locală.";
 "repair_failed_mock" = "Reparația simulată a eșuat. Nu s-au modificat configurări.";
 "repair_followup_cancelled" = "Problema vizată a fost reparată, dar diagnosticarea completă ulterioară a fost anulată.";
@@ -294,11 +294,11 @@
 "repair_retry" = "Repetarea verificării fără modificări de sistem";
 "repair_route_impact" = "Traficul local revine la interfața fizică. Conexiunile prin vechiul tunel pot fi întrerupte.";
 "repair_routes_count" = "Rute de tunel suprapuse cu rețeaua locală: %lld";
-"repair_routes_recheck" = "A fost detectată o rută printr-un tunel. Examinați propunerea pentru a verifica din nou starea VPN și rutele actuale. Verificarea nu modifică setările de rețea.";
+"repair_routes_recheck" = "A fost detectată o rută printr-un tunel. Verificați din nou starea conexiunii VPN și rutele pentru a afla dacă reparația este posibilă. Verificarea nu modifică setările de rețea.";
 "repair_short_interruption" = "O scurtă întrerupere a conexiunii";
 "repair_unverified" = "Îmbunătățirea nu a fost confirmată";
 "repair_verification" = "Capturează starea nouă și repetă: %@";
-"repair_verified" = "Reparat. O verificare nouă a confirmat îmbunătățirea.";
+"repair_verified" = "Problema a fost remediată. O nouă verificare a confirmat îmbunătățirea.";
 "repair_verified_mock" = "Doar propunere: verificarea simulată a trecut. Nu s-a efectuat nicio reparație. Rulați din nou diagnosticarea după integrarea unei reparații reale.";
 "repair_waiting_helper" = "Reparația așteaptă pregătirea serviciului auxiliar.";
 "report_copied" = "Copiat";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "Verificările au trecut, dar acest Mac refuză oaspeții și contul dvs. nu are o parolă SMB salvată; niciun computer nu se poate autentifica în dosarele partajate.";
 "result_timeout" = "Verificarea rețelei nu s-a încheiat la timp.";
 "result_vpn_unknown" = "Starea VPN împiedică un rezultat clar.";
-"review_candidate" = "Examinează propunerea";
+"review_candidate" = "Examinați reparația";
 "review_details" = "Consultați detaliile operației.";
 "run_diagnosis" = "Rulează diagnosticarea";
 "save_report" = "Salvează raportul…";

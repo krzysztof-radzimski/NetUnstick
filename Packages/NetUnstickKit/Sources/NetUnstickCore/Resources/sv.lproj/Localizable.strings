@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Skärmdelning · 5900";
 "device_tab" = "Enhetstest";
 "device_test" = "Testa anslutning till en enhet";
-"device_test_hint" = "TCP-anslutning utan ändringar till ett namn eller en adress i nätverket. Namn och port stannar här; loggen sparar bara resultat och gränssnittstyp.";
+"device_test_hint" = "Ange enhetens namn eller adress och välj en tjänst. Testet kontrollerar TCP-anslutningen. Namnet och porten stannar i det här fönstret.";
 "device_test_run" = "Testa anslutning";
 "device_test_running" = "Testar anslutningen till enheten…";
 "device_timedOut" = "Inget svar kom i tid. Paket kan blockeras eller svaret kan använda en annan rutt.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Denna Mac har ingen användbar rutt till enheten, eller enheten svarar inte på anslutningen.";
 "device_via_tunnel" = "Trafik till enheten använder ett tunnelgränssnitt.";
 "diagnosis_failed" = "Diagnostiken kunde inte slutföras eller sparas.";
-"diagnosis_hint" = "Startar nätverkskontroller utan att göra ändringar.";
+"diagnosis_hint" = "Diagnosen ändrar inte nätverksinställningarna.";
 "diagnosis_running" = "Diagnostik pågår…";
 "export_failed" = "Rapporten kunde inte sparas";
 "export_failed_detail" = "Välj en plats där du kan skriva och försök igen från förhandsvisningen.";
@@ -274,7 +274,7 @@
 "repair_check_again" = "Kör diagnostiken igen. Reparationsdetaljer finns i Aktivitet.";
 "repair_checking" = "Kontrollerar nätverket efter reparation";
 "repair_confirm" = "Bekräfta och kör";
-"repair_confirm_generic" = "Appen kontrollerar VPN och reparationsvillkoren igen, utför den valda åtgärden och upprepar kontrollen.";
+"repair_confirm_generic" = "När du har bekräftat kontrollerar appen VPN-statusen och villkoren för reparationen igen. Sedan utför den den valda åtgärden och upprepar kontrollen.";
 "repair_confirm_routes" = "Appen kontrollerar VPN-frånkopplingen och just dessa rutter igen, tar bort varje rutt separat och verifierar sedan lokal routning.";
 "repair_failed_mock" = "Den simulerade reparationen misslyckades. Inga inställningar ändrades.";
 "repair_followup_cancelled" = "Det aktuella problemet reparerades, men den fullständiga uppföljande diagnostiken avbröts.";
@@ -294,11 +294,11 @@
 "repair_retry" = "Upprepa kontrollen utan systemändringar";
 "repair_route_impact" = "Lokal trafik återgår till det fysiska gränssnittet. Anslutningar via den tidigare tunneln kan avbrytas.";
 "repair_routes_count" = "Tunnelrutter som överlappar det lokala nätverket: %lld";
-"repair_routes_recheck" = "En tunnelrutt upptäcktes. Granska förslaget för att kontrollera VPN-status och aktuella rutter igen. Kontrollen ändrar inte nätverksinställningarna.";
+"repair_routes_recheck" = "En rutt genom en tunnel upptäcktes. Kontrollera VPN-statusen och rutterna igen för att se om en reparation är möjlig. Kontrollen ändrar inte nätverksinställningarna.";
 "repair_short_interruption" = "Ett kort anslutningsavbrott";
 "repair_unverified" = "Förbättring inte bekräftad";
 "repair_verification" = "Registrera aktuell status och upprepa: %@";
-"repair_verified" = "Reparerat. En ny kontroll bekräftade förbättringen.";
+"repair_verified" = "Problemet är åtgärdat. En ny kontroll bekräftade förbättringen.";
 "repair_verified_mock" = "Endast förslag: den simulerade kontrollen godkändes. Ingen reparation utfördes. Kör diagnostiken igen när en verklig reparation har införts.";
 "repair_waiting_helper" = "Reparationen väntar på att hjälptjänsten blir redo.";
 "report_copied" = "Kopierat";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "Nätverkskontrollerna godkändes, men denna Mac nekar gästinloggning och ditt konto har inget sparat SMB-lösenord. Ingen dator kan logga in på de delade mapparna.";
 "result_timeout" = "Nätverkskontrollen slutfördes inte i tid.";
 "result_vpn_unknown" = "VPN-statusen hindrar ett tydligt resultat.";
-"review_candidate" = "Granska förslag";
+"review_candidate" = "Granska reparation";
 "review_details" = "Granska åtgärdens detaljer.";
 "run_diagnosis" = "Starta diagnostik";
 "save_report" = "Spara rapport…";

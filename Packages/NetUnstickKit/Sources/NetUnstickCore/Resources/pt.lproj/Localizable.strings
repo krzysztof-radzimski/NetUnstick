@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Partilha de ecrã · 5900";
 "device_tab" = "Teste de dispositivo";
 "device_test" = "Testar ligação a um dispositivo";
-"device_test_hint" = "Ligação TCP sem alterações a um nome ou endereço da sua rede. O nome e a porta ficam aqui; o registo guarda apenas o resultado e o tipo de interface.";
+"device_test_hint" = "Introduza o nome ou o endereço do dispositivo e escolha um serviço. O teste verifica a ligação TCP. O nome e a porta ficam apenas nesta janela.";
 "device_test_run" = "Testar ligação";
 "device_test_running" = "A testar a ligação ao dispositivo…";
 "device_timedOut" = "Não chegou resposta a tempo. Os pacotes podem estar bloqueados ou a resposta pode usar outra rota.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Este Mac não tem uma rota utilizável para o dispositivo, ou este não responde nesta ligação.";
 "device_via_tunnel" = "O tráfego para este dispositivo usa uma interface de túnel.";
 "diagnosis_failed" = "Não foi possível concluir ou guardar o diagnóstico.";
-"diagnosis_hint" = "Inicia verificações da rede sem a alterar.";
+"diagnosis_hint" = "O diagnóstico não altera as definições de rede.";
 "diagnosis_running" = "Diagnóstico em curso…";
 "export_failed" = "Não foi possível guardar o relatório";
 "export_failed_detail" = "Escolha uma localização com permissão de escrita e tente novamente na pré-visualização.";
@@ -274,7 +274,7 @@
 "repair_check_again" = "Repita o diagnóstico. Os detalhes da reparação estão em Atividade.";
 "repair_checking" = "A verificar a rede após a reparação";
 "repair_confirm" = "Confirmar e executar";
-"repair_confirm_generic" = "A aplicação verifica a VPN e as condições de reparação, executa a ação escolhida e repete a verificação.";
+"repair_confirm_generic" = "Após a confirmação, a aplicação volta a verificar o estado da VPN e as condições para a reparação. Em seguida, executa a ação escolhida e repete a verificação.";
 "repair_confirm_routes" = "A aplicação verifica novamente a desconexão da VPN e estas rotas exatas, remove cada rota separadamente e verifica o encaminhamento local.";
 "repair_failed_mock" = "A reparação simulada falhou. Nenhuma definição foi alterada.";
 "repair_followup_cancelled" = "O problema específico foi reparado, mas o diagnóstico completo posterior foi cancelado.";
@@ -294,11 +294,11 @@
 "repair_retry" = "Repetir a verificação sem alterações do sistema";
 "repair_route_impact" = "O tráfego local volta à interface física. As ligações que usam o túnel anterior podem ser interrompidas.";
 "repair_routes_count" = "Rotas de túnel sobrepostas à rede local: %lld";
-"repair_routes_recheck" = "Foi detetada uma rota através de um túnel. Reveja a proposta para voltar a verificar o estado da VPN e as rotas atuais. Esta verificação não altera as definições de rede.";
+"repair_routes_recheck" = "Foi detetada uma rota através de um túnel. Volte a verificar o estado da VPN e as rotas para saber se é possível fazer uma reparação. Esta verificação não altera as definições de rede.";
 "repair_short_interruption" = "Breve interrupção da ligação";
 "repair_unverified" = "Melhoria não confirmada";
 "repair_verification" = "Registar o estado atual e repetir: %@";
-"repair_verified" = "Reparado. Uma nova verificação confirmou a melhoria.";
+"repair_verified" = "Reparação concluída. Uma nova verificação confirmou a melhoria.";
 "repair_verified_mock" = "Apenas proposta: a verificação simulada passou. Não foi feita qualquer reparação. Repita o diagnóstico quando for integrada uma reparação real.";
 "repair_waiting_helper" = "A reparação aguarda que o serviço auxiliar esteja pronto.";
 "report_copied" = "Copiado";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "As verificações da rede passaram, mas este Mac recusa sessões de convidado e a sua conta não tem uma palavra-passe SMB guardada. Nenhum computador consegue iniciar sessão nas pastas partilhadas.";
 "result_timeout" = "A verificação da rede não terminou a tempo.";
 "result_vpn_unknown" = "O estado da VPN impede um resultado claro.";
-"review_candidate" = "Rever proposta";
+"review_candidate" = "Rever reparação";
 "review_details" = "Consulte os detalhes da operação.";
 "run_diagnosis" = "Iniciar diagnóstico";
 "save_report" = "Guardar relatório…";

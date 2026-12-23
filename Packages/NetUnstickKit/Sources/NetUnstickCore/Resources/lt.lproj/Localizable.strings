@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Ekrano bendrinimas · 5900";
 "device_tab" = "Įrenginio testas";
 "device_test" = "Ryšys su įrenginiu";
-"device_test_hint" = "TCP ryšio patikra nekeičia nustatymų. Vardas ir prievadas lieka lange; istorijoje saugomas tik rezultatas ir sąsajos tipas.";
+"device_test_hint" = "Įveskite įrenginio pavadinimą arba adresą ir pasirinkite paslaugą. Bus patikrintas TCP ryšys. Pavadinimas ir prievadas liks tik šiame lange.";
 "device_test_run" = "Tikrinti ryšį";
 "device_test_running" = "Tikrinamas ryšys su įrenginiu…";
 "device_timedOut" = "Atsakymas laiku negautas. Paketai gali būti blokuojami arba atsakymas eiti kitu maršrutu.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Šis „Mac“ neturi tinkamo kelio iki įrenginio arba įrenginys šiame ryšyje neatsako.";
 "device_via_tunnel" = "Srautas į šį įrenginį eina tunelio sąsaja.";
 "diagnosis_failed" = "Diagnostikos užbaigti arba išsaugoti nepavyko.";
-"diagnosis_hint" = "Pradeda tinklo patikras be pakeitimų.";
+"diagnosis_hint" = "Diagnostika nekeičia tinklo nuostatų.";
 "diagnosis_running" = "Vykdoma diagnostika…";
 "export_failed" = "Ataskaitos išsaugoti nepavyko";
 "export_failed_detail" = "Pasirinkite vietą su rašymo teise ir bandykite iš peržiūros dar kartą.";
@@ -274,7 +274,7 @@
 "repair_check_again" = "Pakartokite diagnostiką. Taisymo duomenys pateikiami veiklos skiltyje.";
 "repair_checking" = "Tikrinamas tinklas po taisymo";
 "repair_confirm" = "Patvirtinti ir vykdyti";
-"repair_confirm_generic" = "Programa dar kartą tikrina VPN ir taisymo sąlygas, atlieka pasirinktą veiksmą ir pakartoja patikrą.";
+"repair_confirm_generic" = "Kai patvirtinsite, programa dar kartą patikrins VPN būseną ir taisymo sąlygas. Tada atliks pasirinktą veiksmą ir pakartos patikrą.";
 "repair_confirm_routes" = "Programa dar kartą patikrina VPN atjungimą ir šiuos tikslius maršrutus, pašalina kiekvieną atskirai ir patikrina vietinį maršrutizavimą.";
 "repair_failed_mock" = "Imituotas taisymas nepavyko. Pakeitimų nėra.";
 "repair_followup_cancelled" = "Tikslinė problema ištaisyta, bet visa pakartotinė diagnostika atšaukta.";
@@ -294,11 +294,11 @@
 "repair_retry" = "Pakartoti patikrą be sistemos pakeitimų";
 "repair_route_impact" = "Vietinis srautas grįš į fizinę sąsają. Buvusį tunelį naudojantys ryšiai gali nutrūkti.";
 "repair_routes_count" = "Vietinį tinklą persidengiantys tunelio maršrutai: %lld";
-"repair_routes_recheck" = "Aptiktas maršrutas per tunelį. Peržiūrėkite pasiūlymą, kad būtų dar kartą patikrinta VPN būsena ir esami maršrutai. Patikra nekeičia tinklo nuostatų.";
+"repair_routes_recheck" = "Aptiktas maršrutas per tunelį. Dar kartą patikrinkite VPN būseną ir maršrutus, kad sužinotumėte, ar galima ištaisyti problemą. Patikra nekeičia tinklo nuostatų.";
 "repair_short_interruption" = "Trumpas ryšio pertrūkis";
 "repair_unverified" = "Pagerėjimas nepatvirtintas";
 "repair_verification" = "Užfiksuoti naują būseną ir pakartoti: %@";
-"repair_verified" = "Pataisyta. Nauja patikra patvirtino pagerėjimą.";
+"repair_verified" = "Pataisyta. Pakartotinė patikra patvirtino, kad padėtis pagerėjo.";
 "repair_verified_mock" = "Tik siūlymas: imituota patikra sėkminga. Taisymas neatliktas. Įdiegę tikrą taisymą pakartokite diagnostiką.";
 "repair_waiting_helper" = "Laukiama pagalbinės programos parengties.";
 "report_copied" = "Nukopijuota";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "Tinklo patikros sėkmingos, bet svečių prisijungimas atmestas, o paskyra neturi SMB slaptažodžio. Nė vienas kompiuteris negali pasiekti bendrinamų aplankų prisijungęs.";
 "result_timeout" = "Tinklo patikra laiku nebaigta.";
 "result_vpn_unknown" = "VPN būsena neleidžia gauti aiškaus rezultato.";
-"review_candidate" = "Peržiūrėti siūlymą";
+"review_candidate" = "Peržiūrėti taisymą";
 "review_details" = "Peržiūrėkite operacijos duomenis.";
 "run_diagnosis" = "Vykdyti diagnostiką";
 "save_report" = "Išsaugoti ataskaitą…";

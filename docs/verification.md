@@ -589,3 +589,24 @@ Na macOS 27.3 (Apple Silicon, Xcode 27.3) zbudowano lokalnie konfiguracje Debug 
 Testy XCUITest pracowały w natywnych oknach na danych symulowanych. Sprawdzono pomyślną i niepomyślną kontrolę po symulowanej naprawie, blokadę przy aktywnym i nieznanym VPN, powrót do trwającej diagnozy oraz anulowanie. Test raportu porównał skopiowany tekst z podglądem w osobnym schowku testowym i anulował systemowe okno zapisu. Nie uruchamiano napraw na komputerze ani testów `LiveRepairUITests`.
 
 Niezależnie od wejść XCUITest sterownik `abc-desktop` odczytał okno „Stan” o rozmiarze 820 × 672 punktów wraz ze zrzutem i drzewem dostępności. Widoczne były m.in. nagłówek „Proponowana naprawa” i przycisk „Anuluj”. Dziennik sterownika z 23 grudnia potwierdza odczyt `get_window_state` (wpis 6, 11:10:50 UTC) i zwolnienie pulpitu `end_turn` (wpis 7). Sterownik zgłosił `overlay=true` i obie zgody systemowe. Nie zwrócił pól `dpiAwareness`, `ocr.available` ani `protectedWindows`. Odczyt drzewa nie obejmował odsłuchu VoiceOver.
+
+## Wydanie 0.4.5 (20) i materiały dla ITORG — 23 grudnia 2026
+
+Na macOS 27.3 (Apple Silicon) zbudowano konfiguracje Debug i Release. Podpisany pakiet obejmuje aplikację oraz pomocnika dla arm64 i macOS od wersji 14.0. Apple zaakceptowało instalator bez uwag. Dołączono i zweryfikowano bilet notaryzacji. Gatekeeper zaakceptował instalator i aplikację.
+
+| Sprawdzenie | Wynik |
+| --- | --- |
+| Tłumaczenia | 402 klucze w 24 językach, zgodne parametry i zgodność słowników wydania z katalogiem źródłowym. Sprawdzono komunikaty o ponowieniu kontroli tras, teście urządzenia i wyniku naprawy. Nie przeprowadzono niezależnej redakcji językowej. |
+| Pakiet Swift | 136 testów przeszło, osiem opcjonalnych pominięto w pierwszym przebiegu. Osobny przebieg z gotową aktualizacją objął 10 testów aktualizacji, także test odczytu podpisanego manifestu, pobrania PKG przez symulowany transport i walidacji pakietu przez klienta. |
+| Prezentacja | 52 testy przeszły w samodzielnym pakiecie XCTest bez uruchamiania interfejsu aplikacji. |
+| Widoki | Pierwsza próba XCUITest została przerwana po odmowie dostępu do interfejsu. Wszystkie końcowe obrazy utworzono od nowa w pamięci, bez sterowania pulpitem. Test sprawdził nagłówek wyniku w 24 językach. Obejrzano 28 obrazów 1800 × 1300 z danymi symulowanymi. Dodatkowe polskie ujęcia pokazują stan początkowy, test urządzenia, ponowną kontrolę trasy i sam panel wyników w ciemnym wyglądzie. |
+| ITORG | W izolowanej kopii rewizji `fbf2980` przeszły kontrola typów, statyczny eksport i 280 testów. Wszystkie 27 stron językowych wskazało nowy PKG i odpowiedni obraz. Porównano bajty 27 publikowanych plików z ZIP oraz 12 plików sześciu starszych wydań z kopią źródłową. |
+| Archiwa | Sprawdzono integralność, SHA-256 i zgodność każdego wpisu ze źródłem. Paczka do publikacji zawiera 33 pliki. Osobny ZIP z galerią zawiera 28 PNG. |
+
+Artefakty w `Artifacts/Distribution/` pozostają lokalne. Nie zmieniano repozytorium ITORG, nie wdrażano witryny ani nie instalowano aktualizacji na komputerze.
+
+| Plik | SHA-256 |
+| --- | --- |
+| `NetUnstick-0.4.5-20-arm64.pkg` | `f4d3132ee3a52f51e77c88ab51e70e8328adbd3bad4cb640f11b657141ea43d3` |
+| `NetUnstick-Updates-0.4.5-20.zip` | `6db1e6bfed3f349d39d231546b769dda9e114a32d602d61ba91d0f614d483d05` |
+| `NetUnstick-Screenshots-0.4.5-20.zip` | `5a9534677f95d940941888f95d5139017847d18babe9db2ac394aca0d158363b` |

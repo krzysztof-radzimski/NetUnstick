@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Schermdeling · 5900";
 "device_tab" = "Apparaattest";
 "device_test" = "Verbinding met een apparaat testen";
-"device_test_hint" = "TCP-verbinding zonder wijzigingen met een naam of adres op uw netwerk. Naam en poort blijven hier; het logboek bewaart alleen de uitkomst en het interfacetype.";
+"device_test_hint" = "Voer de naam of het adres van het apparaat in en kies een dienst. De test controleert de TCP-verbinding. De naam en de poort blijven in dit venster.";
 "device_test_run" = "Verbinding testen";
 "device_test_running" = "Verbinding met het apparaat testen…";
 "device_timedOut" = "Geen tijdig antwoord ontvangen. Pakketten kunnen geblokkeerd zijn of het antwoord kan een andere route gebruiken.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Deze Mac heeft geen bruikbare route naar het apparaat, of het apparaat reageert niet op deze verbinding.";
 "device_via_tunnel" = "Verkeer naar dit apparaat gebruikt een tunnelinterface.";
 "diagnosis_failed" = "De diagnose kon niet worden voltooid of opgeslagen.";
-"diagnosis_hint" = "Start netwerkcontroles zonder wijzigingen aan te brengen.";
+"diagnosis_hint" = "De diagnose wijzigt geen netwerkinstellingen.";
 "diagnosis_running" = "Diagnose bezig…";
 "export_failed" = "Het rapport kon niet worden opgeslagen";
 "export_failed_detail" = "Kies een beschrijfbare locatie en probeer het opnieuw vanuit de voorvertoning.";
@@ -274,7 +274,7 @@
 "repair_check_again" = "Voer de diagnose opnieuw uit. Reparatiedetails staan in Activiteit.";
 "repair_checking" = "Netwerk wordt na reparatie gecontroleerd";
 "repair_confirm" = "Bevestigen en uitvoeren";
-"repair_confirm_generic" = "De app controleert VPN en reparatievoorwaarden opnieuw, voert de gekozen actie uit en herhaalt de controle.";
+"repair_confirm_generic" = "Na je bevestiging controleert de app de VPN-status en de voorwaarden voor de reparatie opnieuw. Daarna voert de app de gekozen actie uit en herhaalt de controle.";
 "repair_confirm_routes" = "De app controleert opnieuw of VPN is verbroken en controleert deze exacte routes, verwijdert elke route afzonderlijk en verifieert de lokale routes.";
 "repair_failed_mock" = "De gesimuleerde reparatie is mislukt. Er zijn geen instellingen gewijzigd.";
 "repair_followup_cancelled" = "Het specifieke probleem is gerepareerd, maar de volledige vervolgdiagnose is geannuleerd.";
@@ -294,11 +294,11 @@
 "repair_retry" = "Controle herhalen zonder systeemwijzigingen";
 "repair_route_impact" = "Lokaal verkeer keert terug naar de fysieke interface. Verbindingen via de vorige tunnel kunnen worden onderbroken.";
 "repair_routes_count" = "Tunnelroutes die het lokale netwerk overlappen: %lld";
-"repair_routes_recheck" = "Er is een tunnelroute gevonden. Bekijk het voorstel om de VPN-status en huidige routes opnieuw te controleren. Deze controle wijzigt geen netwerkinstellingen.";
+"repair_routes_recheck" = "Er is een route door een tunnel gevonden. Controleer de VPN-status en de routes opnieuw om te zien of een reparatie mogelijk is. De controle wijzigt geen netwerkinstellingen.";
 "repair_short_interruption" = "Korte verbindingsonderbreking";
 "repair_unverified" = "Verbetering niet bevestigd";
 "repair_verification" = "Huidige status vastleggen en herhalen: %@";
-"repair_verified" = "Gerepareerd. Een nieuwe controle heeft de verbetering bevestigd.";
+"repair_verified" = "Probleem verholpen. Een nieuwe controle bevestigde de verbetering.";
 "repair_verified_mock" = "Alleen een voorstel: de gesimuleerde controle is geslaagd. Er is geen reparatie uitgevoerd. Voer de diagnose opnieuw uit wanneer een echte reparatie is geïntegreerd.";
 "repair_waiting_helper" = "De reparatie wacht tot de hulpservice gereed is.";
 "report_copied" = "Gekopieerd";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "De netwerkcontroles zijn geslaagd, maar deze Mac weigert gasttoegang en uw account heeft geen opgeslagen SMB-wachtwoord. Geen enkele computer kan inloggen op de gedeelde mappen.";
 "result_timeout" = "De netwerkcontrole is niet op tijd voltooid.";
 "result_vpn_unknown" = "De VPN-status verhindert een duidelijk resultaat.";
-"review_candidate" = "Voorstel bekijken";
+"review_candidate" = "Reparatie bekijken";
 "review_details" = "Bekijk de details van de bewerking.";
 "run_diagnosis" = "Diagnose starten";
 "save_report" = "Rapport opslaan…";

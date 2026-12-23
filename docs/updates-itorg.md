@@ -33,6 +33,27 @@ niepoprawną architekturę i pakiety większe niż 25 MiB. Ten limit wynika z
 [limitu pliku Cloudflare Pages](https://developers.cloudflare.com/pages/platform/limits/).
 Zmiana treści istniejącego wersjonowanego PKG jest odrzucana — wydaj nowy numer buildu.
 
+## Zrzuty ekranu po zmianie wyglądu
+
+Z korzenia NetUnstick po zbudowaniu wydania uruchom poniższe polecenia.
+Wybierz nowy katalog docelowy, aby zachować poprzednią galerię.
+
+```sh
+python3 -B Tools/Localization.py
+python3 -B Tools/PublicationScreenshots.py --output Artifacts/tmp/gallery
+```
+
+Skrypt porównuje słowniki z aplikacji Release z katalogiem źródłowym.
+Osobny test XCTest dla każdego języka rysuje w pamięci natywne widoki SwiftUI i AppKit
+na danych symulowanych. Sprawdza też język wyniku diagnozy. Test nie uruchamia aplikacji,
+nie przełącza języka systemu, nie steruje pulpitem i nie wymaga nagrywania ekranu.
+Przezroczyste elementy okna mają systemowe tło, a pasek narzędzi wygląda jak w nieaktywnym oknie.
+
+Obejrzyj obrazy przed przekazaniem. Do paczki strony skopiuj zawartość
+`Artifacts/tmp/gallery/screenshots/` pod `public/NetUnstick/screenshots/`.
+Każdy PNG ma 1800 × 1300 pikseli. Wersje strony bez odpowiednika w aplikacji
+korzystają z angielskiego ujęcia. Dodatkowe polskie widoki w `extras/` są do osobnego użytku.
+
 ## Przeniesienie do repozytorium ITORG
 
 Projekt ITORG zbadano jako sąsiednie repozytorium `itorg.pl` tylko do odczytu.
@@ -44,7 +65,8 @@ W osobnej pracy w repozytorium ITORG:
 1. Przenieś zawartość przygotowanego `public/NetUnstick/updates/` do katalogu o tej
    samej ścieżce w ITORG. Zachowaj wcześniejsze wersjonowane PKG i pliki SHA-256;
    zastąp tylko `latest.json`. Nie używaj Git LFS dla tych plików: eksport musi
-   zawierać rzeczywisty PKG, a nie tekstowy wskaźnik.
+   zawierać rzeczywisty PKG, a nie tekstowy wskaźnik. Gdy paczka zawiera zrzuty,
+   zastąp też odpowiadające im pliki w `public/NetUnstick/screenshots/`.
 2. Porównaj `headers.fragment` z istniejącym `public/_headers`, zachowując reguły
    bezpieczeństwa i uzupełniając tylko brakujące nagłówki. Nie dubluj istniejących
    reguł aktualizacji. Cloudflare opisuje ten mechanizm w

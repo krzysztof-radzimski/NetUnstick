@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Képernyőmegosztás · 5900";
 "device_tab" = "Eszközteszt";
 "device_test" = "Eszközkapcsolat tesztelése";
-"device_test_hint" = "Csak ellenőrzésre szolgáló TCP-kapcsolat a hálózat egy nevéhez vagy címéhez. A név és a port itt marad; az előzmények csak az eredményt és a csatoló típusát tárolják.";
+"device_test_hint" = "Adja meg az eszköz nevét vagy címét, és válasszon szolgáltatást. A teszt a TCP-kapcsolatot ellenőrzi. A név és a port csak ebben az ablakban marad.";
 "device_test_run" = "Kapcsolat tesztelése";
 "device_test_running" = "Az eszközkapcsolat tesztelése…";
 "device_timedOut" = "Nem érkezett válasz időben. A csomagok blokkolva lehetnek, vagy a válasz más útvonalat használhat.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Ennek a Macnek nincs használható útvonala az eszközhöz, vagy az eszköz nem válaszol ezen a kapcsolaton.";
 "device_via_tunnel" = "Az eszköz forgalma alagútcsatolót használ.";
 "diagnosis_failed" = "A diagnosztika nem fejezhető be vagy nem menthető.";
-"diagnosis_hint" = "Módosítás nélküli hálózati ellenőrzéseket indít.";
+"diagnosis_hint" = "A diagnosztika nem módosítja a hálózati beállításokat.";
 "diagnosis_running" = "Diagnosztika folyamatban…";
 "export_failed" = "A jelentés nem menthető";
 "export_failed_detail" = "Válasszon írható helyet, majd próbálja újra az előnézetből.";
@@ -274,7 +274,7 @@
 "repair_check_again" = "Futtassa újra a diagnosztikát. A javítás részletei a Tevékenység alatt találhatók.";
 "repair_checking" = "Hálózat ellenőrzése a javítás után";
 "repair_confirm" = "Megerősítés és futtatás";
-"repair_confirm_generic" = "Az app újraellenőrzi a VPN-t és a javítás feltételeit, végrehajtja a kiválasztott műveletet, majd megismétli az ellenőrzést.";
+"repair_confirm_generic" = "A megerősítés után az alkalmazás újra ellenőrzi a VPN állapotát és a javítás feltételeit. Ezután végrehajtja a kiválasztott műveletet, és megismétli az ellenőrzést.";
 "repair_confirm_routes" = "Az app újraellenőrzi a VPN bontását és pontosan ezeket az útvonalakat, egyenként eltávolítja őket, majd ellenőrzi a helyi útvonalakat.";
 "repair_failed_mock" = "A szimulált javítás sikertelen. Nem módosult beállítás.";
 "repair_followup_cancelled" = "A célzott hiba javítva, de a teljes utólagos diagnosztika megszakadt.";
@@ -294,11 +294,11 @@
 "repair_retry" = "Ellenőrzés ismétlése rendszermódosítás nélkül";
 "repair_route_impact" = "A helyi forgalom visszatér a fizikai csatolóra. A korábbi alagutat használó kapcsolatok megszakadhatnak.";
 "repair_routes_count" = "Helyi hálózatot átfedő alagútútvonalak: %lld";
-"repair_routes_recheck" = "Alagúton átvezető útvonal észlelhető. Tekintse át a javaslatot a VPN állapotának és az aktuális útvonalaknak az újbóli ellenőrzéséhez. Az ellenőrzés nem módosítja a hálózati beállításokat.";
+"repair_routes_recheck" = "Az alkalmazás alagúton át vezető útvonalat észlelt. Ellenőrizze újra a VPN állapotát és az útvonalakat, hogy kiderüljön, lehetséges-e a javítás. Az ellenőrzés nem módosítja a hálózati beállításokat.";
 "repair_short_interruption" = "Rövid kapcsolatmegszakadás";
 "repair_unverified" = "A javulás nem igazolható";
 "repair_verification" = "Friss állapot rögzítése és ismétlés: %@";
-"repair_verified" = "Javítva. Egy új ellenőrzés igazolta a javulást.";
+"repair_verified" = "Sikeres javítás. Az ismételt ellenőrzés igazolta a javulást.";
 "repair_verified_mock" = "Csak javaslat: a szimulált ellenőrzés sikeres. Nem történt javítás. Valódi javítás beépítése után futtassa újra a diagnosztikát.";
 "repair_waiting_helper" = "A javítás a segédszolgáltatás készenlétére vár.";
 "report_copied" = "Másolva";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "A hálózati ellenőrzések sikeresek, de ez a Mac tiltja a vendégeket, és fiókjához nincs tárolt SMB-jelszó, így egyetlen számítógép sem jelentkezhet be megosztott mappáiba.";
 "result_timeout" = "A hálózati ellenőrzés nem fejeződött be időben.";
 "result_vpn_unknown" = "A VPN állapota nem tesz lehetővé egyértelmű eredményt.";
-"review_candidate" = "Javaslat áttekintése";
+"review_candidate" = "Javítás áttekintése";
 "review_details" = "Tekintse át a művelet részleteit.";
 "run_diagnosis" = "Diagnosztika indítása";
 "save_report" = "Jelentés mentése…";

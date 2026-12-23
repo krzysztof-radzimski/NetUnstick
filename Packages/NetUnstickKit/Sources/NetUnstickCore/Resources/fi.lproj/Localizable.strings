@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Näytönjako · 5900";
 "device_tab" = "Laitetesti";
 "device_test" = "Yhteys laitteeseen";
-"device_test_hint" = "TCP-yhteyden testi ei muuta asetuksia. Nimi ja portti jäävät ikkunaan; historiaan tallennetaan vain tulos ja liitäntätyyppi.";
+"device_test_hint" = "Anna laitteen nimi tai osoite ja valitse palvelu. Testi tarkistaa TCP-yhteyden. Nimi ja portti jäävät vain tähän ikkunaan.";
 "device_test_run" = "Testaa yhteys";
 "device_test_running" = "Testataan yhteyttä laitteeseen…";
 "device_timedOut" = "Vastausta ei saatu ajoissa. Paketit voivat estyä tai vastaus käyttää toista reittiä.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Tällä Macilla ei ole toimivaa reittiä laitteeseen tai laite ei vastaa tällä yhteydellä.";
 "device_via_tunnel" = "Liikenne tähän laitteeseen käyttää tunneliliitäntää.";
 "diagnosis_failed" = "Vianmääritystä ei voitu suorittaa loppuun tai tallentaa.";
-"diagnosis_hint" = "Käynnistää verkon tarkistukset muuttamatta asetuksia.";
+"diagnosis_hint" = "Vianmääritys ei muuta verkkoasetuksia.";
 "diagnosis_running" = "Vianmääritys käynnissä…";
 "export_failed" = "Raporttia ei voitu tallentaa";
 "export_failed_detail" = "Valitse kirjoitettava sijainti ja yritä uudelleen esikatselusta.";
@@ -270,11 +270,11 @@
 "privacy_version_body" = "23. lokakuuta 2026. Julkaisija: ITORG Krzysztof Radzimski. Tietosuojayhteydenotot: kr@itorg.pl.";
 "privacy_version_title" = "Käytännön versio";
 "problems" = "Ongelmat";
-"repair_candidate" = "Korjausehdotus";
+"repair_candidate" = "Ehdotettu korjaus";
 "repair_check_again" = "Suorita vianmääritys uudelleen. Korjauksen tiedot ovat Toiminnot-näkymässä.";
 "repair_checking" = "Tarkistetaan verkko korjauksen jälkeen";
 "repair_confirm" = "Vahvista ja suorita";
-"repair_confirm_generic" = "Sovellus tarkistaa VPN:n ja korjauksen ehdot uudelleen, suorittaa valitun toiminnon ja toistaa tarkistuksen.";
+"repair_confirm_generic" = "Kun vahvistat toiminnon, sovellus tarkistaa VPN-yhteyden tilan ja korjauksen edellytykset uudelleen. Sitten se suorittaa valitun toiminnon ja toistaa tarkistuksen.";
 "repair_confirm_routes" = "Sovellus tarkistaa VPN:n katkaisun ja juuri nämä reitit uudelleen, poistaa reitit yksitellen ja varmistaa paikallisen reitityksen.";
 "repair_failed_mock" = "Simuloitu korjaus epäonnistui. Asetuksia ei muutettu.";
 "repair_followup_cancelled" = "Kohdeongelma korjattiin, mutta täydellinen jälkitarkistus peruttiin.";
@@ -294,11 +294,11 @@
 "repair_retry" = "Toista tarkistus muuttamatta järjestelmää";
 "repair_route_impact" = "Paikallinen liikenne palaa fyysiselle liitännälle. Aiemman tunnelin yhteydet voivat katketa.";
 "repair_routes_count" = "Paikallisverkon kanssa päällekkäiset tunnelireitit: %lld";
-"repair_routes_recheck" = "Tunnelireitti havaittiin. Tarkista ehdotus, jotta VPN:n tila ja nykyiset reitit tarkistetaan uudelleen. Tarkistus ei muuta verkkoasetuksia.";
+"repair_routes_recheck" = "Tunnelin kautta kulkeva reitti havaittiin. Tarkista VPN-yhteyden tila ja reitit uudelleen selvittääksesi, onko korjaus mahdollinen. Tarkistus ei muuta verkkoasetuksia.";
 "repair_short_interruption" = "Lyhyt yhteyskatko";
 "repair_unverified" = "Parannusta ei vahvistettu";
 "repair_verification" = "Kerää uusi tila ja toista: %@";
-"repair_verified" = "Korjattu. Uusi tarkistus vahvisti parannuksen.";
+"repair_verified" = "Korjattu. Uusi tarkistus vahvisti tilanteen parantuneen.";
 "repair_verified_mock" = "Vain ehdotus: simuloitu tarkistus onnistui. Korjausta ei tehty. Suorita vianmääritys uudelleen oikean korjauksen käyttöönoton jälkeen.";
 "repair_waiting_helper" = "Korjaus odottaa apuohjelman valmiutta.";
 "report_copied" = "Kopioitu";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "Verkkotestit onnistuivat, mutta Mac estää vieraat eikä tilillä ole SMB-salasanaa. Mikään tietokone ei voi kirjautua jaettuihin kansioihin.";
 "result_timeout" = "Verkon tarkistus ei valmistunut ajoissa.";
 "result_vpn_unknown" = "VPN-tila estää yksiselitteisen tuloksen.";
-"review_candidate" = "Tarkista ehdotus";
+"review_candidate" = "Tarkista korjaus";
 "review_details" = "Tarkista toiminnon tiedot.";
 "run_diagnosis" = "Suorita vianmääritys";
 "save_report" = "Tallenna raportti…";

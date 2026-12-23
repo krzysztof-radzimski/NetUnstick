@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Partage d’écran · 5900";
 "device_tab" = "Test d’appareil";
 "device_test" = "Tester la connexion à un appareil";
-"device_test_hint" = "Connexion TCP sans modification à un nom ou une adresse du réseau. Le nom et le port restent ici ; le journal conserve uniquement le résultat et le type d’interface.";
+"device_test_hint" = "Saisissez le nom ou l’adresse de l’appareil et choisissez un service. Le test vérifie la connexion TCP. Le nom et le port restent dans cette fenêtre.";
 "device_test_run" = "Tester la connexion";
 "device_test_running" = "Test de la connexion à l’appareil…";
 "device_timedOut" = "Aucune réponse à temps. Des paquets sont peut-être bloqués ou la réponse emprunte une autre route.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Ce Mac n’a pas de route utilisable vers l’appareil, ou celui-ci ne répond pas sur cette liaison.";
 "device_via_tunnel" = "Le trafic vers cet appareil utilise une interface tunnel.";
 "diagnosis_failed" = "Le diagnostic n’a pas pu être terminé ou enregistré.";
-"diagnosis_hint" = "Lance des vérifications du réseau sans le modifier.";
+"diagnosis_hint" = "Le diagnostic ne modifie pas les réglages réseau.";
 "diagnosis_running" = "Diagnostic en cours…";
 "export_failed" = "Impossible d’enregistrer le rapport";
 "export_failed_detail" = "Choisissez un emplacement accessible en écriture et réessayez depuis l’aperçu.";
@@ -274,7 +274,7 @@
 "repair_check_again" = "Relancez le diagnostic. Les détails de la réparation sont dans Activité.";
 "repair_checking" = "Vérification du réseau après réparation";
 "repair_confirm" = "Confirmer et exécuter";
-"repair_confirm_generic" = "L’app revérifie le VPN et les conditions de réparation, effectue l’action choisie, puis répète la vérification.";
+"repair_confirm_generic" = "Après confirmation, l’app vérifie à nouveau l’état du VPN et les conditions requises pour la réparation. Elle exécute ensuite l’action choisie et répète la vérification.";
 "repair_confirm_routes" = "L’app revérifie la déconnexion du VPN et ces routes précises, supprime chaque route séparément, puis vérifie le routage local.";
 "repair_failed_mock" = "La réparation simulée a échoué. Aucun réglage n’a été modifié.";
 "repair_followup_cancelled" = "Le problème ciblé a été réparé, mais le diagnostic complet de suivi a été annulé.";
@@ -294,11 +294,11 @@
 "repair_retry" = "Répéter la vérification sans modifier le système";
 "repair_route_impact" = "Le trafic local repasse par l’interface physique. Les connexions utilisant l’ancien tunnel peuvent être interrompues.";
 "repair_routes_count" = "Routes tunnel recouvrant le réseau local : %lld";
-"repair_routes_recheck" = "Une route passant par un tunnel a été détectée. Examinez la proposition pour revérifier le VPN et les routes actuelles. Cette vérification ne modifie pas les réglages réseau.";
+"repair_routes_recheck" = "Une route passant par un tunnel a été détectée. Vérifiez à nouveau l’état du VPN et les routes pour savoir si une réparation est possible. Cette vérification ne modifie pas les réglages réseau.";
 "repair_short_interruption" = "Brève interruption de connexion";
 "repair_unverified" = "Amélioration non confirmée";
 "repair_verification" = "Capturer l’état actuel et répéter : %@";
-"repair_verified" = "Réparé. Une nouvelle vérification a confirmé l’amélioration.";
+"repair_verified" = "Réparation réussie. Une nouvelle vérification a confirmé l’amélioration.";
 "repair_verified_mock" = "Proposition uniquement : la vérification simulée a réussi. Aucune réparation effectuée. Relancez le diagnostic lorsqu’une réparation réelle sera intégrée.";
 "repair_waiting_helper" = "La réparation attend que le service auxiliaire soit prêt.";
 "report_copied" = "Copié";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "Les vérifications du réseau ont réussi, mais ce Mac refuse les connexions invité et aucun mot de passe SMB n’est enregistré pour votre compte. Aucun ordinateur ne peut se connecter à ses dossiers partagés.";
 "result_timeout" = "La vérification du réseau n’a pas terminé à temps.";
 "result_vpn_unknown" = "L’état du VPN empêche un résultat clair.";
-"review_candidate" = "Examiner la proposition";
+"review_candidate" = "Examiner la réparation";
 "review_details" = "Consultez les détails de l’opération.";
 "run_diagnosis" = "Lancer le diagnostic";
 "save_report" = "Enregistrer le rapport…";

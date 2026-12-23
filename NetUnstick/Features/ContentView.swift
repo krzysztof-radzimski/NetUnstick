@@ -15,6 +15,16 @@ struct ContentView: View {
     @State private var report = TextReport(text: "")
     @State private var highContrast = CompositionRoot.testOption("--ui-contrast") || NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast
 
+    #if DEBUG
+    init() {}
+
+    // Testy widoku przekazują stan z symulacji bez otwierania okna aplikacji.
+    init(store: PresentationStore, section: String) {
+        _store = StateObject(wrappedValue: store)
+        _section = State(initialValue: section)
+    }
+    #endif
+
     var body: some View {
         NavigationSplitView {
             sidebar

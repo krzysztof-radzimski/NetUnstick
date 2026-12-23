@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Deljenje zaslona · 5900";
 "device_tab" = "Preizkus naprave";
 "device_test" = "Preizkus povezave z napravo";
-"device_test_hint" = "Povezava TCP samo za branje z imenom ali naslovom v omrežju. Ime in vrata ostanejo v oknu; zgodovina shrani le rezultat in vrsto vmesnika.";
+"device_test_hint" = "Vnesite ime ali naslov naprave in izberite storitev. Preizkus preveri povezavo TCP. Ime in vrata ostanejo samo v tem oknu.";
 "device_test_run" = "Preizkusi povezavo";
 "device_test_running" = "Preizkušanje povezave z napravo…";
 "device_timedOut" = "Odgovor ni prispel pravočasno. Paketi so morda blokirani ali se odgovor vrača po drugi poti.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Ta Mac nima uporabne poti do naprave ali se naprava na tej povezavi ne odziva.";
 "device_via_tunnel" = "Promet do te naprave uporablja tunelski vmesnik.";
 "diagnosis_failed" = "Diagnostike ni mogoče dokončati ali shraniti.";
-"diagnosis_hint" = "Zažene omrežna preverjanja samo za branje.";
+"diagnosis_hint" = "Diagnostika ne spremeni omrežnih nastavitev.";
 "diagnosis_running" = "Diagnostika poteka…";
 "export_failed" = "Poročila ni mogoče shraniti";
 "export_failed_detail" = "Izberite mesto z dovoljenjem za pisanje in poskusite znova iz predogleda.";
@@ -274,7 +274,7 @@
 "repair_check_again" = "Znova zaženite diagnostiko. Podrobnosti popravila so v Dejavnosti.";
 "repair_checking" = "Preverjanje omrežja po popravilu";
 "repair_confirm" = "Potrdi in zaženi";
-"repair_confirm_generic" = "Aplikacija znova preveri VPN in pogoje popravila, izvede izbrano dejanje ter ponovi preverjanje.";
+"repair_confirm_generic" = "Po potrditvi bo aplikacija znova preverila stanje povezave VPN in pogoje za popravilo. Nato bo izvedla izbrano dejanje in ponovila preverjanje.";
 "repair_confirm_routes" = "Aplikacija znova preveri prekinitev VPN in te natančne poti, vsako posebej odstrani ter preveri krajevno usmerjanje.";
 "repair_failed_mock" = "Simulirano popravilo ni uspelo. Nastavitve niso bile spremenjene.";
 "repair_followup_cancelled" = "Ciljna težava je popravljena, vendar je bila celotna nadaljnja diagnostika preklicana.";
@@ -294,11 +294,11 @@
 "repair_retry" = "Ponovi preverjanje brez sistemskih sprememb";
 "repair_route_impact" = "Krajevni promet se vrne na fizični vmesnik. Povezave prek prejšnjega tunela se lahko prekinejo.";
 "repair_routes_count" = "Tunelske poti, ki prekrivajo krajevno omrežje: %lld";
-"repair_routes_recheck" = "Zaznana je bila pot skozi predor. Preglejte predlog za ponovno preverjanje stanja VPN in trenutnih poti. Preverjanje ne spremeni omrežnih nastavitev.";
+"repair_routes_recheck" = "Zaznana je bila pot skozi tunel. Znova preverite stanje povezave VPN in poti, da ugotovite, ali je popravilo mogoče. Preverjanje ne spremeni omrežnih nastavitev.";
 "repair_short_interruption" = "Kratka prekinitev povezave";
 "repair_unverified" = "Izboljšanje ni potrjeno";
 "repair_verification" = "Zajemi novo stanje in ponovi: %@";
-"repair_verified" = "Popravljeno. Novo preverjanje je potrdilo izboljšanje.";
+"repair_verified" = "Težava je odpravljena. Ponovno preverjanje je potrdilo izboljšanje.";
 "repair_verified_mock" = "Le predlog: simulirano preverjanje je uspelo. Popravilo ni bilo izvedeno. Po uvedbi resničnega popravila ponovite diagnostiko.";
 "repair_waiting_helper" = "Popravilo čaka na pripravljenost pomožne storitve.";
 "report_copied" = "Kopirano";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "Omrežna preverjanja so uspela, vendar Mac zavrača goste in račun nima shranjenega gesla SMB; v mape se nihče ne more prijaviti.";
 "result_timeout" = "Omrežno preverjanje ni bilo pravočasno končano.";
 "result_vpn_unknown" = "Stanje VPN preprečuje jasen rezultat.";
-"review_candidate" = "Preglej predlog";
+"review_candidate" = "Preglej popravilo";
 "review_details" = "Preglejte podrobnosti postopka.";
 "run_diagnosis" = "Zaženi diagnostiko";
 "save_report" = "Shrani poročilo…";

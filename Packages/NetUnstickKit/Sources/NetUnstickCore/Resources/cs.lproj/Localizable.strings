@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Sdílení obrazovky · 5900";
 "device_tab" = "Test zařízení";
 "device_test" = "Test připojení k zařízení";
-"device_test_hint" = "Připojení TCP pouze pro čtení k názvu nebo adrese v síti. Název a port zůstávají v okně; historie ukládá jen výsledek a typ rozhraní.";
+"device_test_hint" = "Zadejte název nebo adresu zařízení a vyberte službu. Test ověří připojení TCP. Název a port zůstanou jen v tomto okně.";
 "device_test_run" = "Otestovat připojení";
 "device_test_running" = "Probíhá test připojení k zařízení…";
 "device_timedOut" = "Odpověď nepřišla včas. Pakety mohou být blokované nebo se odpověď vrací jinou cestou.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Tento Mac nemá použitelnou trasu k zařízení nebo zařízení na tomto spojení neodpovídá.";
 "device_via_tunnel" = "Provoz k tomuto zařízení používá tunelové rozhraní.";
 "diagnosis_failed" = "Diagnostiku nelze dokončit nebo uložit.";
-"diagnosis_hint" = "Spustí síťové kontroly pouze pro čtení.";
+"diagnosis_hint" = "Diagnostika nemění nastavení sítě.";
 "diagnosis_running" = "Probíhá diagnostika…";
 "export_failed" = "Zprávu nelze uložit";
 "export_failed_detail" = "Vyberte zapisovatelné umístění a zkuste to znovu z náhledu.";
@@ -270,11 +270,11 @@
 "privacy_version_body" = "23. října 2026. Vydavatel: ITORG Krzysztof Radzimski. Kontakt pro otázky soukromí: kr@itorg.pl.";
 "privacy_version_title" = "Verze zásad";
 "problems" = "Problémy";
-"repair_candidate" = "Návrh opravy";
+"repair_candidate" = "Navrhovaná oprava";
 "repair_check_again" = "Spusťte diagnostiku znovu. Podrobnosti opravy jsou v Aktivitě.";
 "repair_checking" = "Kontrola sítě po opravě";
 "repair_confirm" = "Potvrdit a spustit";
-"repair_confirm_generic" = "Aplikace znovu ověří VPN a podmínky opravy, provede zvolenou akci a zopakuje kontrolu.";
+"repair_confirm_generic" = "Po potvrzení aplikace znovu ověří stav VPN a podmínky opravy. Poté provede vybranou akci a zopakuje kontrolu.";
 "repair_confirm_routes" = "Aplikace znovu ověří odpojení VPN a tyto přesné trasy, odstraní každou zvlášť a ověří místní směrování.";
 "repair_failed_mock" = "Simulovaná oprava selhala. Nastavení se nezměnilo.";
 "repair_followup_cancelled" = "Cílový problém je opraven, ale úplná následná diagnostika byla zrušena.";
@@ -294,11 +294,11 @@
 "repair_retry" = "Zopakovat kontrolu beze změn systému";
 "repair_route_impact" = "Místní provoz se vrátí na fyzické rozhraní. Spojení používající původní tunel se mohou přerušit.";
 "repair_routes_count" = "Tunelové trasy překrývající místní síť: %lld";
-"repair_routes_recheck" = "Byla zjištěna trasa přes tunel. Prověřte návrh a znovu ověřte stav VPN a aktuální trasy. Kontrola nemění nastavení sítě.";
+"repair_routes_recheck" = "Byla zjištěna trasa přes tunel. Znovu zkontrolujte stav VPN a trasy, abyste zjistili, zda je oprava možná. Kontrola nemění nastavení sítě.";
 "repair_short_interruption" = "Krátké přerušení připojení";
 "repair_unverified" = "Zlepšení nebylo potvrzeno";
 "repair_verification" = "Získat nový stav a zopakovat: %@";
-"repair_verified" = "Opraveno. Nová kontrola potvrdila zlepšení.";
+"repair_verified" = "Opraveno. Opakovaná kontrola potvrdila zlepšení.";
 "repair_verified_mock" = "Pouze návrh: simulovaná kontrola prošla. Oprava neproběhla. Po zavedení skutečné opravy zopakujte diagnostiku.";
 "repair_waiting_helper" = "Oprava čeká na připravenost pomocné služby.";
 "report_copied" = "Zkopírováno";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "Síťové kontroly prošly, ale tento Mac odmítá hosty a účet nemá uložené heslo SMB; ke složkám se nikdo nepřihlásí.";
 "result_timeout" = "Síťová kontrola neskončila včas.";
 "result_vpn_unknown" = "Stav VPN brání jednoznačnému výsledku.";
-"review_candidate" = "Prohlédnout návrh";
+"review_candidate" = "Prohlédnout opravu";
 "review_details" = "Prohlédněte podrobnosti operace.";
 "run_diagnosis" = "Spustit diagnostiku";
 "save_report" = "Uložit zprávu…";

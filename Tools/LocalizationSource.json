@@ -31,7 +31,7 @@
       "bg": "Подобрението не е потвърдено",
       "cs": "Zlepšení nebylo potvrzeno",
       "da": "Forbedring ikke bekræftet",
-      "de": "Besserung nicht bestätigt",
+      "de": "Verbesserung nicht bestätigt",
       "el": "Η βελτίωση δεν επιβεβαιώθηκε",
       "en": "Improvement not confirmed",
       "es": "No se ha confirmado la mejora",
@@ -83,7 +83,7 @@
       "bg": "Проверете достъпа до локалната мрежа и интернет, без да променяте настройките.",
       "cs": "Ověřte přístup k místní síti a internetu beze změny nastavení.",
       "da": "Tjek adgangen til lokalnetværket og internettet uden at ændre indstillingerne.",
-      "de": "Prüfe den Zugang zum lokalen Netzwerk und zum Internet, ohne Einstellungen zu ändern.",
+      "de": "Prüfen Sie den Zugriff auf das lokale Netzwerk und das Internet, ohne Einstellungen zu ändern.",
       "el": "Ελέγξτε την πρόσβαση στο τοπικό δίκτυο και στο διαδίκτυο χωρίς να αλλάξετε τις ρυθμίσεις.",
       "en": "Check access to your local network and the internet without changing any settings.",
       "es": "Comprueba el acceso a la red local y a internet sin cambiar los ajustes.",
@@ -109,7 +109,7 @@
       "bg": "Проверете връзката с конкретен компютър или сървър.",
       "cs": "Ověřte připojení ke konkrétnímu počítači nebo serveru.",
       "da": "Test forbindelsen til en bestemt computer eller server.",
-      "de": "Teste die Verbindung zu einem bestimmten Computer oder Server.",
+      "de": "Testen Sie die Verbindung zu einem bestimmten Computer oder Server.",
       "el": "Ελέγξτε τη σύνδεση με έναν συγκεκριμένο υπολογιστή ή διακομιστή.",
       "en": "Test the connection to a specific computer or server.",
       "es": "Prueba la conexión a un ordenador o servidor concreto.",
@@ -136,7 +136,7 @@
       "pl": "Test połączenia z urządzeniem"
     },
     "device_test_hint": {
-      "en": "Read-only TCP connect to a name or address on your network. The name and port stay here; the activity log keeps only the outcome and interface type.",
+      "en": "Enter the device name or address and choose a service. The test checks the TCP connection. The name and port stay in this window.",
       "pl": "Wpisz nazwę lub adres urządzenia i wybierz usługę. Test sprawdzi połączenie TCP. Nazwa i port pozostaną w tym oknie."
     },
     "device_host": {
@@ -1136,7 +1136,7 @@
       "pl": "Usuń trasy pozostałe po VPN (%lld)"
     },
     "repair_routes_recheck": {
-      "en": "A tunnel route was detected. Check the VPN status and routes again before reviewing a repair. This check does not change network settings.",
+      "en": "A route through a tunnel was detected. Check the VPN status and routes again to see if a repair is possible. This check does not change network settings.",
       "pl": "Wykryto trasę przez tunel. Sprawdź ponownie stan VPN i trasy, aby zobaczyć, czy naprawa jest możliwa. Ta kontrola nie zmienia ustawień sieci."
     },
     "repair_purpose": {
@@ -1180,7 +1180,7 @@
       "pl": "Aplikacja ponownie potwierdzi rozłączenie usług VPN i dokładnie te trasy, usunie każdą z nich osobnym poleceniem, a następnie sprawdzi trasę lokalną."
     },
     "repair_confirm_generic": {
-      "en": "The app rechecks VPN and repair conditions, performs the selected action, then repeats the check.",
+      "en": "After you confirm, the app checks the VPN status and repair requirements again. It then performs the selected action and repeats the check.",
       "pl": "Po potwierdzeniu aplikacja ponownie sprawdzi stan VPN i warunki naprawy. Następnie wykona wybraną czynność i powtórzy kontrolę."
     },
     "repair_confirm": {

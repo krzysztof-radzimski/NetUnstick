@@ -57,7 +57,7 @@
 "device_screen_sharing_port" = "Condivisione schermo · 5900";
 "device_tab" = "Test dispositivo";
 "device_test" = "Prova connessione a un dispositivo";
-"device_test_hint" = "Connessione TCP senza modifiche a un nome o indirizzo della rete. Nome e porta rimangono qui; il registro conserva solo esito e tipo di interfaccia.";
+"device_test_hint" = "Inserisci il nome o l’indirizzo del dispositivo e scegli un servizio. Il test verifica la connessione TCP. Il nome e la porta restano in questa finestra.";
 "device_test_run" = "Prova connessione";
 "device_test_running" = "Test della connessione al dispositivo…";
 "device_timedOut" = "Nessuna risposta in tempo. I pacchetti potrebbero essere bloccati o la risposta usare un’altra route.";
@@ -65,7 +65,7 @@
 "device_unreachable" = "Questo Mac non ha una route utilizzabile verso il dispositivo, oppure il dispositivo non risponde su questo collegamento.";
 "device_via_tunnel" = "Il traffico verso questo dispositivo usa un’interfaccia tunnel.";
 "diagnosis_failed" = "Impossibile completare o salvare la diagnosi.";
-"diagnosis_hint" = "Avvia controlli della rete senza modificarla.";
+"diagnosis_hint" = "La diagnosi non modifica le impostazioni di rete.";
 "diagnosis_running" = "Diagnosi in corso…";
 "export_failed" = "Impossibile salvare il rapporto";
 "export_failed_detail" = "Scegli una posizione scrivibile e riprova dall’anteprima.";
@@ -274,7 +274,7 @@
 "repair_check_again" = "Ripeti la diagnosi. I dettagli della riparazione sono in Attività.";
 "repair_checking" = "Controllo della rete dopo la riparazione";
 "repair_confirm" = "Conferma ed esegui";
-"repair_confirm_generic" = "L’app ricontrolla VPN e condizioni di riparazione, esegue l’azione scelta e ripete il controllo.";
+"repair_confirm_generic" = "Dopo la conferma, l’app verifica di nuovo lo stato della VPN e le condizioni per la riparazione. Quindi esegue l’azione scelta e ripete il controllo.";
 "repair_confirm_routes" = "L’app ricontrolla la disconnessione VPN e queste esatte route, le rimuove singolarmente, poi verifica il routing locale.";
 "repair_failed_mock" = "La riparazione simulata non è riuscita. Nessuna impostazione modificata.";
 "repair_followup_cancelled" = "Il problema specifico è stato riparato, ma la diagnosi completa successiva è stata annullata.";
@@ -294,11 +294,11 @@
 "repair_retry" = "Ripeti il controllo senza modifiche al sistema";
 "repair_route_impact" = "Il traffico locale torna all’interfaccia fisica. Le connessioni che usano il vecchio tunnel potrebbero interrompersi.";
 "repair_routes_count" = "Route tunnel sovrapposte alla rete locale: %lld";
-"repair_routes_recheck" = "È stata rilevata una rotta attraverso un tunnel. Esamina la proposta per ricontrollare lo stato della VPN e le rotte attuali. Il controllo non modifica le impostazioni di rete.";
+"repair_routes_recheck" = "È stata rilevata una rotta attraverso un tunnel. Controlla di nuovo lo stato della VPN e le rotte per capire se è possibile effettuare una riparazione. Il controllo non modifica le impostazioni di rete.";
 "repair_short_interruption" = "Breve interruzione della connessione";
 "repair_unverified" = "Miglioramento non confermato";
 "repair_verification" = "Acquisisci lo stato attuale e ripeti: %@";
-"repair_verified" = "Riparato. Un nuovo controllo ha confermato il miglioramento.";
+"repair_verified" = "Riparazione riuscita. Un nuovo controllo ha confermato il miglioramento.";
 "repair_verified_mock" = "Solo proposta: il controllo simulato è riuscito. Nessuna riparazione eseguita. Ripeti la diagnosi dopo l’integrazione di una riparazione reale.";
 "repair_waiting_helper" = "La riparazione attende che il servizio ausiliario sia pronto.";
 "report_copied" = "Copiato";
@@ -317,7 +317,7 @@
 "result_sharing_nologin" = "I controlli della rete sono riusciti, ma questo Mac rifiuta gli ospiti e il tuo account non ha una password SMB salvata. Nessun computer può accedere alle sue cartelle condivise.";
 "result_timeout" = "Il controllo della rete non è terminato in tempo.";
 "result_vpn_unknown" = "Lo stato della VPN impedisce un risultato chiaro.";
-"review_candidate" = "Esamina proposta";
+"review_candidate" = "Esamina riparazione";
 "review_details" = "Esamina i dettagli dell’operazione.";
 "run_diagnosis" = "Avvia diagnosi";
 "save_report" = "Salva rapporto…";
